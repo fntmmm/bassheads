@@ -109,6 +109,43 @@
   #bar #shopBtn{display:flex;align-items:center;gap:4px;border-bottom:3px solid #ffd21f}
   #bar .coin{width:15px;height:15px}
   #bar #scoresBtn.on{background:#fff;color:#12081c}
+
+  /* ---- levels ---- */
+  #lvlCard{--t:#ffe234;display:flex;align-items:center;gap:10px;margin:0 2px 8px;padding:6px 10px 6px 6px;background:var(--glass);box-shadow:0 0 0 2px var(--ink),3px 3px 0 var(--ink);transform:skew(-4deg)}
+  #lvlCard[data-tier="1"]{--t:#ff9f1f}#lvlCard[data-tier="2"]{--t:#ff5ec0}#lvlCard[data-tier="3"]{--t:#b06bff}#lvlCard[data-tier="4"]{--t:#4aa8ff}#lvlCard[data-tier="5"]{--t:#1ff2e8}#lvlCard[data-tier="6"]{--t:#8dff4d}#lvlCard[data-tier="7"]{--t:#ffffff}#lvlCard[data-tier="8"]{--t:#ff3d3d}#lvlCard[data-tier="9"]{--t:#ffd21f}
+  #lvlBadge{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;background:var(--t);clip-path:polygon(50% 0,63% 18%,85% 15%,82% 37%,100% 50%,82% 63%,85% 85%,63% 82%,50% 100%,37% 82%,15% 85%,18% 63%,0 50%,18% 37%,15% 15%,37% 18%);transform:skew(4deg)}
+  #lvlBadge::before{content:"";position:absolute;inset:5px;background:var(--ink);clip-path:inherit}
+  #lvlBadge i{position:absolute;top:8px;left:0;right:0;text-align:center;font:400 8px var(--disp);color:var(--t);letter-spacing:.1em;font-style:normal;z-index:1}
+  #lvlBadge b{position:relative;z-index:1;font:400 19px var(--disp);color:#fff;margin-top:6px;text-shadow:0 2px 0 var(--ink)}
+  #lvlInfo{flex:1;min-width:0;transform:skew(4deg)}
+  #lvlTop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--disp);letter-spacing:.06em}
+  #lvlName{color:var(--t);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lvlXp{font:600 11px var(--ui,sans-serif);color:#d9cffa;font-style:normal;white-space:nowrap}
+  #lvlTrack{height:9px;margin:3px 0 2px;background:rgba(255,255,255,.12);box-shadow:0 0 0 2px var(--ink);overflow:hidden;position:relative}
+  #lvlFill{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(115deg,var(--t) 0 8px,color-mix(in srgb,var(--t) 70%,#fff) 8px 12px);transition:width .6s}
+  #lvlNext{font:600 10px var(--ui,sans-serif);color:#b9acec;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #xpWrap{display:flex;align-items:center;gap:6px;margin-top:3px;font:400 11px var(--disp);letter-spacing:.08em;color:#ffe234;text-shadow:0 1px 0 var(--ink)}
+  #xpWrap .xt{flex:1;height:5px;background:var(--glass);transform:skew(-20deg);box-shadow:0 0 0 1.5px var(--ink);position:relative;overflow:hidden}
+  #xpb{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ffe234,#ff9f1f);transition:width .4s}
+  #xpPop{position:absolute;left:50%;top:56%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+  .xpl{font-family:var(--disp);font-size:19px;letter-spacing:.06em;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),3px 4px 0 var(--ink);animation:xpUp 1.8s ease-out forwards}
+  @keyframes xpUp{0%{transform:translateY(14px) scale(.6);opacity:0}12%{transform:translateY(0) scale(1.12);opacity:1}22%{transform:scale(1)}78%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+  #lvlUp{position:fixed;left:0;right:0;top:20%;z-index:60;display:flex;justify-content:center;pointer-events:none}
+  #lvlUp.hide{display:none}
+  #lvlUp .luBox{display:flex;flex-direction:column;align-items:center;padding:10px 38px 14px;background:linear-gradient(100deg,#12081c,#2a1448);box-shadow:0 0 0 4px #ffe234,8px 8px 0 4px var(--ink);transform:rotate(-2deg)}
+  #lvlUp.go .luBox{animation:luPop .55s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes luPop{0%{transform:rotate(-8deg) scale(.2);opacity:0}100%{transform:rotate(-2deg) scale(1);opacity:1}}
+  .luT{font-family:var(--disp);font-size:clamp(26px,5vw,44px);color:#ffe234;letter-spacing:.08em;text-shadow:3px 3px 0 var(--ink)}
+  #luNum{font:400 clamp(54px,11vw,96px)/0.95 var(--disp);color:#fff;text-shadow:-3px -3px 0 #ff2e88,3px 3px 0 #1ff2e8,6px 6px 0 var(--ink)}
+  #luRew{font:400 clamp(14px,2.6vw,22px) var(--disp);color:#b9acec;letter-spacing:.08em;margin-top:6px;text-align:center}
+  #luRew.gift{color:#8dff4d;text-shadow:0 2px 0 var(--ink)}
+  /* ---- ping and frame counter ---- */
+  #perf{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:7px;z-index:3}
+  #perf.hide{display:none}
+  #perf span{--c:#1ff2e8;display:flex;align-items:baseline;gap:5px;padding:2px 11px 3px 10px;background:var(--glass);transform:skew(-14deg);box-shadow:0 0 0 2px var(--ink),3px 3px 0 var(--ink);border-bottom:3px solid var(--c)}
+  #perf b{display:inline-block;min-width:2.2ch;text-align:right;font:400 20px var(--disp);color:var(--c);letter-spacing:.03em;text-shadow:0 2px 0 var(--ink);transform:skew(14deg)}
+  #perf i{font:400 11px var(--disp);font-style:normal;color:#d9cffa;letter-spacing:.14em;transform:skew(14deg)}
+  body.perf #feed{top:52px}
+  @media (max-width:900px),(max-height:520px){#lvlNext{display:none}#lvlBadge{width:38px;height:38px}#lvlBadge b{font-size:16px}#lvlBadge i{top:6px;font-size:7px}#lvlCard{padding:4px 8px 4px 4px;margin-bottom:5px}}
   #bank{display:flex;align-items:center;gap:6px;font-family:var(--ui,sans-serif);font-weight:600;font-size:14px;color:#d9cffa;margin:2px 2px 8px}
   #bank .coin{width:20px;height:20px}#bank b{color:#ffd21f;font-size:17px}#bank u{text-decoration:none;color:#fff}
   #toasts{position:absolute;z-index:7;right:max(18px,env(safe-area-inset-right));top:38%;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -228,6 +265,10 @@
   #boothTabs button.on{background:#f4ead2;color:var(--ink);border-bottom-color:#ff5fa2}
   #boothGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:7px;overflow-y:auto;min-height:118px;max-height:46vh;padding:4px 4px 8px;touch-action:pan-y;align-content:start}
   #boothGrid .item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 4px 6px;background:radial-gradient(120% 90% at 50% 20%,#3d2a63,#1b1033);border:2px solid rgba(255,255,255,.12);border-radius:5px;transition:transform .12s}
+  #boothGrid .item.reward{border-color:rgba(255,210,31,.55);box-shadow:0 0 14px rgba(255,210,31,.25)}
+  #boothGrid .item.reward em{color:#ffd21f}
+  #boothGrid .item.locked img{filter:grayscale(.75) brightness(.65) drop-shadow(0 6px 4px rgba(0,0,0,.5))}
+  #boothGrid .item.locked span{opacity:.7}
   #boothGrid .item:hover{transform:translateY(-3px) rotate(-1deg)}
   #boothGrid .item img{width:100%;max-width:104px;aspect-ratio:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.5))}
   #boothGrid .item span{font-family:var(--head);font-size:14px;letter-spacing:.04em;line-height:1.05;min-height:30px;display:flex;align-items:center;text-align:center}
@@ -550,6 +591,7 @@
 <div id="redWorld"></div><div id="ctfHud" class="hide"></div><div id="sightHud" class="hide"></div>
 <div id="grain"></div>
 
+<div id="lvlUp" class="hide" aria-live="polite"><div class="luBox"><span class="luT">LEVEL UP!</span><b id="luNum">2</b><span id="luRew"></span></div></div>
 <div id="hud" class="hide">
   <div id="dmg"></div>
   <div id="dirs"></div>
@@ -558,11 +600,13 @@
   <svg id="hitm" viewBox="0 0 52 52"><path d="M6 6l13 13M46 6L33 19M6 46l13-13M46 46L33 33" stroke="#0d0718" stroke-width="8" stroke-linecap="round" fill="none"/><path id="hitp" d="M6 6l13 13M46 6L33 19M6 46l13-13M46 46L33 33" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
   <div id="score"></div>
   <div id="feed"></div>
+  <div id="perf" class="hide"><span id="pFps"><b>60</b><i>FPS</i></span><span id="pPing"><b>0</b><i>PING</i></span></div>
+  <div id="xpPop"></div>
   <div id="medal"><canvas id="badge" width="900" height="530"></canvas></div>
   <div id="dead" class="hide"><canvas id="deadBadge" width="900" height="530"></canvas></div>
   <div id="toasts"></div>
   <div id="perks"></div>
-  <div id="vitals"><div id="face"></div><div id="hpwrap"><div id="who"></div><div id="hpt"></div><div class="track"><b id="hplag"></b><b id="hpb"></b></div></div></div>
+  <div id="vitals"><div id="face"></div><div id="hpwrap"><div id="who"></div><div id="hpt"></div><div class="track"><b id="hplag"></b><b id="hpb"></b></div><div id="xpWrap"><span id="xpLv">LV 1</span><div class="xt"><b id="xpb"></b></div></div></div></div>
   <div id="kit"><div id="abils"></div><div id="slots"></div></div>
   <div id="full" class="hide"></div>
 </div>
@@ -607,6 +651,7 @@
   <label>FILM GRAIN <input id="sGrain" type="range" min="0" max="1" step="0.05" value="0.7"></label>
   <label>HIGH GRAPHICS <input id="sHigh" type="checkbox" checked></label>
   <label>FULL SCREEN <input id="sFull" type="checkbox"></label>
+  <label>PING + FPS COUNTER <input id="sPerf" type="checkbox"></label>
   <label id="lAuto">AUTO FIRE ON TARGET <input id="sAuto" type="checkbox" checked></label>
   <div class="grp">CONTROLLER BUTTONS</div>
   <div class="padmap"><b>LEFT STICK</b><span>MOVE</span><b>RIGHT STICK</b><span>AIM</span><b>RT</b><span>FIRE</span><b>A</b><span>JUMP (TAP AGAIN IN THE AIR)</span>
@@ -654,6 +699,7 @@
 <div id="menu"><div class="panel">
   <div class="colL">
   <canvas id="logo" width="1100" height="640" role="img" aria-label="Bass Heads"></canvas>
+  <div id="lvlCard" data-tier="0"><div id="lvlBadge"><i>LV</i><b id="lvlNum">1</b></div><div id="lvlInfo"><div id="lvlTop"><span id="lvlName">GARAGE BAND</span><em id="lvlXp"></em></div><div id="lvlTrack"><b id="lvlFill"></b></div><div id="lvlNext"></div></div></div>
   <input id="name" class="field" maxlength="12" placeholder="Your DJ name" autocomplete="off">
   <div id="skinRow"><button id="skinPrev" aria-label="Previous character">&#8249;</button><div id="skinName"></div><button id="skinNext" aria-label="Next character">&#8250;</button></div>
   <button id="skinBuy" type="button" class="hide"></button><div id="skinNote"></div>
@@ -680,7 +726,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.9 · DEC 15 2026 15:29</div>
+  <div id="ver">v1.10 · DEC 15 2026 17:20</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm8.6 5.3l1.7 1.3-2 3.5-2-.8a7.8 7.8 0 01-1.7 1l-.3 2.2h-4l-.3-2.2a7.8 7.8 0 01-1.7-1l-2 .8-2-3.5 1.7-1.3a8 8 0 010-2l-1.7-1.3 2-3.5 2 .8a7.8 7.8 0 011.7-1l.3-2.2h4l.3 2.2a7.8 7.8 0 011.7 1l2-.8 2 3.5-1.7 1.3a8 8 0 010 2z"/></svg>SETTINGS</button></div>
@@ -937,7 +983,7 @@ const sim = {
           const mate=this.friends(t,own); if (mate&&!w.heal) continue;                   // shots pass through teammates (the healing gun does not)
           const tp=this.posAt(t,lag);
           if (dist3(px,py,pz,tp.x,clamp(py,tp.y+0.5,tp.y+1.85),tp.z)>rad) continue;
-          if (mate){ const to=Math.min(maxHp(t),t.hp+w.heal); if (own&&to>t.hp) own.heal+=to-t.hp; t.hp=Math.max(t.hp,to); this.events.push(["mend",t.id,w.heal,r2(px),r2(py),r2(pz)]); ended=true; break; }
+          if (mate){ const to=Math.min(maxHp(t),t.hp+w.heal), got=Math.max(0,to-t.hp); if (own&&got>0&&own!==t) own.heal+=got; t.hp=Math.max(t.hp,to); this.events.push(["mend",t.id,w.heal,r2(px),r2(py),r2(pz),own&&own!==t?own.id:0,Math.round(got)]); ended=true; break; }
           if (t.parry>0&&parries<2){ parries++; owner=t.id; ux*=-1; uy*=-1; uz*=-1; big=1; left=range; bounces=0; pts.push(r2(px),r2(py),r2(pz));
             this.events.push(["parry",r2(t.x),r2(t.y),r2(t.z)]); px+=ux*0.9; pz+=uz*0.9; break; }
           const head=py>tp.y+1.5, dmg=w.dmg*(big?1.5:1)*(head?1.5:1), m=Math.hypot(ux,uz)||1;
@@ -1459,7 +1505,7 @@ await Promise.race([Promise.all([...document.fonts].map(f=>f.load().catch(()=>{}
 const canvas=$("c");
 const isTouch=matchMedia("(pointer:coarse)").matches||/[?&]touch=1/.test(location.search);
 if (isTouch) document.body.classList.add("touch");
-const opts={sens:1,vol:0.6,music:0.7,sfx:0.9,shake:0.8,high:true,auto:true,grain:0.7,padSens:1,padInvert:false,padAssist:true,rumble:true};
+const opts={sens:1,vol:0.6,music:0.7,sfx:0.9,shake:0.8,high:true,auto:true,grain:0.7,padSens:1,padInvert:false,padAssist:true,rumble:true,perf:!isTouch};
 try{ Object.assign(opts,JSON.parse(localStorage.getItem("bh_opts")||"{}")); }catch(e){}
 
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:"high-performance"});
@@ -3798,6 +3844,20 @@ function setDetail(a,p){
 
 /* -------- animation -------- */
 const DOWN=new THREE.Vector3(0,-1,0), _s=new THREE.Vector3(), _t=new THREE.Vector3(), _el=new THREE.Vector3(), _d=new THREE.Vector3(), _pole=new THREE.Vector3(), UP=new THREE.Vector3(0,1,0);
+/* arm bones keep their twist from the elbow's bend plane, so a hand passing over the shoulder never flips the forearm (the plain shortest-arc rotation swaps its axis there) */
+const _f0=new THREE.Matrix4(), _f1=new THREE.Matrix4(), _r0=new THREE.Vector3(), _pp=new THREE.Vector3(), _px=new THREE.Vector3(), _pz=new THREE.Vector3(), _qm=new THREE.Quaternion();
+function boneP(b,from,to,len,sg){
+  b.position.copy(from); _d.subVectors(to,from); const l=_d.length(); _d.divideScalar(l||1);
+  _pp.set(sg,-0.7,0.35); _pp.addScaledVector(_d,-_pp.dot(_d));
+  if (_pp.lengthSq()<1e-4){ b.quaternion.setFromUnitVectors(DOWN,_d); }
+  else {
+    _pp.normalize(); _r0.set(sg,0,0.35).normalize();
+    _px.copy(DOWN).cross(_r0); _f0.makeBasis(DOWN,_r0,_px);
+    _pz.copy(_d).cross(_pp); _f1.makeBasis(_d,_pp,_pz);
+    _f0.transpose(); _f1.multiply(_f0); b.quaternion.setFromRotationMatrix(_f1);
+  }
+  b.scale.set(1,l/len,1);
+}
 function bone(b,from,to,len){ b.position.copy(from); _d.subVectors(to,from); const l=_d.length(); b.quaternion.setFromUnitVectors(DOWN,_d.divideScalar(l||1)); b.scale.set(1,l/len,1); }
 /* two-bone arm; rubber-hose stretch when the target is out of reach */
 /* arms never go through the head: the head (and its headphones, hair and hat) is a box in chest space and hands, elbows and the forearm in between get pushed out of it */
@@ -3811,10 +3871,11 @@ function headPush(a,v,r,s){
 }
 /* two-bone arm; rubber-hose stretch when the target is out of reach */
 const _mid=new THREE.Vector3(), _ph=new THREE.Vector3();
-function reach(a,side,target){
-  const up=a.bones["upper"+side], fore=a.bones["fore"+side], hand=a.bones["hand"+side], sg=side==="L"?-1:1;
-  const L1=0.28, L2=0.24; _s.copy(up.userData.rest);
-  headPush(a,target,0.12,sg);
+const _T0=new THREE.Vector3(), _E0=new THREE.Vector3(), _dT=new THREE.Vector3(), _dE=new THREE.Vector3();
+/* one solve of the arm: the elbow lands in _el; with push on, hands and elbows are moved out of the head box */
+function solveArm(a,sg,target,push){
+  const L1=0.28, L2=0.24; _s.copy(a.bones[sg<0?"upperL":"upperR"].userData.rest);
+  if (push) headPush(a,target,0.12,sg);
   for (let pass=0;pass<3;pass++){
     _d.subVectors(target,_s); const d=_d.length()||0.001; _d.divideScalar(d);
     _pole.set(sg,-0.7,0.35); _pole.addScaledVector(_d,-_pole.dot(_d)).normalize();
@@ -3822,6 +3883,7 @@ function reach(a,side,target){
     if (d<L1+L2){ along=clamp((L1*L1-L2*L2+d*d)/(2*d),0.04,L1); out=Math.sqrt(Math.max(0,L1*L1-along*along)); }
     else { along=d*L1/(L1+L2); out=0.035; }
     _el.copy(_s).addScaledVector(_d,along).addScaledVector(_pole,out);
+    if (!push) break;
     headPush(a,_el,0.1,sg);
     let hit=false;                                         // the forearm and upper arm: check points along them
     for (const k of [0.35,0.7]){
@@ -3831,7 +3893,24 @@ function reach(a,side,target){
     if (!hit) break;
     headPush(a,target,0.12,sg);
   }
-  bone(up,_s,_el,L1); bone(fore,_el,target,L2); hand.position.copy(target);
+}
+function reach(a,side,target){
+  const up=a.bones["upper"+side], fore=a.bones["fore"+side], hand=a.bones["hand"+side], sg=side==="L"?-1:1;
+  const L1=0.28, L2=0.24;
+  /* the push out of the head box jumps when the nearest face changes, so only the push itself is eased: the free solve is exact, the offset glides */
+  const st=a.armP||(a.armP={}), pp=st[side]||(st[side]={t:new THREE.Vector3(),e:new THREE.Vector3(),k:0,raw:new THREE.Vector3(),off:new THREE.Vector3(),has:0});
+  /* a new grip (swapping weapons) moves the hand a long way in one frame: carry the old spot over and let it slide away */
+  if (pp.has&&target.distanceTo(pp.raw)>0.35) pp.off.add(pp.raw).sub(target);
+  pp.raw.copy(target); pp.has=1; pp.off.multiplyScalar(0.8); target.add(pp.off);
+  _T0.copy(target); solveArm(a,sg,_T0,false); _E0.copy(_el);
+  solveArm(a,sg,target,true); _dT.subVectors(target,_T0); _dE.subVectors(_el,_E0);
+  if (!pp.k){ pp.t.copy(_dT); pp.e.copy(_dE); pp.k=1; } else { pp.t.lerp(_dT,0.3); pp.e.lerp(_dE,0.3); }
+  target.copy(_T0).add(pp.t); _el.copy(_E0).add(pp.e); _s.copy(up.userData.rest);
+  boneP(up,_s,_el,L1,sg);
+  /* the forearm turns with the upper arm (a plain swing from its direction), so a sharply bent elbow can't spin it */
+  _d.subVectors(_el,_s).normalize(); _pp.subVectors(target,_el); const fl=_pp.length(); _pp.divideScalar(fl||1);
+  _qm.setFromUnitVectors(_d,_pp); fore.position.copy(_el); fore.quaternion.copy(_qm).multiply(up.quaternion); fore.scale.set(1,fl/L2,1);
+  hand.position.copy(target);
 }
 const _tw=new THREE.Vector3(), _t2=new THREE.Vector3(), _mo=new THREE.Vector3();
 /* breath out in front of the face, in the direction they are facing */
@@ -3924,7 +4003,7 @@ function animate(a,p,dt,pulse){
     const bend=Math.acos(clamp(1-crouch/0.72,0.5,1));
     let th=bend, sh=-2*bend, ft=bend;
     if (still>0.9&&i===1&&a.idle>1.2) ft+=Math.max(0,pulse-0.4)*0.9;               // one foot taps the beat
-    if (run>0.01){ const up=Math.max(0,Math.cos(ph)), rt=Math.sin(ph)*1.15+up*0.2, rs=-Math.pow(up,0.7)*2.15-0.12, rf=-Math.sin(ph)*0.5+up*0.75;
+    if (run>0.01){ const up=Math.max(0,Math.cos(ph)), rt=Math.sin(ph)*1.15+up*0.2, rs=-Math.pow(up,0.85)*2.15-0.12, rf=-Math.sin(ph)*0.5+up*0.75;
       th+=(rt-th)*run; sh+=(rs-sh)*run; ft+=(rf-ft)*run; }
     /* in the air: tuck on the way up, pedal like mad on the way down */
     const pedal=Math.sin(t*17+i*Math.PI), at=(i?0.35:1.35)*(1-falling)+(0.55+pedal*0.75)*falling, as=(i?-0.7:-2.0)*(1-falling)+(-1.0-pedal*0.55)*falling;
@@ -4043,6 +4122,7 @@ function teamMark(a,p){
   a.mark.visible=a.root.visible; a.mark.position.set(p.x,floorAt(p.x,p.z,p.y)+0.06,p.z);
   a.arrow.visible=!!mine_&&mine_.team===p.team&&p.id!==net.myId; a.arrow.position.y=3.42+Math.sin(now()*4+p.id)*0.06;
 }
+let viewCamo="";
 function updateAvatars(dt,pulse){
   for (const [id,a] of avatars) if (!view.players.has(id)){ freeAvatar(a); avatars.delete(id); }
   for (const p of view.players.values()){
@@ -4053,6 +4133,7 @@ function updateAvatars(dt,pulse){
     const lens=p.id!==net.myId&&dist3(p.x,p.y+1.4,p.z,camera.position.x,camera.position.y,camera.position.z)<1.8;
     a.root.visible=!lens&&!(p.id===net.myId&&firstPerson);
     setDetail(a,p); wear(a,p.fit);
+    if (p.id===net.myId){ const cid=camoOf(p.fit); if (cid!==viewCamo){ viewCamo=cid; setCamo(viewRig,cid); } }          // the gun in your own hands
     { const want=XRAY.on&&p.id!==net.myId; if (want||a.xr){ a.xr=want; for (const r of [a.body,a.aim]) r.traverse(o=>{ if (o.isMesh){ if (want) o.layers.enable(1); else o.layers.disable(1); } }); } }
     animate(a,p,dt,pulse);
     tickOutfit(a,dt,{spd:p.spd||0,walk:p.walk||0,air:p.air||0,run:p.ground?Math.min(1,(p.spd||0)/6):0,pulse});
@@ -4095,9 +4176,10 @@ function updateHero(dt,pulse,skin,show,fit,pose){
     if (move===1){ x=s*(1.0+0.06*bob); y=0.5+Math.sin(ph+(s>0?0:Math.PI))*0.24; z=-0.34; rx=2.6; }   // raise the roof
     if (move===2){ x=s*0.16+Math.sin(ph)*0.32; y=0.1+Math.cos(ph)*s*0.2; z=-0.46; }                    // record scratch
     if (move===3){ if (s>0){ x=1.0+Math.sin(ph*2)*0.14; y=0.9; z=-0.26; rx=2.9; } else { x=-0.46; y=-0.12; z=-0.1; } }   // big wave, hand on hip
-    const q=a.pose[S], k=1-Math.exp(-16*dt); q[0]+=(x-q[0])*k; q[1]+=(y-q[1])*k; q[2]+=(z-q[2])*k;
+    const q=a.pose[S], k=1-Math.exp(-7.5*dt), kr=1-Math.exp(-9*dt); if (q[3]===undefined){ q[3]=rx; q[4]=0; }
+    q[0]+=(x-q[0])*k; q[1]+=(y-q[1])*k; q[2]+=(z-q[2])*k; q[3]+=(rx-q[3])*kr; q[4]+=((move===3&&s>0?Math.sin(ph*2)*0.5:0)-q[4])*kr;
     reach(a,S,_t.set(q[0],q[1]+a.sq.x*0.3,q[2]));
-    B_["hand"+S].quaternion.setFromEuler(_eh.set(rx,0,s*0.3+(move===3&&s>0?Math.sin(ph*2)*0.5:0)));
+    B_["hand"+S].quaternion.setFromEuler(_eh.set(q[3],0,s*0.3+q[4]));
   }
   a.face.scale.set(-(1+sq*0.3),1-sq*0.7,1);
   a.leanF.x=a.head.x*0.2; a.leanS.x=sway*0.25; a.bank.x=a.wobZ.x*0.1;
@@ -4141,6 +4223,73 @@ const viewGuns=[...WEAPONS.map((_,i)=>i),"mic"].map(w=>{
     const h=new THREE.Mesh(gloveGeo(side),[worldMat,worldGlow]); h.position.set(...pos); h.rotation.set(...rot); g.add(h); }
   g.traverse(m=>{ m.castShadow=false; }); g.visible=false; viewRig.add(g); return g;
 });
+/* ---------------- GUN CAMOS: the level rewards (one every 50 levels, flashier each time) ----------------
+   A camo repaints every gun and the microphone you carry. It rides in the outfit string like any other item,
+   so everyone in the match sees yours. Each one is a few lines of shader: set cc (colour), cm (how much of the gun it covers) and camoEm (glow).
+   uv is a flat map of the gun's surface, camoT is the clock.                                                                                    */
+const CAMO_T={value:0};
+const CAMO_LIB=`
+uniform float camoT;
+float ch21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float cvn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(ch21(i),ch21(i+vec2(1.0,0.0)),f.x),mix(ch21(i+vec2(0.0,1.0)),ch21(i+vec2(1.0,1.0)),f.x),f.y); }
+vec3 cvor(vec2 p){ vec2 i=floor(p),f=fract(p); float d1=8.0,d2=8.0,id=0.0;
+  for (int y=-1;y<=1;y++) for (int x=-1;x<=1;x++){ vec2 g=vec2(float(x),float(y)); vec2 o=vec2(ch21(i+g),ch21(i+g+17.3)); float d=length(g+o-f); if (d<d1){ d2=d1; d1=d; id=ch21(i+g+3.1); } else if (d<d2) d2=d; }
+  return vec3(d1,d2,id); }
+vec3 chue(float h){ return 0.5+0.5*cos(6.2832*(h+vec3(0.0,0.33,0.66))); }
+`;
+const CAMOS=[
+ {id:"camo_sprinkles",lvl:50,name:"SPRINKLES",note:"Frosting with a thousand tiny decisions on top. Smells like victory.",code:`
+   vec3 v=cvor(uv*3.2); cc=vec3(1.0,0.62,0.8); cm=1.0; float d=smoothstep(0.2,0.12,v.x); cc=mix(cc,chue(v.z),d); camoEm+=chue(v.z)*d*0.12;`},
+ {id:"camo_tiger",lvl:100,name:"TIGER STRIPES",note:"Rawr. Not the cartoon cereal one. The scary one. Wait, also that one.",code:`
+   float s=sin((uv.x*4.2+cvn(uv*2.6)*3.6+uv.y*0.8)*3.1416); cc=mix(vec3(1.0,0.52,0.08),vec3(0.07,0.03,0.02),smoothstep(0.1,0.34,s)); cm=1.0;`},
+ {id:"camo_slime",lvl:150,name:"TOXIC SLIME",note:"Do not lick it. Somebody licked it. They are fine. Mostly green.",code:`
+   float n=cvn(uv*3.2+vec2(camoT*0.35,-camoT*0.5)), m=smoothstep(0.52,0.7,n); cc=mix(vec3(0.07,0.32,0.08),vec3(0.45,1.0,0.12),m); cm=1.0; camoEm+=vec3(0.28,1.0,0.1)*(m*0.55+smoothstep(0.78,0.9,n)*0.6);`},
+ {id:"camo_pixel",lvl:200,name:"DIGITAL DRIP",note:"Low resolution, high confidence. Look closer. No, closer.",code:`
+   vec2 q=floor(uv*3.6); float r=ch21(q+floor(camoT*0.6)*0.0); cc=r<0.3?vec3(0.1,0.95,0.9):r<0.55?vec3(1.0,0.18,0.55):r<0.8?vec3(0.3,0.16,0.6):vec3(0.07,0.03,0.16); cm=1.0; camoEm+=cc*0.12*step(0.55,r);`},
+ {id:"camo_gold",lvl:250,name:"SOLID GOLD",note:"Heavy. Tacky. Shiny. Every kill is an invoice.",code:`
+   float sh=smoothstep(0.82,1.0,sin(uv.x*1.9+uv.y*1.4-camoT*1.7)), g=abs(fract((uv.x+uv.y)*2.4)-0.5), g2=abs(fract((uv.x-uv.y)*2.4)-0.5);
+   cc=mix(vec3(0.82,0.58,0.1),vec3(1.0,0.93,0.55),sh); cc*=1.0-0.28*smoothstep(0.06,0.0,min(g,g2)); cm=1.0; camoEm+=vec3(0.34,0.22,0.04)+vec3(1.0,0.9,0.5)*sh*0.7;`},
+ {id:"camo_lava",lvl:300,name:"MOUNT NOPE",note:"Cracked open, glowing, and absolutely not safe to hold. You are holding it.",code:`
+   vec3 v=cvor(uv*2.3+cvn(uv*3.0)*0.35); float k=smoothstep(0.13,0.0,v.y-v.x), pl=0.65+0.35*sin(camoT*2.2+v.z*9.0); cc=mix(vec3(0.1,0.06,0.07),vec3(1.0,0.5,0.1),k); cm=1.0; camoEm+=vec3(1.0,0.38,0.05)*k*pl*1.5;`},
+ {id:"camo_galaxy",lvl:350,name:"GALAXY BRAIN",note:"Contains stars. Several. Possibly the whole sky. Handle with big thoughts.",code:`
+   float n=cvn(uv*1.6+3.0)*0.6+cvn(uv*4.2)*0.4; vec3 neb=mix(vec3(0.05,0.02,0.2),vec3(0.62,0.14,0.95),smoothstep(0.3,0.8,n)); vec3 v=cvor(uv*13.0); float st=smoothstep(0.09,0.0,v.x)*step(0.55,v.z)*(0.55+0.45*sin(camoT*3.0+v.z*40.0));
+   cc=neb+vec3(1.0)*st; cm=1.0; camoEm+=neb*0.55+vec3(1.0,0.95,0.8)*st*1.6;`},
+ {id:"camo_holo",lvl:400,name:"HOLOGRAM",note:"Looks different from every angle and every opinion. Shimmers when it lies.",code:`
+   float h=uv.x*0.45+uv.y*0.35+camoT*0.22+cvn(uv*2.0)*0.4; vec3 r=chue(h); float lines=smoothstep(0.42,0.5,abs(fract((uv.x-uv.y)*3.0)-0.5)); cc=mix(r,vec3(1.0),0.28+0.2*lines); cm=1.0; camoEm+=r*0.4+vec3(0.2)*lines;`},
+ {id:"camo_storm",lvl:450,name:"STORM SURGE",note:"Wired straight to the weather. The weather is upset about it.",code:`
+   float w=(cvn(uv*vec2(2.0,5.5)+vec2(0.0,camoT*3.5))-0.5)*1.4, l=abs(fract(uv.x*1.15+w)-0.5), bolt=smoothstep(0.035,0.0,l), glow=smoothstep(0.16,0.0,l), fl=0.55+0.45*step(0.35,cvn(vec2(camoT*7.0,floor(uv.y*2.0))));
+   cc=mix(vec3(0.03,0.05,0.14),vec3(0.8,1.0,1.0),bolt); cm=1.0; camoEm+=vec3(0.15,0.8,1.0)*glow*0.55*fl+vec3(0.85,1.0,1.0)*bolt*2.4*fl;`},
+ {id:"camo_god",lvl:500,name:"BASS GOD",note:"Liquid gold, rainbow lightning and a sparkle that follows you around. You earned all of it.",code:`
+   float t=camoT*0.7; vec2 p=uv*2.3; float f=sin(p.x+t+sin(p.y*1.7-t*1.3))+sin(p.y*2.1-t+cos(p.x*1.4))+sin((p.x+p.y)*1.3+t*0.8); f=f/3.0*0.5+0.5;
+   vec3 gold=mix(vec3(0.55,0.28,0.04),vec3(1.0,0.88,0.38),f); float rim=smoothstep(0.78,0.95,f); vec3 rb=chue(f*2.0+camoT*0.35); vec3 v=cvor(uv*15.0); float sp=smoothstep(0.08,0.0,v.x)*step(0.82,fract(v.z*7.0+camoT*0.7));
+   cc=mix(gold,rb,rim*0.55)+vec3(sp); cm=1.0; camoEm+=gold*0.55+rb*rim*0.9+vec3(1.0,0.95,0.7)*sp*2.4;`},
+];
+for (const c of CAMOS){ c.slot="camo"; c.price=0; }
+const camoCache=new Map();
+function camoMat(id){
+  let m=camoCache.get(id); if (m) return m;
+  const c=CAMOS.find(x=>x.id===id); if (!c) return null;
+  m=rimToon({vertexColors:true},0.4,{k:0.18,local:true,scale:7}); const base=m.onBeforeCompile;
+  m.onBeforeCompile=sh=>{ base(sh); sh.uniforms.camoT=CAMO_T;
+    sh.fragmentShader=CAMO_LIB+sh.fragmentShader
+      .replace("#include <color_fragment>",`#include <color_fragment>
+        vec3 camoEm=vec3(0.0);
+        { vec3 an=abs(normalize(vGn)); vec2 uv=(an.x>max(an.y,an.z)?vGp.zy:(an.y>an.z?vGp.xz:vGp.xy))*5.0; vec3 cc=diffuseColor.rgb; float cm=0.0;
+          ${c.code}
+          cc=pow(max(cc,vec3(0.0)),vec3(2.4))*0.8; camoEm=pow(max(camoEm,vec3(0.0)),vec3(1.5));
+          cm*=smoothstep(0.05,0.16,dot(diffuseColor.rgb,vec3(0.333))); diffuseColor.rgb=mix(diffuseColor.rgb,cc,cm); camoEm*=cm; }`)
+      .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n        totalEmissiveRadiance+=camoEm;"); };
+  m.customProgramCacheKey=()=>"camo|"+id;
+  camoCache.set(id,m); return m;
+}
+const camoOf=fit=>{ for (const id of String(fit||"").split(",")){ const c=COS.get(id); if (c&&c.slot==="camo") return id; } return ""; };
+/* repaint every gun mesh under a group (or put the factory paint back with id "") */
+function setCamo(root,id){
+  const want=id?camoMat(id):null;
+  root.traverse(o=>{ if (!o.isMesh||!Array.isArray(o.material)) return;
+    if (!o.userData.camoBase){ if (o.material[0]!==gunMat) return; o.userData.camoBase=o.material; }
+    const base=o.userData.camoBase; o.material=want?[want,base[1]]:base; });
+}
 /* ---------------- COSMETICS: everything sold at the ticket booth ----------------
    To add one, add an entry to COSMETICS:
      id     short, unique, never change it once people own it
@@ -4291,9 +4440,11 @@ const COSMETICS=[
         b.add(tor(0.215,0.024,26,Math.PI),"#8b4dff",0,0.09,0); for (const s of [-1,1]){ b.add(cyl(0.075,0.075,0.07,18),"#8b4dff",s*0.22,0.08,0,{rz:HALF}); b.add(cyl(0.042,0.042,0.085,14),"#1ff2e8",s*0.225,0.08,0,{rz:HALF,glow:1.8}); }
         for (const s of [-1,1]) b.add(sph(0.06,10,8),"#eef4ff",s*0.21,-0.07,-0.05,{sx:1.3,sy:0.7}); }); },
     tick(g,c){ const o=kid(g,"body"); o.rotation.z=Math.sin(c.t*2.2)*0.16+c.a.leanS.x*0.2; o.rotation.y=Math.sin(c.t*1.1)*0.45; o.scale.y=1+Math.sin(c.t*4.4)*0.07; }},
+
 ];
+COSMETICS.push(...CAMOS);          // level rewards: gun camos (see camos.js)
 const COS=new Map(COSMETICS.map(c=>[c.id,c]));
-const COS_SLOTS=[["hat","HATS"],["face","FACES"],["back","BACKS"],["feet","FEET"],["pal","PALS"]];
+const COS_SLOTS=[["hat","HATS"],["face","FACES"],["back","BACKS"],["feet","FEET"],["pal","PALS"],["camo","GUN CAMOS"]];
 /* a player's outfit travels as a short string such as "duck,cape,bunny"; keep one known item per slot */
 function cleanFit(s){
   const by={}; for (const id of String(s||"").slice(0,120).split(",")){ const c=COS.get(id); if (c) by[c.slot]=id; }
@@ -4309,9 +4460,10 @@ function cosTemplate(c,side){
 function wear(a,fit){
   fit=fit||""; if (a.fit===fit) return; a.fit=fit;
   for (const w of a.worn||[]) w.node.removeFromParent();
-  a.worn=[]; let hasHat=false;
+  a.worn=[]; let hasHat=false, camo="";
   for (const id of fit?fit.split(","):[]){
     const c=COS.get(id); if (!c) continue;
+    if (c.slot==="camo"){ camo=id; continue; }
     for (const side of c.slot==="feet"?[-1,1]:[0]){
       const node=cosTemplate(c,side).clone(true), holder=new THREE.Group(); holder.add(node);
       if (c.slot==="hat"){ holder.position.set(0,0.775,0); a.bones.head.add(holder); hasHat=true; }
@@ -4322,6 +4474,7 @@ function wear(a,fit){
       a.worn.push({c,side,node,holder});
     }
   }
+  if ((a.camoId||"")!==camo){ a.camoId=camo; setCamo(a.aim,camo); }
   const SK=SKINS[a.skin%SKINS.length], top=a.parts.find(q=>q.name===(SK.custom?SK.custom+"_hair":SK.top)); if (top) top.m.visible=!hasHat;          // a hat replaces the character's own headgear          // a hat replaces the character's own headgear
 }
 /* every frame: wobble, spin, flap */
@@ -5264,6 +5417,63 @@ function updateShow(dt){
 const skipShow=()=>{ if (show&&show.t>1.5) endShow(); };
 $("skipShow").onclick=skipShow;
 addEventListener("keydown",e=>{ if (show&&(e.code==="Enter"||e.code==="NumpadEnter")){ e.preventDefault(); skipShow(); } });
+/* ---------------- LEVELS: 1 to 500, earned by playing; a gun camo every 50 levels ----------------
+   XP comes from knockouts (extra for the microphone), wins, assists, healing and long-note headshots.
+   Total XP for level L is (L-1)*(200+2L), so each level asks a little more than the last.            */
+const MAX_LEVEL=500, xpAt=L=>(L-1)*(200+2*L);
+const XP_PAY={kill:100,melee:100,assist:40,win:600,played:150,head:50,healHp:1};
+const LEVEL_TITLES=["GARAGE BAND","OPEN MIC","OPENING ACT","STREET BUSKER","TOUR BUS DRIVER","HEADLINER","BASS WIZARD","SUBWOOFER SAINT","SOUND LEGEND","BASS GOD"];
+const levelTitle=L=>LEVEL_TITLES[Math.min(9,Math.floor((L-1)/50))];
+function levelOf(x){
+  let L=Math.floor((-198+Math.sqrt(39204+8*(200+x)))/4); L=Math.max(1,Math.min(MAX_LEVEL,L));
+  while (L<MAX_LEVEL&&xpAt(L+1)<=x) L++; while (L>1&&xpAt(L)>x) L--; return L;
+}
+let xpTotal=0;
+try{ const v=localStorage.getItem("bh_xp"); if (v!==null&&Number.isFinite(+v)) xpTotal=Math.max(0,Math.min(xpAt(MAX_LEVEL),Math.floor(+v))); }catch(e){}
+let level=levelOf(xpTotal);
+const REWARDS=COSMETICS.filter(c=>c.lvl).sort((a,b)=>a.lvl-b.lvl);
+const nextReward=()=>REWARDS.find(c=>c.lvl>level);
+function levelProgress(){
+  if (level>=MAX_LEVEL) return {cur:0,need:0,pct:1};
+  const a=xpAt(level), n=xpAt(level+1)-a; return {cur:xpTotal-a,need:n,pct:Math.max(0,Math.min(1,(xpTotal-a)/n))};
+}
+function levelRefresh(){
+  const pr=levelProgress(), nr=nextReward(), set=(id,t)=>{ const e=$(id); if (e&&e.textContent!==t) e.textContent=t; };
+  set("lvlNum",String(level)); set("lvlName",levelTitle(level));
+  set("lvlXp",level>=MAX_LEVEL?"MAX LEVEL":pr.cur.toLocaleString()+" / "+pr.need.toLocaleString()+" XP");
+  set("lvlNext",nr?"NEXT REWARD  LV "+nr.lvl+"  "+nr.name+" CAMO":"EVERY REWARD UNLOCKED");
+  const f=$("lvlFill"); if (f) f.style.width=(pr.pct*100).toFixed(1)+"%";
+  const cd=$("lvlCard"); if (cd) cd.dataset.tier=String(Math.min(9,Math.floor((level-1)/50)));
+  set("xpLv","LV "+level); const b=$("xpb"); if (b) b.style.width=(pr.pct*100).toFixed(1)+"%";
+}
+let popHeal=null;
+function xpPop(text,color,merge){
+  const box=$("xpPop"); if (!box) return;
+  if (merge&&popHeal&&now()-popHeal.at<1.6&&popHeal.el.isConnected){ popHeal.sum+=merge; popHeal.at=now(); popHeal.el.textContent="+"+popHeal.sum+" XP  "+text; popHeal.el.style.animation="none"; void popHeal.el.offsetWidth; popHeal.el.style.animation=""; return; }
+  const d=document.createElement("div"); d.className="xpl"; d.style.color=color||"#ffe234"; d.textContent=text; box.appendChild(d);
+  setTimeout(()=>d.remove(),1900); while (box.children.length>5) box.firstChild.remove();
+  if (merge) popHeal={el:d,sum:merge,at:now()}; if (merge) d.textContent="+"+merge+" XP  "+text;
+}
+let lvlUpTimer=0;
+function levelUpShow(from,to){
+  const got=REWARDS.filter(c=>c.lvl>from&&c.lvl<=to);
+  for (const c of got){ try{ booth.unlock(c.id); }catch(e){} }
+  const el=$("lvlUp"); if (!el) return;
+  $("luNum").textContent=String(to);
+  $("luRew").textContent=got.length?"UNLOCKED  "+got.map(c=>c.name+" CAMO").join("  +  "):"NEXT: "+(nextReward()?"LV "+nextReward().lvl+"  "+nextReward().name+" CAMO":"YOU HAVE IT ALL");
+  $("luRew").classList.toggle("gift",!!got.length);
+  el.classList.remove("hide"); el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+  audio.play(got.length?"matchpoint":"ready",{gain:0.8,ui:true}); if (got.length) audio.play("coin",{gain:0.8,delay:0.4,ui:true});
+  clearTimeout(lvlUpTimer); lvlUpTimer=setTimeout(()=>el.classList.add("hide"),got.length?4600:2800);
+}
+function xpGain(n,label,color,merge){
+  n=Math.round(n); if (!(n>0)||xpTotal>=xpAt(MAX_LEVEL)) return;
+  const before=level; xpTotal=Math.min(xpAt(MAX_LEVEL),xpTotal+n); level=levelOf(xpTotal);
+  try{ localStorage.setItem("bh_xp",String(xpTotal)); }catch(e){}
+  levelRefresh();
+  if (merge) xpPop(label,color,n); else xpPop("+"+n+" XP  "+label,color);
+  if (level>before) levelUpShow(before,level);
+}
 /* ---------------- TOKENS + THE MERCH TABLE (shop) ----------------
    Tokens live on your own device. Power-ups last for the match you buy them in. */
 const PAY={mute:10,assist:4,win:50,played:10};
@@ -5314,11 +5524,11 @@ function economyTick(){
   }
   if (bank.kills===null){ bank.kills=p.kills; bank.assists=p.assists||0; }
   if (p.kills>bank.kills) earn(PAY.mute*(p.kills-bank.kills),"KNOCKOUT");
-  if ((p.assists||0)>bank.assists) earn(PAY.assist*(p.assists-bank.assists),"ASSIST");
+  if ((p.assists||0)>bank.assists){ earn(PAY.assist*(p.assists-bank.assists),"ASSIST"); xpGain(XP_PAY.assist*(p.assists-bank.assists),"ASSIST","#8dff4d"); }
   bank.kills=p.kills; bank.assists=p.assists||0;
   if (view.winner&&!bank.paid){ bank.paid=true;
     const champ=view.players.get(view.winner), won=view.winner===p.id||(TEAM_MODES[view.mode]&&champ&&champ.team===p.team);
-    if (p.kills+p.deaths+(p.assists||0)>0) earn(won?PAY.win:PAY.played,won?"WIN":"PLAYED"); }
+    if (p.kills+p.deaths+(p.assists||0)>0){ earn(won?PAY.win:PAY.played,won?"WIN":"PLAYED"); xpGain(won?XP_PAY.win:XP_PAY.played,won?"VICTORY":"MATCH PLAYED",won?"#ffd21f":"#1ff2e8"); } }
   if (!view.winner) bank.paid=false;
 }
 
@@ -5773,6 +5983,7 @@ addEventListener("click",e=>{ const b=e.target.closest?.(SOUNDY); if (!b||b.matc
 const booth=(()=>{
   const owned=new Set();
   try{ for (const id of JSON.parse(localStorage.getItem("bh_owned")||"[]")) if (COS.has(id)) owned.add(id); }catch(e){}
+  for (const c of REWARDS) if (c.lvl<=level) owned.add(c.id);          // level rewards are yours as soon as you reach the level
   try{ myFit=cleanFit((localStorage.getItem("bh_fit")||"").split(",").filter(id=>owned.has(id)).join(",")); }catch(e){}
   const save=()=>{ try{ localStorage.setItem("bh_owned",JSON.stringify([...owned])); localStorage.setItem("bh_fit",myFit); }catch(e){} saveTokens(); };
   const B={open:false,slot:"hat",sel:null,spin:0,yaw:0,k:0,pose:{run:0,spd:0},offset:false};
@@ -5789,10 +6000,11 @@ const booth=(()=>{
       stageSc.add(new THREE.HemisphereLight("#d9ccff","#8a3a70",1.5)); const d=new THREE.DirectionalLight("#ffd0a0",2.6); d.position.set(-2,3,-3); stageSc.add(d); const e=new THREE.DirectionalLight("#4ad0ff",1.1); e.position.set(3,1,2); stageSc.add(e);
       stageRT=new THREE.WebGLRenderTarget(S,S,{samples:4}); stageRT.texture.colorSpace=THREE.SRGBColorSpace; }
     const g=new THREE.Group();
-    for (const side of c.slot==="feet"?[-1,1]:[0]){ const n=cosTemplate(c,side).clone(true), w=new THREE.Group(); w.add(n); w.position.x=side*0.27; g.add(w); }
+    if (c.slot==="camo"){ CAMO_T.value=2.4+c.lvl*0.013; const gm=makeGun(0); setCamo(gm,c.id); g.add(gm); }
+    else for (const side of c.slot==="feet"?[-1,1]:[0]){ const n=cosTemplate(c,side).clone(true), w=new THREE.Group(); w.add(n); w.position.x=side*0.27; g.add(w); }
     stageSc.add(g); g.updateMatrixWorld(true);
     const box=new THREE.Box3().setFromObject(g), mid=box.getCenter(new THREE.Vector3()), rad=box.getSize(new THREE.Vector3()).length()/2;
-    const from=c.slot==="back"?new THREE.Vector3(0.55,0.28,1):new THREE.Vector3(-0.55,0.38,-1);
+    const from=c.slot==="camo"?new THREE.Vector3(1,0.3,-0.25):c.slot==="back"?new THREE.Vector3(0.55,0.28,1):new THREE.Vector3(-0.55,0.38,-1);
     stageCam.position.copy(mid).addScaledVector(from.normalize(),rad/Math.sin(13*Math.PI/180)*0.93); stageCam.lookAt(mid);
     const was=renderer.getClearColor(new THREE.Color()), wasA=renderer.getClearAlpha();
     renderer.setClearColor("#000000",0); renderer.setRenderTarget(stageRT); renderer.clear(); renderer.render(stageSc,stageCam);
@@ -5808,14 +6020,15 @@ const booth=(()=>{
     if (!c){ $("biName").textContent="TRY ANYTHING ON"; $("biNote").textContent="Tap an item to see it on your character. Drag beside them to spin."; act.classList.add("hide"); return; }
     $("biName").textContent=c.name; $("biNote").textContent=""; act.classList.remove("hide");
     const have=owned.has(c.id), on=wornIn(c.slot)===c.id, short=c.price-tickets;
-    act.className=have?(on?"off":"on"):short>0?"short":"buy";
-    act.innerHTML=have?(on?"TAKE OFF":"WEAR IT"):short>0?`NEED ${short} MORE`:`BUY ${TICKET_SVG}<b>${c.price}</b>`;
+    if (c.lvl) $("biNote").textContent=(have?"LEVEL "+c.lvl+" REWARD. ":"UNLOCKS AT LEVEL "+c.lvl+". ")+c.note;
+    act.className=have?(on?"off":"on"):c.lvl?"short":short>0?"short":"buy";
+    act.innerHTML=have?(on?"TAKE OFF":"WEAR IT"):c.lvl?`LOCKED  LEVEL ${c.lvl}`:short>0?`NEED ${short} MORE`:`BUY ${TICKET_SVG}<b>${c.price}</b>`;
   }
   function grid(){
     const g=$("boothGrid"); g.replaceChildren(...COSMETICS.filter(c=>c.slot===B.slot).map(c=>{
       const b=document.createElement("button"), on=wornIn(c.slot)===c.id;
-      b.type="button"; b.dataset.id=c.id; b.className="item"+(B.sel===c.id?" sel":"")+(on?" worn":"");
-      b.innerHTML=`<img alt="" src="${portrait(c)}"><span>${c.name}</span><em>${owned.has(c.id)?(on?"WEARING":"OWNED"):TICKET_SVG+c.price}</em>`;
+      b.type="button"; b.dataset.id=c.id; b.className="item"+(B.sel===c.id?" sel":"")+(on?" worn":"")+(c.lvl?(owned.has(c.id)?" reward":" reward locked"):"");
+      b.innerHTML=`<img alt="" src="${portrait(c)}"><span>${c.name}</span><em>${owned.has(c.id)?(on?"WEARING":c.lvl?"LV "+c.lvl+" REWARD":"OWNED"):c.lvl?"LOCKED  LV "+c.lvl:TICKET_SVG+c.price}</em>`;
       b.onclick=()=>{ B.sel=c.id; B.spin=0; audio.play("ui_pick",{v:COS_SLOTS.findIndex(s=>s[0]===c.slot)%3,gain:0.5,ui:true}); grid(); info(); };
       return b; }));
   }
@@ -5827,12 +6040,14 @@ const booth=(()=>{
     const c=B.sel&&COS.get(B.sel); if (!c) return;
     const set=(slot,id)=>{ myFit=cleanFit([...myFit.split(",").filter(x=>COS.get(x)?.slot!==slot),id].join(",")); };
     if (!owned.has(c.id)){
+      if (c.lvl){ audio.play("ui_deny"); return; }
       if (tickets<c.price){ audio.play("ui_deny"); return; }
       tickets-=c.price; owned.add(c.id); set(c.slot,c.id); audio.play("ui_buy",{vary:0}); B.pop=true;
     } else if (wornIn(c.slot)===c.id){ set(c.slot,""); B.sel=null; audio.play("ui_back",{gain:0.7,ui:true}); }
     else { set(c.slot,c.id); audio.play("ui_click",{ui:true}); B.pop=true; }
     save(); grid(); info();
   };
+  B.unlock=id=>{ owned.add(id); save(); if (B.open){ grid(); info(); } };
   B.show=()=>{ B.open=true; B.spin=0; B.sel=wornIn(B.slot); audio.start(); $("menu").classList.add("boothing"); $("booth").classList.remove("hide");
     saveTokens(); tabs(); grid(); info(); };
   B.close=()=>{ if (!B.open) return; B.open=false; B.sel=null; $("menu").classList.remove("boothing"); $("booth").classList.add("hide"); };
@@ -6060,18 +6275,19 @@ function setPaused(v){
   if (paused){ fireUp(); for (const k in keys) keys[k]=false; releaseTouches(); matchRow(); }
 }
 function saveOpts(){ try{ localStorage.setItem("bh_opts",JSON.stringify(opts)); }catch(e){} }
-for (const [id,key,isCheck] of [["sSens","sens"],["sVol","vol"],["sMusic","music"],["sSfx","sfx"],["sShake","shake"],["sGrain","grain"],["sHigh","high",true],["sAuto","auto",true],["sPadSens","padSens"],["sPadInv","padInvert",true],["sPadAssist","padAssist",true],["sRumble","rumble",true]]){
+for (const [id,key,isCheck] of [["sSens","sens"],["sVol","vol"],["sMusic","music"],["sSfx","sfx"],["sShake","shake"],["sGrain","grain"],["sHigh","high",true],["sAuto","auto",true],["sPadSens","padSens"],["sPadInv","padInvert",true],["sPadAssist","padAssist",true],["sRumble","rumble",true],["sPerf","perf",true]]){
   const el=$(id); if (isCheck) el.checked=opts[key]; else el.value=opts[key];
-  el.oninput=()=>{ opts[key]=isCheck?el.checked:+el.value; if (key==="vol"&&opts.mute){ opts.mute=false; soundButton(); } saveOpts(); if (key==="vol"||key==="music"||key==="sfx"){ audio.volume(); if (key==="sfx") audio.play("ui_click",{gap:0.12}); } if (key==="high") resize(); if (key==="grain") grainLayer(); };
+  el.oninput=()=>{ opts[key]=isCheck?el.checked:+el.value; if (key==="vol"&&opts.mute){ opts.mute=false; soundButton(); } saveOpts(); if (key==="vol"||key==="music"||key==="sfx"){ audio.volume(); if (key==="sfx") audio.play("ui_click",{gap:0.12}); } if (key==="high") resize(); if (key==="grain") grainLayer(); if (key==="perf") perfShow(); };
 }
 /* SOUND ON / OFF on the home screen silences everything and is remembered */
+perfShow(); levelRefresh();
 function soundButton(){ const off=!!opts.mute; $("muteBtn").classList.toggle("off",off); $("muteBtn").setAttribute("aria-pressed",off); $("muteLabel").textContent=off?"SOUND OFF":"SOUND ON"; }
 $("muteBtn").onclick=e=>{ e.currentTarget.blur(); opts.mute=!opts.mute; saveOpts(); audio.volume(); soundButton(); };
 soundButton();
 if (!isTouch) $("lAuto").classList.add("hide");
 /* ---- save code: tickets, tokens, cosmetics and skins live in this browser's storage and survive every update at the same web address.
    The code carries them to a different address (a new link, another site that embeds the game) or another device. ---- */
-const SAVE_KEYS=["bh_tokens","bh_tickets","bh_owned","bh_fit","bh_skins","bh_skin","bh_name","bh_cls","bh_mode","bh_map","bh_opts"];
+const SAVE_KEYS=["bh_xp","bh_tokens","bh_tickets","bh_owned","bh_fit","bh_skins","bh_skin","bh_name","bh_cls","bh_mode","bh_map","bh_opts"];
 function saveNote(t){ const n=$("saveNote"); n.textContent=t; n.classList.remove("hide"); }
 $("saveExport").onclick=async e=>{ e.currentTarget.blur(); const o={v:1}; for (const k of SAVE_KEYS){ try{ const v=localStorage.getItem(k); if (v!==null) o[k]=v; }catch(x){} }
   const code="BH1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -6291,7 +6507,7 @@ function onEvent(e){
     case "encore": { const [,id,x,y,z]=e; ring(x,y+0.3,z,5,"#ff4f9a",0.7,2); ball(x,y+1.4,z,2.4,"#ff4f9a"); comic(x,y+3,z,"ENCORE!","#ff4f9a",3.4);
       audio.at("encore",x,y,z,{gain:1}); if (mine(id)) cam.flash=0.3; break; }
     case "win": { const [,,name,skin,team,crew,fit,fits]=e; startShow(name,skin,team,crew,cleanFit(fit),(fits||[]).map(cleanFit)); break; }
-    case "mend": { const [,tid,amt,x,y,z]=e; burst(x,y,z,"#8dff4d",3,5,0.16,10,0.4); flashSprite(x,y,z,"#c9ff9a",0.9,0.1); const q=who(tid); if (q) q.flash=0.3;
+    case "mend": { const [,tid,amt,x,y,z,healer,got]=e; if (healer&&healer===net.myId&&got>0) xpGain(got*XP_PAY.healHp,"HEALING","#8dff4d",true); burst(x,y,z,"#8dff4d",3,5,0.16,10,0.4); flashSprite(x,y,z,"#c9ff9a",0.9,0.1); const q=who(tid); if (q) q.flash=0.3;
       if (mine(tid)){ cam.heal=1; audio.play("heal",{gain:0.25,gap:0.25,max:2}); } break; }
     case "mic": { const [,id,on]=e, q=who(id); if (q) q.mic=!!on; if (!mine(id)) audio.at("ui_click",q?q.x:0,q?q.y+1:0,q?q.z:0,{rate:on?1.3:0.9,gain:0.5,max:4}); break; }
     case "swing": { const [,id,x,y,z,yaw,hits]=e, q=who(id), A=q&&avatars.get(q.id); if (A) A.swing=1;
@@ -6372,7 +6588,7 @@ function onEvent(e){
         const g=viewGuns[w]; g.position.z+=w===0?0.22:w===2?0.16:0.07; g.rotation.x+=w===0?0.25:w===2?0.18:0.05; }
       break; }
     case "knock": { const [,id,kx,ky,kz]=e; if (net.mode==="client"&&mine(id)&&p){ p.kx+=kx; p.kz+=kz; if (ky>0.5){ p.vy=Math.max(p.vy,0)+ky; p.ground=false; } } break; }
-    case "hit": { const [,tid,by,dmg,x,y,z,band,head]=e, col=band>=0?WEAPONS[band].color:"#ff2e88", q=who(tid);
+    case "hit": { const [,tid,by,dmg,x,y,z,band,head]=e; if (by===net.myId&&tid!==net.myId&&band===3&&head) xpGain(XP_PAY.head,"HEADSHOT","#1ff2e8"); const col=band>=0?WEAPONS[band].color:"#ff2e88", q=who(tid);
       if (q){ q.flash=1; punch(q,{x:rnd(-5,5),z:rnd(-5,5),sq:dmg>20?1.8:0.7}); }
       burst(x,y+1.3,z,col,7,9,0.24,14,0.55); burst(x,y+1.3,z,"#ffffff",3,7,0.12,8,0.25); flashSprite(x,y+1.3,z,col,1.7,0.12);
       if (dmg>20&&Math.random()<0.7){ if (!wallSplat(x,y+1.1,z,col,1.4)) splat(x+rnd(-0.7,0.7),y+0.5,z+rnd(-0.7,0.7),col,rnd(0.9,1.5)); }
@@ -6382,6 +6598,7 @@ function onEvent(e){
         const a=who(by); if (a&&by!==tid) dirs.push({x:a.x,z:a.z,t:0}); if (dirs.length>5) dirs.shift(); }
       break; }
     case "kill": { if (e[9]) vinnyPop(); const [,kid,vid,x,y,z,streak,multi,band]=e, k=who(kid), v=who(vid), col=v?colorOf(v):"#ff2e88";
+      if (kid&&kid===net.myId&&vid!==kid){ xpGain(XP_PAY.kill,"KNOCKOUT","#ffe234"); if (band===-1) xpGain(XP_PAY.melee,"MELEE BONUS","#ff2e88"); }
       if (v){ v.dead=true; v.killedBy=k&&k!==v?{x:k.x,z:k.z}:null; }
       burst(x,y+1.2,z,col,30,13,0.36,20,1.2); burst(x,y+1.2,z,"#ffffff",8,11,0.18); burst(x,y+1.4,z,col,16,9,0.28,7,1.5,1); burst(x,y+1.4,z,"#fbf3e2",8,8,0.22,6,1.3,1); notes(x,y,z,6);
       ring(x,y+0.2,z,5.5,col,0.6,2); ball(x,y+1.2,z,2.5,col);
@@ -6797,10 +7014,19 @@ function tick(){
   }
 }
 let lastFrame=now(), slowTime=0, frames=0;
+/* ping and frame counter */
+let perfAcc=0, perfN=0, perfAt=0;
+function perfShow(){ const on=!!opts.perf; $("perf").classList.toggle("hide",!on); document.body.classList.toggle("perf",on); const s=$("sPerf"); if (s) s.checked=on; }
+function perfTick(raw){
+  if (!opts.perf||!(raw>0)) return; perfAcc+=raw; perfN++; perfAt+=raw; if (perfAt<0.5) return;
+  const fps=Math.min(999,Math.round(perfN/perfAcc)); perfAcc=perfN=perfAt=0;
+  const f=$("pFps"); f.firstChild.textContent=String(fps); f.style.setProperty("--c",fps>=50?"#1ff2e8":fps>=30?"#ffe234":"#ff2e88");
+  const ms=net.mode==="client"?Math.round(net.rtt*1000):0, pg=$("pPing"); pg.firstChild.textContent=String(ms); pg.style.setProperty("--c",ms<60?"#8dff4d":ms<130?"#ffe234":"#ff2e88");
+}
 let frozen=false;
 function frame(fixed){
   if (frozen&&typeof fixed!=="number") return;
-  const t=now(), raw_=t-lastFrame, dt=typeof fixed==="number"&&frozen?fixed:Math.min(0.1,raw_); lastFrame=t; frames++;
+  const t=now(), raw_=t-lastFrame, dt=typeof fixed==="number"&&frozen?fixed:Math.min(0.1,raw_); lastFrame=t; frames++; perfTick(raw_); CAMO_T.value=t;
   const phase=(((audio.beatTime()??songTime())%CFG.beat)+CFG.beat)%CFG.beat/CFG.beat, pulse=Math.pow(1-phase,3);
   if (net.mode){
     if (net.mode==="client") predict(dt); else syncHostView();
