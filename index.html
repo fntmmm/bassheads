@@ -268,6 +268,14 @@
 
   /* ---------- HUD ---------- */
   #hud{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+  #scope{position:absolute;inset:0;opacity:0}
+  #scope .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 30vmin,rgba(8,4,16,.55) 34vmin,rgba(8,4,16,.96) 44vmin)}
+  #scope .vig.soft{background:radial-gradient(circle at 50% 50%,transparent 0,transparent 42vmin,rgba(8,4,16,.5) 74vmin)}
+  #scope .hx,#scope .vx{position:absolute;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(13,7,24,.7)}
+  #scope .hx{left:calc(50% - 34vmin);width:68vmin;top:calc(50% - .5px);height:1px}
+  #scope .vx{top:calc(50% - 34vmin);height:68vmin;left:calc(50% - .5px);width:1px}
+  #scope .hole{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid #ff2e88;border-radius:50%;box-shadow:0 0 12px #ff2e88}
+  #scope.tp .hx,#scope.tp .vx,#scope.tp .hole{display:none}
   #cross{position:absolute;left:50%;top:50%}
   #cross i{position:absolute;background:#fff;box-shadow:0 0 0 1.5px var(--ink);border-radius:2px}
   #cross .dot{width:4px;height:4px;left:-2px;top:-2px;border-radius:50%}
@@ -432,6 +440,7 @@
 <div id="hud" class="hide">
   <div id="dmg"></div>
   <div id="dirs"></div>
+  <div id="scope"><i class="vig"></i><i class="hx"></i><i class="vx"></i><i class="hole"></i></div>
   <div id="cross"><i class="dot"></i><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i></div>
   <svg id="hitm" viewBox="0 0 52 52"><path d="M6 6l13 13M46 6L33 19M6 46l13-13M46 46L33 33" stroke="#0d0718" stroke-width="8" stroke-linecap="round" fill="none"/><path id="hitp" d="M6 6l13 13M46 6L33 19M6 46l13-13M46 46L33 33" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
   <div id="score"></div>
@@ -542,7 +551,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.4 · DEC 15 2026 04:57</div>
+  <div id="ver">v1.5 · DEC 15 2026 05:11</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm8.6 5.3l1.7 1.3-2 3.5-2-.8a7.8 7.8 0 01-1.7 1l-.3 2.2h-4l-.3-2.2a7.8 7.8 0 01-1.7-1l-2 .8-2-3.5 1.7-1.3a8 8 0 010-2l-1.7-1.3 2-3.5 2 .8a7.8 7.8 0 011.7-1l.3-2.2h4l.3 2.2a7.8 7.8 0 011.7 1l2-.8 2 3.5-1.7 1.3a8 8 0 010 2z"/></svg>SETTINGS</button></div>
 
@@ -5664,7 +5673,7 @@ function updateCtf(t,dt){
   const me_=me(), carrying=on&&!!me_&&view.flags.some(f=>f.s===1&&f.c===me_.id), h=$("ctfHud");
   h.classList.toggle("hide",!on); if (on){ const mf=view.flags[me_?me_.team:0], stolen=!!mf&&mf.s===1; h.textContent=carrying?"YOU HAVE THE NOTE - RUN IT HOME":stolen?"THEY HAVE YOUR NOTE - GET IT BACK":"STEAL THEIR NOTE"; h.classList.toggle("hot",carrying||stolen); }
 }
-let vClap=0, vSwing=0, ultMine=0, redT=0, redBoom=0, sightEnd=0, sightWas=false;
+let ads=0, adsHold=0, vClap=0, vSwing=0, ultMine=0, redT=0, redBoom=0, sightEnd=0, sightWas=false;
 const micOut=p=>(now()<micLocalT?micLocal:!!(p&&p.mic));
 let boardOpen=false;
 let firstPerson=false, noLock=!canvas.requestPointerLock, paused=false, mySelected=0, triggerHeld=false, assist=null;
@@ -5738,7 +5747,7 @@ function holdMouse(){
   const nowT=performance.now(), dtE=Math.min(0.05,(nowT-edgeT)/1000); edgeT=nowT;
   if (noLock&&net.mode&&!isTouch&&!paused&&!shopOpen&&!classOpen&&!show&&!view.winner){      // no mouse lock (embedded page): keep turning while the cursor rests at the edge
     const k=v=>Math.sign(v)*Math.max(0,(Math.abs(v)-0.8)/0.2);
-    look.yaw-=k(edgeX)*2.6*dtE*opts.sens; look.pitch=clamp(look.pitch-k(edgeY)*1.6*dtE*opts.sens,-1.3,1.3); }
+    look.yaw-=k(edgeX)*2.6*dtE*opts.sens*adsK(); look.pitch=clamp(look.pitch-k(edgeY)*1.6*dtE*opts.sens*adsK(),-1.3,1.3); }
   const playing=!!net.mode&&!isTouch&&!paused&&!shopOpen&&!classOpen&&!show&&!view.winner;
   $("capture").classList.toggle("hide",!playing||noLock||padOn||document.pointerLockElement===canvas);
   canvas.style.cursor=playing?"none":"";
@@ -5750,7 +5759,7 @@ canvas.addEventListener("mousedown",e=>{
 });
 addEventListener("mouseup",e=>{ if (e.button===0&&!isTouch) fireUp(); });
 addEventListener("mousemove",e=>{ if (net.mode&&!isTouch&&!paused&&locked()){
-  look.yaw-=e.movementX*0.0039*opts.sens; look.pitch=clamp(look.pitch-e.movementY*0.0036*opts.sens,-1.3,1.3); } });
+  const k=adsK(); look.yaw-=e.movementX*0.0039*opts.sens*k; look.pitch=clamp(look.pitch-e.movementY*0.0036*opts.sens*k,-1.3,1.3); } });
 document.addEventListener("pointerlockchange",()=>{
   if (!net.mode||isTouch) return;
   if (document.pointerLockElement===canvas){ everLocked=true; setPaused(false); } else { fireUp(); setPaused(true); }
@@ -5853,7 +5862,7 @@ const fingers=new Map();
       move.x=(f.x-f.sx)*s; move.z=-(f.y-f.sy)*s; knob.style.transform=`translate(${ox}px,${oy}px)`;
     } else if (f.type==="look"||f.type==="fire"){        // dragging the fire button aims too
       const boost=1+Math.min(1.2,Math.hypot(dx,dy)/26), slow=assist?0.6:1;
-      look.yaw-=dx*0.0052*boost*opts.sens*slow; look.pitch=clamp(look.pitch-dy*0.0038*boost*opts.sens*slow,-1.2,1.2);
+      const ak=adsK(); look.yaw-=dx*0.0052*boost*opts.sens*slow*ak; look.pitch=clamp(look.pitch-dy*0.0038*boost*opts.sens*slow*ak,-1.2,1.2);
     }
   });
   const end=e=>{ const f=fingers.get(e.pointerId); if (!f) return; fingers.delete(e.pointerId);
@@ -6036,7 +6045,7 @@ function onEvent(e){
       { const S=[["shot0",1],["shot1",1],["shot2",1],["shot2",0.5],["shot0",1.35],["boom",1.5]][w]; if (mine(id)) audio.play(S[0],{rate:S[1],gain:[0.85,0.5,0.55,0.8,0.7,0.8][w],send:[0.14,0.06,0.16,0.2,0.14,0.3][w],max:6}); else audio.at(S[0],x,y,z,{rate:S[1],gain:[0.75,0.45,0.5,0.8,0.6,0.8][w],max:6}); }
       let mx=x,my=y,mz=z; if (q&&!mine(id)){ mx=q.x-Math.sin(q.yaw)*1.3+Math.cos(q.yaw)*0.2; my=q.y+1.3; mz=q.z-Math.cos(q.yaw)*1.3-Math.sin(q.yaw)*0.2; }
       flashSprite(mx,my,mz,col,([2.1,0.85,1.5,1.8,1.9,2.4][w])*(mine(id)&&firstPerson?0.6:1)); burst(mx,my,mz,col,w===0?8:w===2?5:2,7,0.13,6,0.22);
-      if (mine(id)){ cam.shake+=[0.2,0.035,0.11,0.17,0.13,0.3][w]; cam.kickP+=[0.035,0.0055,0.022,0.045,0.03,0.05][w]; cam.spread=Math.min(1,cam.spread+(w===1?0.25:0.8));
+      if (mine(id)){ cam.shake+=[0.2,0.035,0.11,0.17,0.13,0.3][w]; cam.kickP+=[0.035,0.0055,0.022,0.045,0.03,0.05][w]; if (w===3) adsHold=now()+0.55; cam.spread=Math.min(1,cam.spread+(w===1?0.25:0.8));
         const g=viewGuns[w]; g.position.z+=w===0?0.22:w===2?0.16:0.07; g.rotation.x+=w===0?0.25:w===2?0.18:0.05; }
       break; }
     case "knock": { const [,id,kx,ky,kz]=e; if (net.mode==="client"&&mine(id)&&p){ p.kx+=kx; p.kz+=kz; if (ky>0.5){ p.vy=Math.max(p.vy,0)+ky; p.ground=false; } } break; }
@@ -6159,7 +6168,16 @@ function updateNums(dt){
 /* ---------------- CAMERA + AIM ---------------- */
 const dir=new THREE.Vector3();
 let camDist=4.6;
+/* the LONG NOTE looks down its scope whenever it is firing: first person through the scope, third person pulled in over the shoulder */
+const adsK=()=>1-0.55*ads;
+function updateAds(dt){
+  const p=me(), want=!!net.mode&&!!p&&!p.dead&&p.w>=0&&inp.w===3&&!micOut(p)&&!paused&&!shopOpen&&!classOpen&&!show&&!view.winner&&(triggerHeld||inp.fire||now()<adsHold);
+  ads+=((want?1:0)-ads)*Math.min(1,dt*(want?20:8)); if (ads<0.003&&!want) ads=0;
+  const sc=$("scope"); sc.style.opacity=ads.toFixed(3); sc.classList.toggle("tp",!firstPerson); sc.firstChild.classList.toggle("soft",!firstPerson);
+  $("cross").style.opacity=ads>0.5&&firstPerson?0:1;
+}
 function placeCamera(dt){
+  updateAds(dt);
   const p=me();
   if (!net.mode||!p){            // menu: the camera admires your character on the stage
     const t=now(), wide=camera.aspect>1.1;
@@ -6175,7 +6193,7 @@ function placeCamera(dt){
   if (firstPerson) camera.position.set(p.x,p.y+1.85,p.z);
   else {
     const o={x:p.x,y:p.y+2.35,z:p.z}, tall=camera.aspect<1.1;
-    const side=tall?0.75:1.15, back=tall?5.6:4.5;
+    const side=(tall?0.75:1.15)*(1+0.45*ads), back=(tall?5.6:4.5)*(1-0.3*ads);
     const tx=o.x+Math.cos(yaw)*side-dir.x*back, ty=o.y-dir.y*back, tz=o.z-Math.sin(yaw)*side-dir.z*back;
     const d={x:tx-o.x,y:ty-o.y,z:tz-o.z}, l=Math.hypot(d.x,d.y,d.z); d.x/=l; d.y/=l; d.z/=l;
     const room=Math.max(0.3,rayWorld(o,d,l)-0.25);
@@ -6327,7 +6345,7 @@ function pollPad(dt){
     if (lx||ly){ padMove[0]=lx; padMove[1]=-ly; }
     /* aim: fine control near the middle, fast at the edge, and the turn speeds up a little if the stick is held out */
     const r=Math.hypot(rx,ry); padTurn=r>0.92?Math.min(1,padTurn+dt*2.6):Math.max(0,padTurn-dt*6);
-    const sens=(opts.sens||1)*(opts.padSens||1)*(1+padTurn*0.55)*padAssistK(), cv=v=>v*(0.35+0.65*Math.abs(v));
+    const sens=(opts.sens||1)*(opts.padSens||1)*(1+padTurn*0.55)*padAssistK()*adsK(), cv=v=>v*(0.35+0.65*Math.abs(v));
     look.yaw-=cv(rx)*3.2*sens*dt; look.pitch=clamp(look.pitch-cv(ry)*(opts.padInvert?-1:1)*2.2*sens*dt,-1.3,1.3);
     const rt=Math.max(val(7),b(7)?1:0); if (rt>0.4&&!triggerHeld){ padFiring=true; fireDown(); } else if (rt<0.25&&padFiring){ padFiring=false; if (triggerHeld) fireUp(); }
     if (edge(0)) act("jump"); if (edge(1)||edge(5)||edge(10)) act("dash"); if (edge(2)||edge(4)||(val(6)>0.5&&!prev[6])) act("parry"); if (edge(3)) act("drop");
@@ -6398,9 +6416,9 @@ function frame(fixed){
   ultMine=Math.max(0,ultMine-dt); redT=Math.max(0,redT-dt); redBoom=Math.max(0,redBoom-dt*1.6);
   { const rw=$("redWorld"); const o=redT>0?Math.min(1,(2.4-redT)*7,redT*1.8)+redBoom*0.5:redBoom*0.5; rw.style.opacity=Math.min(1,o).toFixed(3); }
   cam.dash=Math.max(0,cam.dash-dt*2.6); cam.flash=Math.max(0,cam.flash-dt*1.4); cam.ult=Math.max(0,cam.ult-dt*2);
-  const fov=(camera.aspect<1.1?82:72)+cam.punch+cam.dash*10+pulse*0.35; if (Math.abs(camera.fov-fov)>0.02){ camera.fov=fov; camera.updateProjectionMatrix(); }
+  const fov0=(camera.aspect<1.1?82:72)+cam.punch+cam.dash*10+pulse*0.35, fov=fov0+((firstPerson?24:34)-fov0)*ads; if (Math.abs(camera.fov-fov)>0.02){ camera.fov=fov; camera.updateProjectionMatrix(); }
   viewRig.visible=firstPerson&&!!net.mode;
-  viewGuns.forEach((g,i)=>{ const p=me(); g.visible=!!p&&!p.dead&&ultMine<=0&&i===(micOut(p)?WEAPONS.length:inp.w); const k=Math.min(1,dt*13), sway=p?Math.sin((p.walk||0))*0.012:0;
+  viewGuns.forEach((g,i)=>{ const p=me(); g.visible=!!p&&!p.dead&&ultMine<=0&&i===(micOut(p)?WEAPONS.length:inp.w)&&!(i===3&&ads>0.4); const k=Math.min(1,dt*13), sway=p?Math.sin((p.walk||0))*0.012:0;
     g.position.x+=((i===5?0:0.3)+sway-g.position.x)*k; g.position.y+=((i===5?-0.2:-0.27)+Math.abs(sway)-g.position.y)*k; g.position.z+=((i===5?-0.5:-0.66)-g.position.z)*k; g.rotation.x*=1-k; g.scale.setScalar(i===5?0.78:0.62);
     if (i===5&&g.visible) poseCymbals(g.userData.cym,vClap>0?1-vClap:0,1);
     if (i===WEAPONS.length&&vSwing>0){ const u=1-vSwing; g.rotation.x=u<0.25?-1.4*(u/0.25):-1.4+2.6*Math.min(1,(u-0.25)/0.35); g.position.z-=Math.sin(u*Math.PI)*0.3; g.position.y+=Math.sin(u*Math.PI)*0.12; } });
