@@ -256,17 +256,19 @@
   #ver{position:fixed;right:max(18px,env(safe-area-inset-right));top:calc(max(16px,env(safe-area-inset-top)) + 58px);text-align:right;z-index:21;font-family:var(--head);font-size:15px;letter-spacing:.14em;color:rgba(244,234,210,.78);text-shadow:0 2px 0 rgba(18,8,28,.8);pointer-events:none}
   @media (max-width:560px){#discordBtn span{display:none}#discordBtn{padding:9px 11px}}
   .padnav button:focus,.padnav a:focus,.padnav input:focus{outline:3px solid #ffe234;outline-offset:3px}
-  #muteBtn,#setBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;
+  #muteBtn,#setBtn,#fsBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;
     font-family:var(--head);font-size:21px;letter-spacing:.09em;color:var(--ink);background:var(--dirt),#f4ead2;clip-path:var(--torn);transition:transform .12s,filter .12s}
-  #muteBtn svg,#setBtn svg{width:24px;height:24px;display:block}
+  #muteBtn svg,#setBtn svg,#fsBtn svg{width:24px;height:24px;display:block}
   #setBtn{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px)}
-  @media (max-width:560px),(max-height:400px){#muteBtn,#setBtn{font-size:0;padding:8px;gap:0}#setBtn{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 46px)}}
+  #fsBtn{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 112px)}
+  #fsBtn .fsOut,body.isfull #fsBtn .fsIn{display:none}body.isfull #fsBtn .fsOut{display:inline}
+  @media (max-width:560px),(max-height:400px){#muteBtn,#setBtn,#fsBtn{font-size:0;padding:8px;gap:0}#setBtn{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 46px)}#fsBtn{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 92px)}}
   #pause.homeset #matchRow,#pause.homeset #leave{display:none}
   #pause.homeset{z-index:60}
   #saveRow{display:flex;gap:10px}#saveRow .btn{flex:1;font-size:15px;padding:10px 6px}#saveNote{font-size:13px;color:#ffe234;text-align:center;line-height:1.25;min-height:1em}
   #muteBtn .cross,#muteBtn.off .waves{display:none}
   #muteBtn.off{color:#fff;background:var(--dirt),#3a2c4e}#muteBtn.off .cross{display:inline}
-  #muteBtn:hover,#setBtn:hover{filter:brightness(1.12);transform:translateY(-2px)}#muteBtn:active,#setBtn:active{transform:scale(.95)}
+  #muteBtn:hover,#setBtn:hover,#fsBtn:hover{filter:brightness(1.12);transform:translateY(-2px)}#muteBtn:active,#setBtn:active,#fsBtn:active{transform:scale(.95)}
 
   /* ---------- HUD ---------- */
   #hud{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
@@ -347,6 +349,41 @@
   #pause .grp{margin:16px 0 2px;font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--cyan);text-align:left;border-top:2px solid rgba(255,255,255,.14);padding-top:12px}
   #padToast{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:70;font-family:var(--disp);font-size:22px;letter-spacing:.12em;color:#ffe234;background:rgba(13,7,24,.86);padding:10px 22px;border:2px solid #ffe234;opacity:0;pointer-events:none;transition:opacity .25s}
   #padToast.on{opacity:1}
+  #pubBtn{display:block;width:100%;margin:-2px 0 8px;font-family:var(--head);font-size:14px;letter-spacing:.12em;padding:5px 10px;background:rgba(31,242,232,.18);color:var(--cyan);border:2px solid var(--cyan);cursor:pointer}
+  #pubBtn.off{background:rgba(255,46,136,.16);color:#ff7fb4;border-color:#ff7fb4}
+  #pubBtn2{font-family:var(--head);font-size:15px;letter-spacing:.08em;padding:6px 10px;background:rgba(31,242,232,.2);color:#fff;border:2px solid var(--cyan);margin-top:6px;cursor:pointer}
+  #rooms{margin-top:8px}
+  #rooms .roomHead{display:flex;justify-content:space-between;align-items:center;font-family:var(--head);font-size:14px;letter-spacing:.16em;color:var(--cyan);margin-bottom:4px}
+  #roomRefresh{background:none;border:2px solid rgba(255,255,255,.3);color:#fff;font-size:17px;line-height:1;width:30px;height:26px;cursor:pointer}
+  #roomRefresh.spin{animation:rspin .8s linear infinite}@keyframes rspin{to{transform:rotate(360deg)}}
+  #roomList{display:flex;flex-direction:column;gap:5px;max-height:112px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+  #roomList .roomNone{font-size:13px;letter-spacing:.05em;color:#cdbfe6;padding:8px 2px}
+  #roomList .room{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n c" "i c";text-align:left;gap:0 10px;align-items:center;padding:6px 12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:#fff;cursor:pointer}
+  #roomList .room:hover{background:rgba(31,242,232,.2);border-color:var(--cyan)}
+  #roomList .room b{grid-area:n;font-family:var(--head);font-size:17px;letter-spacing:.06em;font-weight:400}
+  #roomList .room span{grid-area:i;font-size:11.5px;letter-spacing:.08em;color:#cdbfe6}
+  #roomList .room i{grid-area:c;font-style:normal;font-family:var(--disp);font-size:22px;color:var(--yellow,#ffe234)}
+  #roomList .room.full{opacity:.5}
+  .padnav #roomList .room:focus{outline:3px solid #ffe234}
+  @media (max-height:520px){#roomList{max-height:84px}#roomList .room{padding:3px 10px}#roomList .room b{font-size:15px}#roomList .room i{font-size:18px}#pubBtn{margin-bottom:5px;font-size:12px;padding:3px 8px}}
+
+  #osk{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(13,7,24,.78)}
+  #osk.hide{display:none}
+  #osk .oskCard{background:var(--dirt),rgba(13,7,24,.97);border-top:5px solid var(--cyan);padding:16px 20px 12px;width:min(640px,96vw);text-align:center}
+  #oskTitle{font-family:var(--disp);font-size:24px;letter-spacing:.1em;color:var(--cyan)}
+  #oskText{font-family:var(--disp);font-size:34px;letter-spacing:.14em;min-height:48px;line-height:48px;margin:6px 0 10px;background:rgba(255,255,255,.08);border-bottom:3px solid var(--pink);color:#fff;overflow:hidden;white-space:pre}
+  #oskText i{display:inline-block;width:3px;height:30px;background:var(--yellow,#ffe234);vertical-align:middle;margin-left:2px;animation:oskb 1s steps(1) infinite}
+  @keyframes oskb{50%{opacity:0}}
+  #oskKeys{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+  #oskKeys button{font:800 18px var(--ui);padding:9px 0;background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.22);cursor:pointer}
+  #oskKeys button.wide{grid-column:span 2;background:rgba(255,46,136,.35)}
+  #oskKeys button.done{grid-column:span 3;background:var(--cyan);color:var(--ink)}
+  #oskKeys button.space{grid-column:span 3}
+  .oskHint{margin-top:9px;font-size:12px;letter-spacing:.1em;color:#cdbfe6}.oskHint b{color:#ffe234}
+  #pause .padmap{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;text-align:left;font-size:12.5px;letter-spacing:.06em;margin:6px 0 4px;color:#cdbfe6}
+  #pause .padmap b{color:#ffe234;font-weight:900;white-space:nowrap}
+  @media (max-height:520px){#oskKeys button{padding:5px 0;font-size:15px}#oskText{font-size:26px;min-height:38px;line-height:38px;margin:4px 0 6px}.oskHint{display:none}#osk .oskCard{padding:8px 14px}}
+
   #pause input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
 
   /* ---------- touch ---------- */
@@ -441,6 +478,8 @@
   #tScratch{width:var(--S);height:var(--S);right:calc(var(--sa) + 20px + (var(--F) - var(--S)) / 2);bottom:calc(var(--sb) + 22px + var(--F) + 10px)}
   #tDrop{width:var(--U);height:var(--U);right:calc(var(--sa) + 20px + (var(--F) - var(--U)) / 2);bottom:calc(var(--sb) + 22px + var(--F) + 20px + var(--S))}
   #tMic{width:var(--M);height:var(--M);right:calc(var(--sa) + 44px + var(--F) + var(--J));bottom:calc(var(--sb) + 22px)}
+  #tScope{width:var(--D);height:var(--D);right:calc(var(--sa) + 44px + var(--F) + var(--J) - 4px);bottom:calc(var(--sb) + 22px + var(--M) + 10px)}
+  #tScope svg{width:62%;height:62%;color:#fff}#tScope.on{background:rgba(255,226,52,.55)}
   body.touch #bar{top:max(6px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));gap:4px;max-width:none;flex-wrap:nowrap}
   body.touch #bar button{font-size:11px;padding:3px 7px;min-height:28px}
   body.touch #bar #shopBtn svg{width:14px;height:14px}
@@ -464,9 +503,10 @@
   body.touch #pause .card #leave{position:static}
   @media (orientation:portrait) and (max-width:700px){
     #logo{width:100%;margin:0 0 4px}
-    #muteBtn,#setBtn{top:max(12px,env(safe-area-inset-top));bottom:auto;right:auto;left:max(12px,env(safe-area-inset-left))}
+    #muteBtn,#setBtn,#fsBtn{top:max(12px,env(safe-area-inset-top));bottom:auto;right:auto;left:max(12px,env(safe-area-inset-left))}
     #muteBtn{left:calc(max(12px,env(safe-area-inset-left)) + 52px)}
-    #ver{top:auto;bottom:max(6px,env(safe-area-inset-bottom));right:50%;translate:50% 0;font-size:12px}
+    #fsBtn{left:calc(max(12px,env(safe-area-inset-left)) + 104px)}
+    #ver{display:none}
     body.touch #bar{top:calc(max(6px,env(safe-area-inset-top)) + 40px)}
     body.touch #vitals{top:calc(max(6px,env(safe-area-inset-top)) + 80px)}
     body.touch #perks{top:130px}
@@ -507,6 +547,7 @@
   <button class="tb" id="tScratch" aria-label="Scratch"></button>
   <button class="tb" id="tDrop" aria-label="Drop the bass"></button>
   <button class="tb" id="tMic" aria-label="Microphone"></button>
+  <button class="tb" id="tScope" aria-label="Scope in" style="display:none"></button>
 </div>
 <div id="rotate" class="hide">Turn your phone sideways to play better</div>
 
@@ -519,11 +560,16 @@
   <button id="noLockTab" class="btn main" type="button">OPEN IN NEW TAB</button><button id="noLockPlay" class="btn" type="button">PLAY HERE</button><button id="noLockBack" class="btn" type="button">BACK TO MENU</button></div></div>
 
 <div id="padToast"></div>
+<div id="osk" class="hide" role="dialog" aria-label="On-screen keyboard"><div class="oskCard">
+  <div id="oskTitle">TYPE IT</div><div id="oskText"></div><div id="oskKeys"></div>
+  <div class="oskHint"><b>A</b> TYPE &nbsp; <b>X</b> DELETE &nbsp; <b>Y</b> / <b>START</b> DONE &nbsp; <b>B</b> CANCEL</div>
+</div></div>
 <div id="pause" class="hide"><div class="card">
   <h2>PAUSED</h2>
   <div id="matchRow">
     <div id="botRow"><span>BOTS</span><button type="button" id="noBotBtn" aria-label="Remove a bot">&minus;</button><b id="botCount">0</b><button type="button" id="botBtn" aria-label="Add a bot">+</button></div>
     <button type="button" id="inviteBtn" class="hide"></button>
+    <button type="button" id="pubBtn2" class="hide"></button>
   </div>
   <label>MOUSE / LOOK SPEED <input id="sSens" type="range" min="0.2" max="3" step="0.05" value="1"></label>
   <label>MASTER VOLUME <input id="sVol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
@@ -532,7 +578,12 @@
   <label>SHAKE AND FLASHES <input id="sShake" type="range" min="0" max="1" step="0.05" value="0.8"></label>
   <label>FILM GRAIN <input id="sGrain" type="range" min="0" max="1" step="0.05" value="0.7"></label>
   <label>HIGH GRAPHICS <input id="sHigh" type="checkbox" checked></label>
+  <label>FULL SCREEN <input id="sFull" type="checkbox"></label>
   <label id="lAuto">AUTO FIRE ON TARGET <input id="sAuto" type="checkbox" checked></label>
+  <div class="grp">CONTROLLER BUTTONS</div>
+  <div class="padmap"><b>LEFT STICK</b><span>MOVE</span><b>RIGHT STICK</b><span>AIM</span><b>RT</b><span>FIRE</span><b>A</b><span>JUMP (TAP AGAIN IN THE AIR)</span>
+    <b>B / RB</b><span>FAST FORWARD (DASH)</span><b>LT / X / LB</b><span>REWIND</span><b>Y / D-PAD RIGHT</b><span>THE DROP (ULT)</span>
+    <b>D-PAD LEFT</b><span>MIC</span><b>L3 (CLICK LEFT STICK)</b><span>SNIPER SCOPE IN / OUT</span><b>D-PAD UP</b><span>SHOP</span><b>D-PAD DOWN / R3</b><span>CAMERA</span><b>BACK</b><span>HOLD FOR SCORES</span><b>START</b><span>PAUSE</span></div>
   <div class="grp">CONTROLLER</div>
   <label>STICK LOOK SPEED <input id="sPadSens" type="range" min="0.3" max="2.5" step="0.05" value="1"></label>
   <label>INVERT LOOK UP / DOWN <input id="sPadInv" type="checkbox"></label>
@@ -586,11 +637,13 @@
   <div id="mapNote"></div>
   <button class="btn main" id="soloBtn">PRACTICE VS BOTS</button>
   <button class="btn alt" id="hostBtn">THROW A BLOCK PARTY</button>
+  <button type="button" id="pubBtn" aria-label="Public or invite only"></button>
   <div class="row"><input id="code" class="field" maxlength="5" placeholder="Room code" autocomplete="off"><button class="btn" id="joinBtn">JOIN</button></div>
+  <div id="rooms"><div class="roomHead"><span>OPEN PARTIES</span><button type="button" id="roomRefresh" aria-label="Refresh the party list">&#8635;</button></div><div id="roomList"></div></div>
   <div id="status">Loading...</div>
   </div>
   <div id="bank"><svg class="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd21f" stroke="#12081c" stroke-width="3"/><path d="M19 8v11.5a3.6 3 0 11-2.4-2.8V8l7 2.4v3z" fill="#12081c"/></svg><b id="menuTokens">100</b> tokens &middot; spend them in a match at the <u>SHOP</u></div>
-  <div class="help"><b>WASD</b> move &middot; <b>Space</b> double jump &middot; <b>Shift</b> fast forward &middot; <b>Click</b> fire &middot; <b>Right click</b> rewind &middot; <b>G</b> pull out the mic &middot; <b>Q</b> the drop &middot; <b>B</b> shop &middot; <b>Tab</b> scores &middot; <b>V</b> view &middot; <b>Esc</b> settings</div><div class="help"><b>CONTROLLER</b> &middot; <b>L stick</b> move &middot; <b>R stick</b> aim &middot; <b>RT</b> fire &middot; <b>LT</b> rewind &middot; <b>A</b> jump &middot; <b>B</b> fast forward &middot; <b>Y</b> the drop &middot; <b>D-pad left</b> mic &middot; <b>Back</b> scores &middot; <b>Start</b> settings</div></div>
+  <div class="help"><b>WASD</b> move &middot; <b>Space</b> double jump &middot; <b>Shift</b> fast forward &middot; <b>Click</b> fire &middot; <b>Right click</b> rewind &middot; <b>G</b> pull out the mic &middot; <b>Z</b> or <b>middle click</b> sniper scope &middot; <b>Q</b> the drop &middot; <b>B</b> shop &middot; <b>Tab</b> scores &middot; <b>V</b> view &middot; <b>Esc</b> settings</div><div class="help"><b>CONTROLLER</b> &middot; <b>L stick</b> move &middot; <b>R stick</b> aim &middot; <b>RT</b> fire &middot; <b>LT</b> rewind &middot; <b>A</b> jump &middot; <b>B</b> fast forward &middot; <b>Y</b> or <b>D-pad right</b> the drop &middot; <b>L3</b> sniper scope &middot; <b>D-pad left</b> mic &middot; <b>Back</b> scores &middot; <b>Start</b> settings</div></div>
   <div id="booth" class="hide" aria-label="Ticket booth">
     <header><h2 id="boothTitle"></h2><div class="bal"><svg class="tix" viewBox="0 0 40 26"><path d="M3 2h34v7a4 4 0 000 8v7H3v-7a4 4 0 000-8z" fill="#ff5fa2" stroke="#12081c" stroke-width="3" stroke-linejoin="round"/></svg><b id="boothTickets">100</b></div></header>
     <nav id="boothTabs"></nav>
@@ -599,12 +652,14 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.7 · DEC 15 2026 14:05</div>
+  <div id="ver">v1.8 · DEC 15 2026 14:41</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
+  <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm8.6 5.3l1.7 1.3-2 3.5-2-.8a7.8 7.8 0 01-1.7 1l-.3 2.2h-4l-.3-2.2a7.8 7.8 0 01-1.7-1l-2 .8-2-3.5 1.7-1.3a8 8 0 010-2l-1.7-1.3 2-3.5 2 .8a7.8 7.8 0 011.7-1l.3-2.2h4l.3 2.2a7.8 7.8 0 011.7 1l2-.8 2 3.5-1.7 1.3a8 8 0 010 2z"/></svg>SETTINGS</button></div>
 
 <div id="bar" class="hide">
   <button id="menuBtn"><kbd>ESC</kbd> SETTINGS</button>
+  <button id="fsBar" type="button" aria-label="Full screen">FULL SCREEN</button>
   <button id="shopBtn"><kbd>B</kbd> SHOP <svg class="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd21f" stroke="#12081c" stroke-width="3"/><path d="M19 8v11.5a3.6 3 0 11-2.4-2.8V8l7 2.4v3z" fill="#12081c"/></svg> <span id="shopCount">0</span></button>
   <button id="scoresBtn">SCORES</button>
 </div>
@@ -1180,7 +1235,7 @@ function hostGame(solo){
   const code=Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
   const peer=makePeer(PREFIX+code); if (!peer) return;
   net.peer=peer; net.code=code;
-  peer.on("open",()=>{ if (net.mode!=="host"){ net.mode="host"; startPlaying(); } });
+  peer.on("open",()=>{ if (net.mode!=="host"){ net.mode="host"; startPlaying(); if (pubWant) startAnnounce(); } });
   peer.on("error",e=>{ if (!net.mode) status("Could not host ("+e.type+"). Try again."); });
   peer.on("disconnected",()=>{ if (!peer.destroyed) peer.reconnect(); });
   peer.on("connection",conn=>{
@@ -1232,6 +1287,68 @@ function joinGame(){
     conn.on("close",()=>{ if (net.mode==="client") fail("The host left the party."); });
   });
 }
+/* ---------------- THE LOBBY BOARD: public parties, with no server of ours ----------------
+   One browser at a time keeps the board under a well-known free PeerJS id. Public hosts tell it about their party every few
+   seconds, the menu asks it for the list, and an entry nobody refreshes disappears. If the browser holding the board closes,
+   the next one that notices takes the id over. Invite-only parties never tell it anything. */
+const BOARD_ID=PREFIX+"lobbyboard", BOARD_TTL=18;
+const board={peer:null,reg:null,rooms:new Map(),claiming:null};
+let pubWant=true; try{ pubWant=localStorage.getItem("bh_pub")!=="0"; }catch(e){}
+const roomOk=r=>r&&typeof r==="object"&&typeof r.code==="string"&&/^[A-HJ-NP-Z2-9]{5}$/.test(r.code);
+const cleanRoom=r=>({code:r.code,name:cleanName(r.name),mode:String(r.mode||"").slice(0,18),map:String(r.map||"").slice(0,18),n:clamp(Math.floor(+r.n)||1,1,15),max:clamp(Math.floor(+r.max)||15,2,15)});
+function boardLocal(m,conn){
+  if (!m||typeof m!=="object") return null;
+  const t=now(); for (const [k,v] of board.rooms) if (t-v.t>BOARD_TTL) board.rooms.delete(k);
+  if (m.k==="pub"&&roomOk(m.room)){ if (board.rooms.size<80||board.rooms.has(m.room.code)) board.rooms.set(m.room.code,{...cleanRoom(m.room),t}); if (conn) conn.send({k:"ok"}); return true; }
+  if (m.k==="unpub"&&typeof m.code==="string"){ board.rooms.delete(m.code); if (conn) conn.send({k:"ok"}); return true; }
+  if (m.k==="list"){ const rooms=[...board.rooms.values()].map(({t:_t,...r})=>r); if (conn) conn.send({k:"list",rooms}); return rooms; }
+  return null;
+}
+function boardClaim(){
+  if (board.reg) return Promise.resolve(true);
+  if (board.claiming) return board.claiming;
+  return board.claiming=new Promise(res=>{
+    const r=makePeer(BOARD_ID); if (!r){ board.claiming=null; return res(false); }
+    let settled=false; const fin=v=>{ if (!settled){ settled=true; board.claiming=null; res(v); } };
+    r.on("open",()=>{ board.reg=r; fin(true); });
+    r.on("error",()=>{ if (!settled){ try{ r.destroy(); }catch(x){} fin(false); } });
+    r.on("close",()=>{ if (board.reg===r) board.reg=null; });
+    r.on("disconnected",()=>{ if (!r.destroyed) try{ r.reconnect(); }catch(x){} });
+    r.on("connection",c=>{ c.on("data",d=>boardLocal(d,c)); });
+    setTimeout(()=>fin(false),8000);
+  });
+}
+function boardPeer(){
+  if (board.peer&&!board.peer.destroyed&&!board.peer.disconnected) return board.peer;
+  if (board.peer&&!board.peer.destroyed){ try{ board.peer.reconnect(); }catch(e){} return board.peer; }
+  const p=makePeer(); if (!p) return null; board.peer=p;
+  p.on("error",()=>{}); p.on("close",()=>{ if (board.peer===p) board.peer=null; });
+  p.on("disconnected",()=>{ if (!p.destroyed) try{ p.reconnect(); }catch(e){} });
+  return p;
+}
+/* one question to the board: resolves with its answer, or null if nobody could be reached */
+function boardAsk(msg){
+  return new Promise(res=>{
+    if (board.reg) return res(boardLocal(msg));
+    const p=boardPeer(); if (!p) return res(null);
+    const go=()=>{
+      let done=false, c=null; const t=setTimeout(()=>fin(null),5000);
+      const onErr=e=>{ if (e&&e.type==="peer-unavailable") boardClaim().then(ok=>fin(ok?boardLocal(msg):null)); };
+      const fin=v=>{ if (done) return; done=true; clearTimeout(t); p.off("error",onErr); try{ c&&c.close(); }catch(x){} res(v); };
+      p.on("error",onErr);
+      c=p.connect(BOARD_ID,{reliable:true});
+      c.on("open",()=>c.send(msg)); c.on("data",d=>{ if (d&&d.k==="list") fin(Array.isArray(d.rooms)?d.rooms.filter(roomOk).map(cleanRoom):[]); else if (d&&d.k==="ok") fin(true); });
+      c.on("close",()=>fin(null)); c.on("error",()=>fin(null));
+    };
+    if (p.open) go(); else p.once("open",go);
+  });
+}
+let pubTimer=0;
+function roomInfo(){ return {code:net.code,name:myName(),mode:MODES[sim.mode].name,map:(MAPS[mapId]||{}).name||"",n:[...sim.players.values()].filter(p=>!p.bot).length,max:sim.rules.max}; }
+function announce(){ if (net.mode==="host"&&pubWant&&net.code) boardAsk({k:"pub",room:roomInfo()}); }
+function startAnnounce(){ clearInterval(pubTimer); pubTimer=setInterval(()=>{ if (net.mode!=="host") stopAnnounce(false); else announce(); },6000); announce(); }
+function stopAnnounce(tell=true){ clearInterval(pubTimer); pubTimer=0; if (tell&&net.code) boardAsk({k:"unpub",code:net.code}); }
+function setPub(v){ pubWant=!!v; try{ localStorage.setItem("bh_pub",v?"1":"0"); }catch(e){} if (net.mode==="host"){ if (pubWant) startAnnounce(); else stopAnnounce(true); } }
 const BOT_NAMES=["DJ STATIC","MC REVERB","LIL TWEETER","DJ CROSSFADE","BPM BENNY","CASS ETTE","TREBLE TREY","KID TEMPO","MIXTAPE MAX","AUTOTUNE AL","DECIBEL DEE","VINYL VIC","SUB SASHA","ECHO EDDIE"];
 function botFit(){ if (Math.random()<0.45) return "";
   return [...COS_SLOTS].sort(()=>Math.random()-0.5).slice(0,Math.random()<0.7?1:2).map(([k])=>{ const l=COSMETICS.filter(c=>c.slot===k); return l[Math.floor(Math.random()*l.length)].id; }).join(","); }
@@ -5743,8 +5860,10 @@ function sendInput(){
 /* cooldowns mirrored locally so the HUD can show them */
 const coolAt={dash:-9,parry:-9};
 const cooling={dash:()=>clamp(1-(now()-coolAt.dash)/CFG.dashCd,0,1), parry:()=>clamp(1-(now()-coolAt.parry)/CFG.parryCd,0,1)};
+let scopeOn=false;
 function act(k){
   const p=me(); if (!p||p.dead||paused) return;
+  if (k==="scope"){ if (inp.w!==3||micOut(p)) return; scopeOn=!scopeOn; audio.play("ui_click",{rate:scopeOn?1.4:0.9,gain:0.5,ui:true}); return; }
   if (k==="mic"){ micLocal=!micOut(p); micLocalT=now()+0.5; audio.play("ui_click",{rate:micLocal?1.3:0.9,gain:0.6,ui:true}); }
   else if (k==="jump"){
     if (net.mode==="client") doJump(p);
@@ -5759,6 +5878,7 @@ function fireDown(){ if (paused||!net.mode) return; triggerHeld=true; inp.fire=t
 function fireUp(){ triggerHeld=false; inp.fire=false; sendInput(); }
 
 addEventListener("keydown",e=>{
+  lastKbT=performance.now();
   if (!net.mode||e.target.tagName==="INPUT") return;
   keys[e.code]=true;
   if (["Space","Tab","ShiftLeft","ArrowUp","ArrowDown"].includes(e.code)) e.preventDefault();
@@ -5771,6 +5891,7 @@ addEventListener("keydown",e=>{
   if (e.code==="KeyQ"||e.code==="KeyE") act("drop");
   if (e.code==="KeyV") firstPerson=!firstPerson;
   if (e.code==="KeyG") act("mic");
+  if (e.code==="KeyZ") act("scope");
 });
 addEventListener("keyup",e=>keys[e.code]=false);
 addEventListener("blur",()=>{ for (const k in keys) keys[k]=false; fireUp(); releaseTouches(); });
@@ -5804,7 +5925,7 @@ function holdMouse(){
 canvas.addEventListener("mousedown",e=>{
   if (!net.mode||isTouch||show||shopOpen||classOpen) return;
   if (!locked()){ grabMouse(); return; }
-  if (e.button===0) fireDown(); if (e.button===2) act("parry"); if (e.button===3||e.button===4) act("mic");
+  if (e.button===0) fireDown(); if (e.button===2) act("parry"); if (e.button===3||e.button===4) act("mic"); if (e.button===1){ e.preventDefault(); act("scope"); }
 });
 addEventListener("mouseup",e=>{ if (e.button===0&&!isTouch) fireUp(); });
 addEventListener("mousemove",e=>{ if (net.mode&&!isTouch&&!paused&&locked()){
@@ -5817,7 +5938,7 @@ document.addEventListener("pointerlockchange",()=>{
 /* ---------------- PAUSE + SETTINGS ---------------- */
 let roomTimer=0;
 /* the host's bot counter and invite link, freshly read each time the card opens */
-function matchRow(){ if (!net.mode) return; $("botCount").textContent=[...sim.players.values()].filter(q=>q.bot).length; $("inviteBtn").textContent="COPY INVITE  ·  ROOM "+net.code; }
+function matchRow(){ if (!net.mode) return; $("botCount").textContent=[...sim.players.values()].filter(q=>q.bot).length; $("inviteBtn").textContent="COPY INVITE  ·  ROOM "+net.code; $("pubBtn2").classList.toggle("hide",net.mode!=="host"); $("pubBtn2").textContent=pubWant?"PUBLIC PARTY  ·  TAP FOR INVITE ONLY":"INVITE ONLY  ·  TAP FOR PUBLIC"; }
 function setPaused(v){
   paused=(v||shopOpen||classOpen||warnOpen)&&!!net.mode&&!show;     // the encore cannot be interrupted
   $("pause").classList.toggle("hide",!paused||shopOpen||classOpen||warnOpen);     // the pause card holds the settings
@@ -5847,6 +5968,27 @@ $("saveImport").onclick=e=>{ e.currentTarget.blur(); const raw=window.prompt("Pa
     if (!n) throw 0; saveNote("LOADED. RELOADING..."); setTimeout(()=>location.reload(),600); }
   catch(x){ saveNote("THAT SAVE CODE DID NOT WORK."); } };
 let homeSet=false;
+/* ---------------- FULL SCREEN: a button in the menu, one in the match bar, and a setting; Esc in settings leaves it ---------------- */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function exitFull(){ try{ const r=(document.exitFullscreen||document.webkitExitFullscreen||(()=>{})).call(document); if (r&&r.catch) r.catch(()=>{}); }catch(e){} try{ screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock(); }catch(e){} }
+async function enterFull(){
+  const d=document.documentElement, rq=d.requestFullscreen||d.webkitRequestFullscreen;
+  if (!rq){ padToast(isTouch?"IPHONE: SHARE > ADD TO HOME SCREEN FOR FULL SCREEN":"FULL SCREEN NOT SUPPORTED HERE",3400); return false; }
+  try{ const r=rq.call(d,{navigationUI:"hide"}); if (r&&r.then) await r; }
+  catch(e){ padToast(window.self!==window.top?"EMBED NEEDS ALLOWFULLSCREEN: OPEN THE GAME ON ITS OWN PAGE":"FULL SCREEN WAS BLOCKED",3400); return false; }
+  if (isTouch){ try{ await screen.orientation.lock("landscape"); }catch(e){} }
+  return true;
+}
+function toggleFull(){ if (fsEl()) exitFull(); else enterFull(); return false; }
+function fsSync(){ const on=!!fsEl(); document.body.classList.toggle("isfull",on); const s=$("sFull"); if (s) s.checked=on; for (const id of ["fsBtn","fsBar"]){ const b=$(id); if (b){ b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",on?"Exit full screen":"Full screen"); } }
+  const bar=$("fsBar"); if (bar) bar.textContent=on?"EXIT FULL":"FULL SCREEN"; const m=$("fsBtn"); if (m&&m.lastChild) m.lastChild.textContent=on?"EXIT FULL":"FULL SCREEN"; }
+for (const ev of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(ev,fsSync);
+$("fsBtn").onclick=e=>{ e.currentTarget.blur(); toggleFull(); };
+$("fsBar").onclick=e=>{ e.currentTarget.blur(); toggleFull(); };
+$("sFull").onchange=e=>{ if (e.target.checked) enterFull().then(ok=>{ if (!ok) e.target.checked=false; }); else exitFull(); };
+addEventListener("keydown",e=>{ if (e.code==="Escape"&&fsEl()&&(paused||homeSet)&&!e.repeat) exitFull(); },true);
+fsSync();
+
 addEventListener("keydown",e=>{ if (e.code==="Escape"&&homeSet) homeSettings(false); });
 function homeSettings(on){ homeSet=on; $("pause").classList.toggle("homeset",on); $("pause").classList.toggle("hide",!on); $("pause").querySelector("h2").textContent=on?"SETTINGS":"PAUSED"; $("resume").textContent=on?"DONE":"RESUME"; if (on) audio.start(); }
 $("setBtn").onclick=e=>{ e.currentTarget.blur(); if (!net.mode) homeSettings(true); };
@@ -5854,7 +5996,7 @@ $("resume").onclick=e=>{ e.target.blur(); if (homeSet){ homeSettings(false); ret
 // touch: HUD buttons must work while both thumbs are busy (browsers drop the click on multi-touch)
 document.querySelectorAll("#bar button").forEach(b=>{ let tid=null; b.addEventListener("touchstart",e=>{ tid=e.changedTouches[0].identifier; },{passive:true}); b.addEventListener("touchend",e=>{ const t=[...e.changedTouches].find(t=>t.identifier===tid); if(!t) return; tid=null; const r=b.getBoundingClientRect(); if(t.clientX<r.left-8||t.clientX>r.right+8||t.clientY<r.top-8||t.clientY>r.bottom+8) return; e.preventDefault(); b.click(); },{passive:false}); });
 $("menuBtn").onclick=e=>{ e.target.blur(); if (document.pointerLockElement) document.exitPointerLock(); setPaused(!paused); };
-$("leave").onclick=()=>{ if (net.peer) net.peer.destroy(); net.mode=null; net.peer=null; showMenu(""); };
+$("leave").onclick=()=>{ stopAnnounce(true); if (net.peer) net.peer.destroy(); net.mode=null; net.peer=null; showMenu(""); };
 $("noLockTab").onclick=()=>{ try{ window.open(location.href,"_blank","noopener"); }catch(e){} };
 $("noLockPlay").onclick=()=>{ warnSeen=true; closeNote(); setPaused(false); };
 $("noLockBack").onclick=()=>$("leave").onclick();
@@ -5886,7 +6028,8 @@ const GUN_ICONS=[
   '<svg viewBox="0 0 60 26" fill="currentColor"><path d="M1 10h13v9H1zM14 11h30v5H14zM44 12h15v2H44zM20 5h14v4H20zM25 3h4v8h-4zM7 19h6l-2 7H5z"/><circle cx="27" cy="7" r="3.2"/></svg>',
   '<svg viewBox="0 0 60 26" fill="currentColor"><path d="M1 8h14v10H1zM15 9h28v5H15zM43 7l15-5v18l-15-5zM20 15h14v5H20zM24 4h6v3h3v6h-3v3h-6v-3h-3V7h3zM8 18h7l-2 8H6z"/></svg>',
   '<svg viewBox="0 0 60 26" fill="currentColor"><path d="M4 2l14 2 6 9-6 9-14 2zM56 2L42 4l-6 9 6 9 14 2z"/><circle cx="30" cy="13" r="3"/></svg>'];
-const touchEls={fire:$("tFire"),jump:$("tJump"),dash:$("tDash"),parry:$("tScratch"),drop:$("tDrop"),mic:$("tMic")};
+const touchEls={fire:$("tFire"),jump:$("tJump"),dash:$("tDash"),parry:$("tScratch"),drop:$("tDrop"),mic:$("tMic"),scope:$("tScope")};
+ICONS.scope='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2"><circle cx="20" cy="20" r="11"/><path d="M20 3v9M20 28v9M3 20h9M28 20h9"/><circle cx="20" cy="20" r="1.8" fill="currentColor"/></svg>';
 for (const [k,el] of Object.entries(touchEls)) el.innerHTML=ICONS[k]+'<i class="cd"></i>';
 const fingers=new Map();
 (function touchSetup(){
@@ -5923,7 +6066,7 @@ const fingers=new Map();
 })();
 /* nothing on this page may scroll, bounce, zoom or open a context menu, so an embedding page stays put */
 (function noPageScroll(){
-  const ok=t=>t&&t.closest&&t.closest("#menu,#pause .card,#boothGrid,#classGrid,#shopGrid,.store,.floor,#board,.scroll");
+  const ok=t=>t&&t.closest&&t.closest("#menu,#roomList,#pause .card,#boothGrid,#classGrid,#shopGrid,.store,.floor,#board,.scroll");
   document.addEventListener("touchmove",e=>{ if (e.touches.length>1||!ok(e.target)) e.preventDefault(); },{passive:false});
   for (const t of ["gesturestart","gesturechange","gestureend"]) document.addEventListener(t,e=>e.preventDefault());
   document.addEventListener("contextmenu",e=>{ if (isTouch||e.target.tagName==="CANVAS") e.preventDefault(); });
@@ -6230,7 +6373,9 @@ let camDist=4.6;
 /* the LONG NOTE looks down its scope whenever it is firing: first person through the scope, third person pulled in over the shoulder */
 const adsK=()=>1-0.55*ads;
 function updateAds(dt){
-  const p=me(), want=!!net.mode&&!!p&&!p.dead&&p.w>=0&&inp.w===3&&!micOut(p)&&!paused&&!shopOpen&&!classOpen&&!show&&!view.winner&&(triggerHeld||inp.fire||now()<adsHold);
+  const p=me(), can=!!net.mode&&!!p&&!p.dead&&p.w>=0&&inp.w===3&&!micOut(p)&&!paused&&!shopOpen&&!classOpen&&!show&&!view.winner; if (!can) scopeOn=false;
+  const want=can&&(triggerHeld||inp.fire||now()<adsHold||scopeOn);
+  { const tb=$("tScope"); if (tb) tb.style.display=can?"":"none"; tb&&tb.classList.toggle("on",scopeOn); }
   ads+=((want?1:0)-ads)*Math.min(1,dt*(want?20:8)); if (ads<0.003&&!want) ads=0;
   const sc=$("scope"); sc.style.opacity=ads.toFixed(3); sc.classList.toggle("tp",!firstPerson); sc.firstChild.classList.toggle("soft",!firstPerson);
   $("cross").style.opacity=ads>0.5&&firstPerson?0:1;
@@ -6342,6 +6487,36 @@ function startPlaying(){
     try{ const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if (r) r.then(()=>screen.orientation?.lock?.("landscape").catch(()=>{}),()=>{}); }catch(e){}
   } else if (noLock) lockNote(); else grabMouse();
 }
+/* ---- the party list under JOIN, and the public / invite-only switch ---- */
+function pubLabel(){ $("pubBtn").textContent=pubWant?"PARTY: PUBLIC":"PARTY: INVITE ONLY"; $("pubBtn").classList.toggle("off",!pubWant); }
+pubLabel();
+$("pubBtn").onclick=e=>{ e.currentTarget.blur(); setPub(!pubWant); pubLabel(); };
+$("pubBtn2").onclick=e=>{ e.currentTarget.blur(); setPub(!pubWant); pubLabel(); matchRow(); padToast(pubWant?"PARTY IS NOW PUBLIC":"PARTY IS NOW INVITE ONLY",2200); };
+let roomsBusy=false, roomsAt=0;
+function drawRooms(list,fail){
+  const box=$("roomList"); box.replaceChildren();
+  if (list===null){ const d=document.createElement("div"); d.className="roomNone"; d.textContent=fail?"Could not reach the party board. Retrying...":"Looking for parties..."; box.append(d); return; }
+  if (!list.length){ const d=document.createElement("div"); d.className="roomNone"; d.textContent="No public parties right now. Throw one!"; box.append(d); return; }
+  for (const r of list.sort((a,b)=>(b.n<b.max)-(a.n<a.max)||b.n-a.n)){
+    const b=document.createElement("button"); b.type="button"; b.className="room"+(r.n>=r.max?" full":"");
+    const nm=document.createElement("b"); nm.textContent=r.name+"'S PARTY";
+    const info=document.createElement("span"); info.textContent=[r.mode,r.map].filter(Boolean).join(" · ");
+    const cnt=document.createElement("i"); cnt.textContent=r.n+"/"+r.max;
+    b.append(nm,info,cnt);
+    b.onclick=e=>{ e.currentTarget.blur(); if (r.n>=r.max){ status("That party is full."); return; } $("code").value=r.code; askClass(joinGame); };
+    box.append(b);
+  }
+}
+async function refreshRooms(force){
+  if (roomsBusy||!net.mode===false||$("menu").classList.contains("hide")||document.hidden) return;
+  if (!force&&now()-roomsAt<3) return;
+  roomsBusy=true; roomsAt=now(); $("roomRefresh").classList.add("spin");
+  const list=await boardAsk({k:"list"});
+  roomsBusy=false; $("roomRefresh").classList.remove("spin");
+  if (!net.mode) drawRooms(list,list===null);
+}
+$("roomRefresh").onclick=e=>{ e.currentTarget.blur(); refreshRooms(true); };
+drawRooms(null,false); setTimeout(()=>refreshRooms(true),900); setInterval(()=>refreshRooms(false),4000);
 $("hostBtn").onclick=e=>{ e.target.blur(); askClass(()=>hostGame(false)); };
 $("soloBtn").onclick=e=>{ e.target.blur(); askClass(()=>hostGame(true)); };
 $("joinBtn").onclick=e=>{ e.target.blur(); if ($("code").value.trim().length!==5){ status("Enter the 5 letter room code."); return; } askClass(joinGame); };
@@ -6360,18 +6535,19 @@ let sendTimer=0,inputTimer=0,lastTick=now(),acc=0;
 /* ---------------- CONTROLLER ----------------
    Left stick moves, right stick aims, RT fires, LT or X rewinds (parry), A jumps, B or RB dashes, Y is the drop, Back holds the scores,
    Start pauses, D-pad up opens the shop, D-pad down or R3 swaps the camera. In menus the stick or D-pad moves between buttons, A presses, B goes back. */
+let lastKbT=0, lastPadT=0, padLab=false;
 let padOn=false, padPrev=[], padHold={dir:"",t:0}, padRumbleAt=0, padFiring=false, padTurn=0, padId="", padToastT=0;
 /* round dead zone: a stick resting slightly off centre does nothing, and the rest of the throw is stretched to the full range */
 function padStick(x,y,dz){ const m=Math.hypot(x,y); if (m<dz) return [0,0]; const k=Math.min(1,(m-dz)/(1-dz))/m; return [x*k,y*k]; }
-function padToast(t){ const e=$("padToast"); e.textContent=t; e.classList.add("on"); clearTimeout(padToastT); padToastT=setTimeout(()=>e.classList.remove("on"),1800); }
+function padToast(t,ms){ const e=$("padToast"); e.textContent=t; e.classList.add("on"); clearTimeout(padToastT); padToastT=setTimeout(()=>e.classList.remove("on"),1800); }
 function rumble(ms,strong,weak){ const g=activePad(); const a=g&&g.vibrationActuator; if (!a||opts.rumble===false) return; const n=now(); if (n-padRumbleAt<0.05) return; padRumbleAt=n; try{ a.playEffect("dual-rumble",{duration:ms,strongMagnitude:strong,weakMagnitude:weak}); }catch(e){} }
 let padBlocked=false;      // an embed without the gamepad permission throws a SecurityError: turn the controller off quietly
 function activePad(){ if (padBlocked||!navigator.getGamepads) return null; let l=[]; try{ l=navigator.getGamepads()||[]; }catch(e){ padBlocked=true; return null; } for (const g of l) if (g&&g.connected&&g.buttons.length>=10) return g; return null; }
 addEventListener("gamepadconnected",e=>{ padOn=true; document.body.classList.add("padnav"); padId=e.gamepad.id; padToast("CONTROLLER READY"); });
 addEventListener("gamepaddisconnected",()=>{ padMove[0]=padMove[1]=0; padPrev=[]; if (padFiring){ padFiring=false; if (triggerHeld) fireUp(); } padToast("CONTROLLER DISCONNECTED"); if (net.mode&&!show&&!view.winner&&!paused) setPaused(true); });
 addEventListener("blur",()=>{ padMove[0]=padMove[1]=0; if (padFiring){ padFiring=false; if (triggerHeld) fireUp(); } });
-addEventListener("mousemove",()=>{ if (padOn&&!activePad()){ padOn=false; } document.body.classList.remove("padnav"); });
-function padRoot(){ for (const id of ["noLock","booth","shop","classes","pause","menu"]){ const e=$(id); if (e&&!e.classList.contains("hide")&&e.offsetParent!==null||e&&id==="menu"&&!e.classList.contains("hide")) return e; } return null; }
+addEventListener("mousemove",()=>{ lastKbT=performance.now(); if (padOn&&!activePad()){ padOn=false; } document.body.classList.remove("padnav"); });
+function padRoot(){ for (const id of ["osk","noLock","booth","shop","classes","pause","menu"]){ const e=$(id); if (e&&!e.classList.contains("hide")&&e.getClientRects().length>0) return e; } return null; }
 function padTargets(root){ return [...root.querySelectorAll("button,a[href],input,select")].filter(e=>{ if (e.disabled||e.type==="hidden") return false; const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return r.width>6&&r.height>6&&cs.visibility!=="hidden"&&cs.display!=="none"&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth; }); }
 function padFocusMove(root,dx,dy){
   const list=padTargets(root); if (!list.length) return;
@@ -6391,6 +6567,22 @@ function padAssistK(){
     if (ang<r*1.6) best=Math.min(best,0.5+0.5*clamp(ang/(r*1.6),0,1)); }
   return best;
 }
+/* ---- on-screen keyboard: a controller cannot type, so A on a text box (name, room code) opens this ---- */
+let oskEl=null, oskLower=false, oskBefore="";
+const OSK_ROWS=["1234567890","QWERTYUIOP","ASDFGHJKL-","ZXCVBNM_.!"];
+function oskDraw(){
+  const box=$("oskKeys"); box.replaceChildren();
+  const mk=(label,cls,fn)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=label; if (cls) b.className=cls; b.onclick=fn; box.append(b); return b; };
+  for (const r of OSK_ROWS) for (const ch of r) mk(oskLower?ch.toLowerCase():ch,"",()=>oskKey(oskLower?ch.toLowerCase():ch));
+  mk(oskLower?"abc":"ABC","wide",()=>oskShift()); mk("SPACE","space",()=>oskKey(" ")); mk("DEL","wide",()=>oskKey("DEL")); mk("DONE","done",()=>closeOsk(true));
+}
+function oskShow(){ const v=oskEl.value; $("oskText").replaceChildren(document.createTextNode(v),Object.assign(document.createElement("i"))); }
+function oskKey(k){ if (!oskEl) return; const max=+oskEl.maxLength>0?+oskEl.maxLength:30;
+  if (k==="DEL") oskEl.value=oskEl.value.slice(0,-1); else if (oskEl.value.length<max) oskEl.value+=k;
+  oskEl.dispatchEvent(new Event("input",{bubbles:true})); oskShow(); audio.play("ui_click",{gain:0.4,ui:true,gap:0.03}); }
+function oskShift(){ oskLower=!oskLower; oskDraw(); const f=$("oskKeys").children[0]; if (f) f.focus({preventScroll:true}); }
+function openOsk(el){ oskEl=el; oskBefore=el.value; oskLower=false; $("oskTitle").textContent=(el.placeholder||"TYPE").toUpperCase(); oskDraw(); oskShow(); $("osk").classList.remove("hide"); const f=$("oskKeys").children[10]; if (f) f.focus({preventScroll:true}); }
+function closeOsk(keep){ if (!oskEl) return; const el=oskEl; oskEl=null; if (!keep){ el.value=oskBefore; el.dispatchEvent(new Event("input",{bubbles:true})); } $("osk").classList.add("hide"); try{ el.focus({preventScroll:true}); }catch(e){} }
 function pollPad(dt){
   const g=activePad(); padMove[0]=padMove[1]=0;
   if (!g){ if (padFiring){ padFiring=false; if (triggerHeld) fireUp(); } return; }
@@ -6398,7 +6590,7 @@ function pollPad(dt){
   const edge=i=>b(i)&&!prev[i];
   const [lx,ly]=padStick(g.axes[0]||0,g.axes[1]||0,0.17), [rx,ry]=padStick(g.axes[2]||0,g.axes[3]||0,0.1);
   const anyPress=g.buttons.some((x,i)=>x.pressed&&!prev[i]);
-  if (lx||ly||rx||ry||anyPress){ padOn=true; if (!(net.mode&&!paused)) document.body.classList.add("padnav"); }
+  if (lx||ly||rx||ry||anyPress){ lastPadT=performance.now()+1; padOn=true; if (!(net.mode&&!paused)) document.body.classList.add("padnav"); }
   const playing=!!net.mode&&!paused&&!shopOpen&&!classOpen&&!show&&!view.winner;
   if (playing){
     if (lx||ly){ padMove[0]=lx; padMove[1]=-ly; }
@@ -6407,7 +6599,7 @@ function pollPad(dt){
     const sens=(opts.sens||1)*(opts.padSens||1)*(1+padTurn*0.55)*padAssistK()*adsK(), cv=v=>v*(0.35+0.65*Math.abs(v));
     look.yaw-=cv(rx)*3.2*sens*dt; look.pitch=clamp(look.pitch-cv(ry)*(opts.padInvert?-1:1)*2.2*sens*dt,-1.3,1.3);
     const rt=Math.max(val(7),b(7)?1:0); if (rt>0.4&&!triggerHeld){ padFiring=true; fireDown(); } else if (rt<0.25&&padFiring){ padFiring=false; if (triggerHeld) fireUp(); }
-    if (edge(0)) act("jump"); if (edge(1)||edge(5)||edge(10)) act("dash"); if (edge(2)||edge(4)||(val(6)>0.5&&!prev[6])) act("parry"); if (edge(3)) act("drop");
+    if (edge(0)) act("jump"); if (edge(1)||edge(5)) act("dash"); if (edge(10)) act("scope"); if (edge(2)||edge(4)||(val(6)>0.5&&!prev[6])) act("parry"); if (edge(3)||edge(15)){ const pm=me(); if (pm&&!pm.dead&&pm.drop<100){ padToast("THE DROP "+pm.drop+"%"); rumble(60,0.2,0.2); } else act("drop"); }
     if (b(8)!==!!prev[8]) keys.Tab=b(8);                                   // only while the button itself changes, so the keyboard Tab still works
     if (edge(9)){ keys.Tab=false; setPaused(true); }
     if (edge(14)) act("mic"); if (edge(12)) $("shopBtn").click(); if (edge(13)||edge(11)) firstPerson=!firstPerson;
@@ -6423,7 +6615,8 @@ function pollPad(dt){
   const dir=dx+","+dy; if (dx||dy){ padHold.t-=dt; if (dir!==padHold.dir||padHold.t<=0){ const first=dir!==padHold.dir; padHold.dir=dir; padHold.t=first?0.38:0.11;
       const cur=document.activeElement; if ((dx)&&cur&&cur.type==="range"){ const st=+cur.step||1, mn=+cur.min, mx=+cur.max; cur.value=clamp(+cur.value+dx*Math.max(st,(mx-mn)/20),mn,mx); cur.dispatchEvent(new Event("input",{bubbles:true})); }
       else padFocusMove(root,dx,dy); } } else { padHold.dir=""; padHold.t=0; }
-  if (edge(0)){ const cur=document.activeElement; if (cur&&root.contains(cur)&&cur!==document.body){ if (cur.type==="text") cur.focus(); else cur.click(); } else padFocusMove(root,0,1); }
+  if (edge(0)){ const cur=document.activeElement; if (cur&&root.contains(cur)&&cur!==document.body){ if (cur.type==="text") openOsk(cur); else cur.click(); } else padFocusMove(root,0,1); }
+  if (oskEl){ if (edge(1)||edge(8)) closeOsk(false); else if (edge(3)||edge(9)) closeOsk(true); else if (edge(2)) oskKey("DEL"); else if (edge(4)||edge(5)) oskShift(); return; }
   if (edge(1)||edge(8)){ if (shopOpen) closeShop(true); else if (!$("booth").classList.contains("hide")) $("boothBack").click(); else if (classOpen) $("classBack").click(); else if (root.id==="pause") $("resume").click(); }
   if (edge(9)&&root.id==="pause") $("resume").click();
   if (root.id==="menu"&&(edge(4)||edge(5))) $(edge(4)?"skinPrev":"skinNext").click();
@@ -6462,6 +6655,7 @@ function frame(fixed){
     if (slowTime>5&&opts.high){ opts.high=false; $("sHigh").checked=false; resize(); slowTime=0; }
   }
   audio.update(dt); holdMouse(); pollPad(Math.min(dt,0.05));
+  { const pl=lastPadT>lastKbT&&!!activePad(); if (pl!==padLab){ padLab=pl; const lab=pl?["B","LT","Y"]:ABILITIES.map(a=>a[1]); document.querySelectorAll("#abils .abil kbd").forEach((k,i)=>{ k.textContent=lab[i]; }); } }
   if (show){ updateShots(dt); updateFx(dt); if (net.mode) updateHud(dt); if (updateShow(dt)) return; }
   placeCamera(dt);
   if (net.mode){ updateAim(dt); autoFire(); }
@@ -6515,7 +6709,7 @@ try{
   w.onmessage=tick;
 }catch(e){ setInterval(tick,16); }
 status("");
-window.__bh={get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
+window.__bh={get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
   setFirst:v=>firstPerson=v, setPaused,
   signSheet:()=>{ const names=Object.keys(SIGNS), cv=document.createElement("canvas"); cv.width=1600; cv.height=names.length*172; const c=cv.getContext("2d"); names.forEach((n,i)=>{ const one=document.createElement("canvas"); one.width=1024; one.height=216; const o=one.getContext("2d"); SIGNS[n](o,1024,216,mulberry(n.length*71)); weather(o,1024,216,0.55,mulberry(n.length*19)); c.drawImage(one,(i%2)*800,Math.floor(i/2)*172,796,168); }); cv.height; return cv.toDataURL(); },
   freeze:v=>{ frozen=v; lastTick=now(); },
