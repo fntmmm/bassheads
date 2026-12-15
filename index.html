@@ -349,6 +349,23 @@
   #pause .grp{margin:16px 0 2px;font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--cyan);text-align:left;border-top:2px solid rgba(255,255,255,.14);padding-top:12px}
   #padToast{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:70;font-family:var(--disp);font-size:22px;letter-spacing:.12em;color:#ffe234;background:rgba(13,7,24,.86);padding:10px 22px;border:2px solid #ffe234;opacity:0;pointer-events:none;transition:opacity .25s}
   #padToast.on{opacity:1}
+  #highTint{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse at 50% 55%,rgba(70,255,122,0) 30%,rgba(34,200,90,.55) 100%);mix-blend-mode:screen}
+  #highHud{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 44px);translate:-50% 0;z-index:5;font-family:var(--head);font-size:20px;letter-spacing:.12em;color:#08210f;background:#46ff7a;padding:4px 16px;clip-path:var(--torn);pointer-events:none}
+  #highHud.hide{display:none}
+  #jointFx{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+  #jointFx.hide{display:none}
+  #jointFx .jj{position:absolute;right:6vw;bottom:-6vh;width:min(62vw,520px);filter:drop-shadow(0 6px 0 rgba(0,0,0,.3));transform:translate(30vw,40vh) rotate(18deg);opacity:0}
+  #jointFx.go .jj{animation:jointIn 2.1s cubic-bezier(.3,.8,.3,1) forwards}
+  #jointFx .ember{position:absolute;right:calc(6vw + min(62vw,520px)*0.045);bottom:calc(-6vh + min(62vw,520px)*0.18);width:min(9vw,70px);height:min(9vw,70px);border-radius:50%;background:radial-gradient(circle,#fff3b0 0%,#ffa31f 35%,rgba(255,80,0,.55) 60%,rgba(255,80,0,0) 72%);opacity:0;mix-blend-mode:screen;transform:translate(30vw,40vh)}
+  #jointFx.go .ember{animation:emberIn 2.1s cubic-bezier(.3,.8,.3,1) forwards}
+  @keyframes jointIn{0%{transform:translate(30vw,40vh) rotate(18deg);opacity:0}16%{opacity:1}30%,78%{transform:translate(0,-8vh) rotate(-2deg);opacity:1}100%{transform:translate(26vw,38vh) rotate(16deg);opacity:0}}
+  @keyframes emberIn{0%{transform:translate(30vw,40vh) scale(.5);opacity:0}16%{opacity:.6}30%{transform:translate(0,-8vh) scale(.7);opacity:.8}55%{transform:translate(0,-8vh) scale(1.5);opacity:1}72%{transform:translate(0,-8vh) scale(.8);opacity:.7}100%{transform:translate(26vw,38vh) scale(.5);opacity:0}}
+  #jointFx .sw{position:absolute;left:50%;bottom:-20vh;width:46vw;height:46vw;max-width:520px;max-height:520px;border-radius:50%;background:radial-gradient(circle,rgba(246,251,244,.95) 0%,rgba(226,243,226,.7) 38%,rgba(226,243,226,0) 70%);filter:blur(6px);opacity:0}
+  #jointFx.go .sw{animation:swirl 2.6s ease-out forwards}
+  #jointFx .s1{margin-left:-30vw;animation-delay:1.1s!important}#jointFx .s2{margin-left:-6vw;animation-delay:1.18s!important}#jointFx .s3{margin-left:14vw;animation-delay:1.14s!important}
+  #jointFx .s4{margin-left:-22vw;animation-delay:1.35s!important}#jointFx .s5{margin-left:6vw;animation-delay:1.42s!important}#jointFx .s6{margin-left:-12vw;animation-delay:1.6s!important}
+  @keyframes swirl{0%{transform:translate(0,0) scale(.5);opacity:0}18%{opacity:.85}100%{transform:translate(14vw,-90vh) scale(1.7);opacity:0}}
+
   #pubBtn{display:block;width:100%;margin:-2px 0 8px;font-family:var(--head);font-size:14px;letter-spacing:.12em;padding:5px 10px;background:rgba(31,242,232,.18);color:var(--cyan);border:2px solid var(--cyan);cursor:pointer}
   #pubBtn.off{background:rgba(255,46,136,.16);color:#ff7fb4;border-color:#ff7fb4}
   #pubBtn2{font-family:var(--head);font-size:15px;letter-spacing:.08em;padding:6px 10px;background:rgba(31,242,232,.2);color:#fff;border:2px solid var(--cyan);margin-top:6px;cursor:pointer}
@@ -519,6 +536,17 @@
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="highTint"></div><div id="highHud" class="hide"></div>
+<div id="jointFx" class="hide" aria-hidden="true">
+  <svg class="jj" viewBox="0 0 420 120"><g transform="rotate(-8 210 60)">
+    <path d="M30 62 L70 44 L330 40 Q352 40 352 60 Q352 80 330 80 L70 78 Z" fill="#241632" transform="translate(0,0) scale(1.01 1.06) translate(-2 -3)"/>
+    <path d="M36 62 L74 48 L330 45 Q346 45 346 60 Q346 75 330 75 L74 74 Z" fill="#f6edd6"/>
+    <path d="M74 48 L74 74" stroke="#d8c9a2" stroke-width="3"/><path d="M250 46 L250 74" stroke="#3fd05a" stroke-width="7"/>
+    <ellipse cx="338" cy="60" rx="13" ry="15" fill="#46b84a" stroke="#241632" stroke-width="5"/>
+  </g></svg>
+  <div class="ember"></div>
+  <i class="sw s1"></i><i class="sw s2"></i><i class="sw s3"></i><i class="sw s4"></i><i class="sw s5"></i><i class="sw s6"></i>
+</div>
 <div id="redWorld"></div><div id="ctfHud" class="hide"></div><div id="sightHud" class="hide"></div>
 <div id="grain"></div>
 
@@ -652,7 +680,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.8 · DEC 15 2026 14:41</div>
+  <div id="ver">v1.9 · DEC 15 2026 15:29</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm8.6 5.3l1.7 1.3-2 3.5-2-.8a7.8 7.8 0 01-1.7 1l-.3 2.2h-4l-.3-2.2a7.8 7.8 0 01-1.7-1l-2 .8-2-3.5 1.7-1.3a8 8 0 010-2l-1.7-1.3 2-3.5 2 .8a7.8 7.8 0 011.7-1l.3-2.2h4l.3 2.2a7.8 7.8 0 011.7 1l2-.8 2 3.5-1.7 1.3a8 8 0 010 2z"/></svg>SETTINGS</button></div>
@@ -838,7 +866,7 @@ const sim = {
   friends(a,b){ return !!TEAM_MODES[this.mode]&&!!a&&!!b&&a!==b&&a.team===b.team; },
   /* the side with fewer players */
   smallTeam(){ const n=[0,0]; for (const p of this.players.values()) n[p.team]++; return n[1]<n[0]?1:0; },
-  reset(){ this.players.clear(); this.shots=[]; this.events=[]; this.spawnUsed={}; this.later=[]; this.winner=0; this.teamScore=[0,0]; this.t=0; this.nextId=1; this.vinyls=VINYLS.map(()=>0); this.boosts=BOOSTS.map(()=>0); this.flags=null; },
+  reset(){ this.players.clear(); this.shots=[]; this.events=[]; this.spawnUsed={}; this.later=[]; this.winner=0; this.teamScore=[0,0]; this.t=0; this.nextId=1; this.vinyls=VINYLS.map(()=>0); this.boosts=BOOSTS.map(()=>0); this.flags=null; this.jointInit(); },
   add(name,bot,skin,cls,fit){
     const id=this.nextId++, team=TEAM_MODES[this.mode]?this.smallTeam():0;
     const p={ id,name,bot,team,perks:0,assists:0,dmg:0,heal:0,encoreUsed:false,fast:false,hitters:new Map(),skin:skin??(id-1)%8, fit:cleanFit(fit), x:0,y:0,z:0,kx:0,kz:0,vy:0,ground:true,jumps:0, hp:CFG.hp,dead:0,w:1,cd:0,dashCd:0,parryCd:0,parry:0,
@@ -850,7 +878,7 @@ const sim = {
     return p;
   },
   spawn(p){
-    p.mic=false; p.rew=[]; p.spdT=p.jmpT=p.ghostUntil=0; p.sped=p.jumpy=p.ghost=false;
+    p.mic=false; p.rew=[]; p.spdT=p.jmpT=p.ghostUntil=p.highT=0; p.sped=p.jumpy=p.ghost=p.high=false;
     /* spread people out: skip spots near enemies or used a moment ago, then pick at random among the best few and nudge it, so no spawn can be camped */
     const used=this.spawnUsed||(this.spawnUsed={}), foes=[...this.players.values()].filter(o=>o!==p&&!o.dead&&!this.friends(o,p));
     const ranked=SPAWNS.map((s,i)=>{
@@ -881,7 +909,7 @@ const sim = {
   },
   shoot(p){
     const w=WEAPONS[p.w], i=p.input, yaw=i.yaw;
-    p.cd=w.cd/(has(p,"tempo")?1.25:1)/(p.ghost?1.8:1); p.inv=0;
+    p.cd=w.cd/(has(p,"tempo")?1.25:1)/(p.ghost?1.8:1)/(p.high?3:1); p.inv=0;
     if (w.crash) return this.crash(p);
     const og=this.origin(p), lag=p.lag||0;
     let x=og.x+Math.cos(yaw)*0.45-Math.sin(yaw)*0.7, y=og.y+1.3, z=og.z-Math.sin(yaw)*0.45-Math.cos(yaw)*0.7;
@@ -947,7 +975,7 @@ const sim = {
   /* the microphone: a wide swing in front of you; three hits put anyone down. A well-timed rewind (parry) bounces it back */
   melee(p){
     const yaw=p.input.yaw, fx=-Math.sin(yaw), fz=-Math.cos(yaw), own=p, og=this.origin(p), lag=p.lag||0; let hits=0;
-    p.cd=MELEE.cd/(p.ghost?1.8:1); p.inv=0; p.kx+=fx*5; p.kz+=fz*5;
+    p.cd=MELEE.cd/(p.ghost?1.8:1)/(p.high?3:1); p.inv=0; p.kx+=fx*5; p.kz+=fz*5;
     for (const t of this.players.values()){
       if (t===p||t.dead||this.friends(t,p)) continue;
       const tp=this.posAt(t,lag), dx=tp.x-og.x, dz=tp.z-og.z, d=Math.hypot(dx,dz); if (d>MELEE.reach+(lag?0.4:0)||Math.abs(tp.y-og.y)>2.2) continue;
@@ -1137,10 +1165,24 @@ const sim = {
     i.mx=clamp(vx*c-vz*sn,-1,1); i.mz=clamp(-(vx*sn+vz*c),-1,1);
     if (!see) { i.yaw=Math.atan2(-vx,-vz); i.pitch=0; i.mx=0; i.mz=1; if (this.t-(p.avoidAt||-9)<1.2){ const s=p.avoidSide||1; i.mx=s*0.9; i.mz=0.35; } }
   },
+  /* THE JOINT: one per match, dropped at a random open spot after a while. Whoever smokes it fires their gun about three times as fast for 45 seconds. */
+  jointInit(){ this.joint=0; this.jointAt=this.t+18+Math.random()*32; this.jx=this.jy=this.jz=0; },
+  jointSpawn(){
+    let best=null, bs=-1;
+    for (let k=0;k<400;k++){
+      const x=rnd(-(HX-5),HX-5), z=rnd(-(HZ-5),HZ-5), y=floorAt(x,z,0.5); if (y>0.2) continue;
+      if (blocked(x,z,y)||blocked(x+1.5,z,y)||blocked(x-1.5,z,y)||blocked(x,z+1.5,y)||blocked(x,z-1.5,y)) continue;
+      let near=60; for (const o of this.players.values()) if (!o.dead&&o.w>=0) near=Math.min(near,Math.hypot(o.x-x,o.z-z));
+      if (VINYLS.some(v=>Math.hypot(v[0]-x,v[2]-z)<4)||PADS.some(([px,pz])=>Math.hypot(px-x,pz-z)<4)) continue;
+      const sc=Math.min(near,35)+rnd(0,25); if (sc>bs){ bs=sc; best=[x,y,z]; } }
+    if (!best) return false;
+    [this.jx,this.jy,this.jz]=best.map(r2); this.joint=1; this.events.push(["jointup",this.jx,this.jy,this.jz]); return true;
+  },
   step(dt){
     this.t+=dt;
+    if (this.joint===0&&!this.winner&&this.t>=this.jointAt&&[...this.players.values()].some(p=>p.w>=0)){ if (!this.jointSpawn()) this.jointAt=this.t+5; }
     if (this.later&&this.later.length) for (let k=this.later.length-1;k>=0;k--){ const L=this.later[k]; if (this.t>=L.t){ this.later.splice(k,1); L.fn(); } }
-    if (this.winner&&this.t>=this.resetAt){ this.winner=0; this.teamScore=[0,0]; this.flags=null; for (const p of this.players.values()){ p.kills=p.deaths=p.drop=p.assists=p.dmg=p.heal=p.perks=0; p.encoreUsed=p.fast=false; this.spawn(p);
+    if (this.winner&&this.t>=this.resetAt){ this.winner=0; this.teamScore=[0,0]; this.flags=null; this.jointInit(); for (const p of this.players.values()){ p.kills=p.deaths=p.drop=p.assists=p.dmg=p.heal=p.perks=0; p.encoreUsed=p.fast=false; this.spawn(p);
       if (p.bot) p.w=Math.floor(rnd(0,WEAPONS.length)); else { p.w=-1; p.dead=1; } } }        // everyone picks again for a new set
     for (const p of this.players.values()){
       const i=p.input;
@@ -1162,6 +1204,8 @@ const sim = {
       if (p.cd<=0&&(p.queued>0||i.fire)){ if (p.mic) this.melee(p); else this.shoot(p); p.queued=0; }
       BOOSTS.forEach(([x,y,z,kind],n)=>{ if (this.boosts[n]<=this.t&&Math.hypot(p.x-x,p.z-z)<1.6&&Math.abs(p.y-y)<2.2){
         this.boosts[n]=this.t+22; if (kind==="speed") p.spdT=this.t+10; else p.jmpT=this.t+12; this.events.push(["boost",p.id,kind,x,y,z]); } });
+      if (this.joint===1&&!this.winner&&Math.hypot(p.x-this.jx,p.z-this.jz)<1.7&&Math.abs(p.y-this.jy)<2.2){ this.joint=2; p.highT=this.t+45; this.events.push(["smoke",p.id,this.jx,this.jy,this.jz]); }
+      p.high=this.t<(p.highT||0);
       p.ghost=this.t<(p.ghostUntil||0); p.sped=this.t<(p.spdT||0)||p.ghost; p.jumpy=this.t<(p.jmpT||0);
       if (p.wasGhost&&!p.ghost) this.events.push(["ghostend",p.id]); p.wasGhost=p.ghost;
       if (p.perks&PERK_BIT.sight&&this.t>(p.sightUntil||0)){ p.perks&=~PERK_BIT.sight; this.events.push(["sightend",p.id]); }
@@ -1201,9 +1245,9 @@ const sim = {
     }
   },
   snapshot(){
-    return { t:this.t, w:this.winner, md:this.mode, ts:this.teamScore.slice(), v:this.vinyls.map(v=>v<=this.t?1:0), b:this.boosts.map(v=>v<=this.t?1:0), f:this.flags?this.flags.map(f=>[f.state,f.carrier,r2(f.x),r2(f.y),r2(f.z)]):null,
+    return { t:this.t, w:this.winner, md:this.mode, ts:this.teamScore.slice(), v:this.vinyls.map(v=>v<=this.t?1:0), b:this.boosts.map(v=>v<=this.t?1:0), j:this.joint===1?[this.jx,this.jy,this.jz]:0, f:this.flags?this.flags.map(f=>[f.state,f.carrier,r2(f.x),r2(f.y),r2(f.z)]):null,
       p:[...this.players.values()].map(p=>[p.id,p.name,r2(p.x),r2(p.y),r2(p.z),r2(p.input.yaw),r2(p.input.pitch),Math.ceil(p.hp),
-        p.dead>0?1:0,p.w,p.kills,p.deaths,Math.floor(p.drop),p.parry>0?1:0,p.inv>0?1:0,p.skin,p.team,p.perks,p.assists,Math.round(p.dmg),Math.round(p.heal),p.encoreUsed?1:0,p.fit,p.mic?1:0,p.sped?1:0,p.jumpy?1:0,p.ghost?1:0]),
+        p.dead>0?1:0,p.w,p.kills,p.deaths,Math.floor(p.drop),p.parry>0?1:0,p.inv>0?1:0,p.skin,p.team,p.perks,p.assists,Math.round(p.dmg),Math.round(p.heal),p.encoreUsed?1:0,p.fit,p.mic?1:0,p.sped?1:0,p.jumpy?1:0,p.ghost?1:0,p.high?1:0]),
       s:this.shots.map(s=>[s.id,s.type,r2(s.x),r2(s.y),r2(s.z),r2(s.vx),r2(s.vy),r2(s.vz),s.big]),
       e:this.events.splice(0) };
   },
@@ -1361,14 +1405,14 @@ const newView=id=>({id,x:0,y:0,z:0,yaw:0,pitch:0,kx:0,kz:0,vy:0,ground:true,jump
 function applySnapshot(s){
   const est=s.t+net.rtt/2-now();
   if (!view.synced||Math.abs(est-view.offset)>0.25){ view.offset=est; view.synced=true; } else view.offset+=(est-view.offset)*0.05;
-  view.winner=s.w; view.vinyls=s.v; view.boosts=s.b||[]; view.flags=s.f?s.f.map(a=>({s:a[0],c:a[1],x:a[2],y:a[3],z:a[4]})):null; view.mode=s.md; view.teamScore=s.ts;
+  view.winner=s.w; view.vinyls=s.v; view.boosts=s.b||[]; view.joint=s.j||null; view.flags=s.f?s.f.map(a=>({s:a[0],c:a[1],x:a[2],y:a[3],z:a[4]})):null; view.mode=s.md; view.teamScore=s.ts;
   const ids=new Set();
   for (const a of s.p){
-    const [id,name,x,y,z,yaw,pitch,hp,dead,w,kills,deaths,drop,parry,inv,skin,team,perks,assists,dmg,heal,encoreUsed,fit,mic,sped,jumpy,ghost]=a; ids.add(id);
+    const [id,name,x,y,z,yaw,pitch,hp,dead,w,kills,deaths,drop,parry,inv,skin,team,perks,assists,dmg,heal,encoreUsed,fit,mic,sped,jumpy,ghost,high]=a; ids.add(id);
     let p=view.players.get(id); const fresh=!p;
     if (fresh){ p=newView(id); view.players.set(id,p); }
     const respawn=fresh||(p.dead&&!dead);
-    Object.assign(p,{name,skin,fit:cleanFit(fit),team,perks,assists,dmg,heal,encoreUsed,fast:has({perks},"run"),tx:x,ty:y,tz:z,tyaw:yaw,tpitch:pitch,hp,dead:!!dead,w,kills,deaths,drop,parry,inv,mic:!!mic,sped:!!sped,jumpy:!!jumpy,ghost:!!ghost});
+    Object.assign(p,{name,skin,fit:cleanFit(fit),team,perks,assists,dmg,heal,encoreUsed,fast:has({perks},"run"),tx:x,ty:y,tz:z,tyaw:yaw,tpitch:pitch,hp,dead:!!dead,w,kills,deaths,drop,parry,inv,mic:!!mic,sped:!!sped,jumpy:!!jumpy,ghost:!!ghost,high:!!high});
     if (respawn){ p.x=x; p.y=y; p.z=z; p.kx=p.kz=p.vy=0; p.hist=[]; }
   }
   for (const id of view.players.keys()) if (!ids.has(id)) view.players.delete(id);
@@ -1378,11 +1422,11 @@ function syncHostView(){
   for (const s of sim.players.values()){
     let p=view.players.get(s.id); if (!p){ p=newView(s.id); view.players.set(s.id,p); }
     Object.assign(p,{name:s.name,skin:s.skin,fit:s.fit,team:s.team,perks:s.perks,assists:s.assists,dmg:Math.round(s.dmg),heal:Math.round(s.heal),encoreUsed:s.encoreUsed,fast:s.fast,x:s.x,y:s.y,z:s.z,ground:s.ground,hp:Math.ceil(s.hp),dead:s.dead>0,w:s.w,kills:s.kills,deaths:s.deaths,
-      drop:Math.floor(s.drop),parry:s.parry>0,inv:s.inv>0,mic:!!s.mic,sped:!!s.sped,jumpy:!!s.jumpy,ghost:!!s.ghost});
+      drop:Math.floor(s.drop),parry:s.parry>0,inv:s.inv>0,mic:!!s.mic,sped:!!s.sped,jumpy:!!s.jumpy,ghost:!!s.ghost,high:!!s.high});
     if (s.id!==net.myId){ p.yaw=s.input.yaw; p.pitch=s.input.pitch; } else { p.yaw=look.yaw; p.pitch=look.pitch; }
   }
   for (const id of view.players.keys()) if (!sim.players.has(id)) view.players.delete(id);
-  view.shots=sim.shots; view.winner=sim.winner; view.mode=sim.mode; view.teamScore=sim.teamScore; view.vinyls=sim.vinyls.map(v=>v<=sim.t); view.boosts=sim.boosts.map(v=>v<=sim.t); view.flags=sim.flags?sim.flags.map(f=>({s:f.state,c:f.carrier,x:f.x,y:f.y,z:f.z})):null;
+  view.shots=sim.shots; view.winner=sim.winner; view.mode=sim.mode; view.teamScore=sim.teamScore; view.vinyls=sim.vinyls.map(v=>v<=sim.t); view.boosts=sim.boosts.map(v=>v<=sim.t); view.joint=sim.joint===1?[sim.jx,sim.jy,sim.jz]:null; view.flags=sim.flags?sim.flags.map(f=>({s:f.state,c:f.carrier,x:f.x,y:f.y,z:f.z})):null;
 }
 /* Clients move themselves immediately, then ease toward what the host says. */
 function predict(dt){
@@ -3789,6 +3833,13 @@ function reach(a,side,target){
   }
   bone(up,_s,_el,L1); bone(fore,_el,target,L2); hand.position.copy(target);
 }
+const _tw=new THREE.Vector3(), _t2=new THREE.Vector3(), _mo=new THREE.Vector3();
+/* breath out in front of the face, in the direction they are facing */
+function mouthPuff(a,p,n,k){
+  const fx=-Math.sin(p.yaw), fz=-Math.cos(p.yaw);
+  for (let i=0;i<n;i++){ const sp=rnd(1.2,2.8)*k, an=rnd(-0.45,0.45), cy=Math.cos(an), sy=Math.sin(an);
+    smokePuff(p.x+fx*0.42,p.y+1.5,p.z+fz*0.42,(fx*cy-fz*sy)*sp,rnd(0.2,1.0),(fx*sy+fz*cy)*sp,rnd(0.9,1.7)*Math.max(0.7,k),rnd(2.6,4),i%3?"#f4fbf2":"#dff3df"); }
+}
 const kick=(s,x,k,c,dt)=>{ s.v+=(-(s.x-x)*k-s.v*c)*dt; s.x+=s.v*dt; };     // a damped spring
 const elastic=t=>t>=1?1:1-Math.pow(2,-9*t)*Math.cos(t*14);
 function setFace(a,name){ if (name!==a.faceName){ a.faceName=name; a.face.material.map=a.F[name]; } }
@@ -3890,6 +3941,28 @@ function animate(a,p,dt,pulse){
   a.ultT=Math.max(0,(a.ultT||0)-dt); const UL=a.ultT>0?a.ultKind:null;
   a.spin.rotation.y=UL==="hvin"?(1-a.ultT/0.7)*Math.PI*4:0;
   a.clap=Math.max(0,(a.clap||0)-dt*3);
+  /* THE JOINT: a toke every few seconds while high, left hand to the lips, right hand still on the gun, legs still running */
+  if (p.tokeNow){ p.tokeNow=false; a.toking=0.0001; a.tokeIn=rnd(4.2,6.2); a.puffed=0; }
+  if (p.high&&!p.dead){ a.tokeIn=(a.tokeIn??rnd(4,5.5))-dt; if (a.tokeIn<=0&&!a.toking){ a.toking=0.0001; a.tokeIn=rnd(4.2,6.5); a.puffed=0; } } else if (!a.toking) a.tokeIn=undefined;
+  if (p.dead) a.toking=0;
+  let tw=0;
+  if (a.toking){
+    const first=a.toking<0.001; a.toking+=dt; const u=a.toking;
+    if (first){ if (id===net.myId&&firstPerson) tokeOverlay(); breathSound("in",id===net.myId,p.x,p.y+1.5,p.z); }
+    if (u>2.0) a.toking=0;
+    tw=u<0.35?u/0.35:u>1.7?Math.max(0,(2.0-u)/0.3):1; tw=tw*tw*(3-2*tw);
+    if (!a.jointObj){ a.jointObj=makeJoint(); a.jointObj.scale.setScalar(0.72); a.jointObj.rotation.set(0,Math.PI/2,0.35); a.jointObj.userData.keep=1; B_.handL.add(a.jointObj); }
+    const J=a.jointObj, inh=u>0.35&&u<1.15; J.visible=tw>0.02; J.position.set(0.0,-0.02,-0.46*0.72+0.11);
+    J.userData.glow.scale.setScalar((inh?0.42+0.4*Math.min(1,(u-0.35)/0.7)+0.06*Math.sin(u*34):0.3)); J.userData.ember.material.color.set(inh?"#ffd24a":"#ff7a1f");
+    const mine=id===net.myId&&firstPerson, quiet=mine;
+    if (!quiet){ J.updateWorldMatrix(true,false); _tw.setFromMatrixPosition(J.matrixWorld);
+      if (u>0.2&&u<1.15&&Math.random()<dt*9){ _t2.set(0.2,0.04,0).applyMatrix4(J.matrixWorld); smokePuff(_t2.x,_t2.y,_t2.z,rnd(-0.1,0.1),rnd(0.35,0.7),rnd(-0.1,0.1),0.3,rnd(1.2,1.8),"#e9f5e9"); }
+      if (u>1.15&&a.puffed<1){ a.puffed=1; mouthPuff(a,p,14,1); breathSound("out",id===net.myId,p.x,p.y+1.5,p.z); }
+      if (u>1.45&&a.puffed<2){ a.puffed=2; mouthPuff(a,p,5,0.6); }
+      if (u>1.7&&a.puffed<3){ a.puffed=3; mouthPuff(a,p,4,0.55); } }
+    else if (u>1.15&&a.puffed<1){ a.puffed=1; breathSound("out",true,p.x,p.y+1.5,p.z); }
+  } else if (a.jointObj&&a.jointObj.visible) a.jointObj.visible=false;
+  a.tokeW=tw;
   a.guns.forEach((g,i)=>{ g.visible=i===p.w&&!p.mic&&!UL; g.rotation.x=a.recoil.x*0.7-spinGun; if (i===5&&g.visible) a.clapOff=poseCymbals(g,a.clap>0?1-a.clap:0,0.5); });
   { const M=a.mic; M.visible=!!p.mic&&!UL; a.swing=Math.max(0,(a.swing||0)-dt*3.4);
     const s=a.swing, u=1-s, sw=s>0?(u<0.25?-1.5*(u/0.25):-1.5+2.5*Math.min(1,(u-0.25)/0.35)):0;      // wind up, then smash down
@@ -3911,6 +3984,7 @@ function animate(a,p,dt,pulse){
   _t.set(0.05,-0.21,-0.16).applyMatrix4(a.aim.matrix); reach(a,"R",_t);
   if (a.twirl>0){ const u=Math.sin(Math.PI*(1-a.twirl)); _t.set(-0.62*u+0.02*(1-u),-0.17+0.5*u,-0.6+0.4*u).applyMatrix4(a.aim.matrix); }      // free hand waves while it spins
   else _t.set(0.02,p.w===0?-0.19:-0.17,p.w===0?-0.55:-0.6).applyMatrix4(a.aim.matrix);
+  if (a.tokeW>0.001){ const hb=a.hb; _mo.set(-0.15,hb.y0+(hb.y1-hb.y0)*0.34,-(hb.hz+0.1)); _t.lerp(_mo,a.tokeW); }
   reach(a,"L",_t); } }
   for (const S of ["L","R"]){ const hnd=B_["hand"+S]; hnd.quaternion.copy(a.aim.quaternion); }
 
@@ -4793,6 +4867,37 @@ function updateFx(dt){
   for (let i=splats.length-1;i>=0;i--){ const s=splats[i]; s.t+=dt;
     const grow=s.t<0.14?0.3+0.82*(s.t/0.14):s.t<0.26?1.12-(s.t-0.14):1;              // slap on, then settle
     s.m.scale.setScalar(s.size*grow); s.m.material.opacity=0.95*Math.min(1,(22-s.t)/5); if (s.t>22) dropSplat(i); }
+}
+
+
+/* -------- THE JOINT: cartoon smoke clouds and the joint itself -------- */
+const smokeTex=canvasTex(128,128,c=>{
+  const blobs=[[64,72,34],[38,80,23],[90,80,24],[50,50,25],[80,48,23],[64,40,20]];
+  c.fillStyle="#2a1a3a"; for (const [x,y,r] of blobs){ c.beginPath(); c.arc(x,y,r+5,0,6.3); c.fill(); }
+  c.fillStyle="#f4f7f2"; for (const [x,y,r] of blobs){ c.beginPath(); c.arc(x,y,r,0,6.3); c.fill(); }
+  c.fillStyle="rgba(150,185,160,.45)"; for (const [x,y,r] of blobs){ c.beginPath(); c.arc(x+5,y+6,r*0.7,0,6.3); c.fill(); }
+  c.fillStyle="rgba(255,255,255,.8)"; c.beginPath(); c.arc(50,44,9,0,6.3); c.arc(76,40,6,0,6.3); c.fill();
+});
+const SMOKE_WIND=new THREE.Vector3(0.7,0.28,0.3);
+/* a cloud that grows, curls and drifts away on the wind while it fades */
+function smokePuff(x,y,z,vx,vy,vz,size,dur,tint="#ffffff"){
+  const s=new THREE.Sprite(spriteMat(smokeTex,tint,false)); s.renderOrder=5; const spin=rnd(-0.7,0.7), rot=rnd(0,6.28), sw=rnd(0,6.28);
+  temp(s,dur,(o,k,t)=>{
+    const sl=1-Math.pow(1-Math.min(1,t/0.9),2), dmp=1-0.62*Math.min(1,t/dur);               // fast out of the mouth, then it hangs and drifts
+    o.position.set(x+vx*t*dmp+SMOKE_WIND.x*k*k*2.6+Math.sin(t*1.7+sw)*0.1*k*3,y+vy*t*dmp+0.5*t*k+SMOKE_WIND.y*k*2,z+vz*t*dmp+SMOKE_WIND.z*k*k*2.6);
+    o.scale.setScalar(size*(0.35+0.9*Math.sqrt(k))*(0.6+0.4*sl)); o.material.rotation=rot+spin*t; o.material.opacity=0.92*Math.pow(1-k,1.3)*Math.min(1,t*7); });
+}
+function makeJoint(){
+  const g=new THREE.Group(), cream=new THREE.MeshBasicMaterial({color:"#f6edd6"}), ink=new THREE.MeshBasicMaterial({color:"#241632",side:THREE.BackSide});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.058,0.04,0.78,12),cream); body.rotation.z=Math.PI/2; body.position.x=0.03; g.add(body);
+  const line=new THREE.Mesh(new THREE.CylinderGeometry(0.058,0.04,0.78,12),ink); line.rotation.z=Math.PI/2; line.position.x=0.03; line.scale.set(1.12,1.04,1.28); g.add(line);
+  const twist=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.16,10),cream); twist.rotation.z=Math.PI/2; twist.position.x=-0.46; g.add(twist);
+  const twistL=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.16,10),ink); twistL.rotation.z=Math.PI/2; twistL.position.x=-0.465; twistL.scale.set(1.35,1.2,1.35); g.add(twistL);
+  const band=new THREE.Mesh(new THREE.TorusGeometry(0.052,0.012,6,14),new THREE.MeshBasicMaterial({color:"#3fd05a"})); band.rotation.y=Math.PI/2; band.position.x=-0.12; g.add(band);
+  const crumbs=new THREE.Mesh(new THREE.SphereGeometry(0.052,10,8),new THREE.MeshBasicMaterial({color:"#46b84a"})); crumbs.position.x=0.42; crumbs.scale.set(0.55,1,1); g.add(crumbs);
+  const ember=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),new THREE.MeshBasicMaterial({color:"#ff7a1f"})); ember.position.x=0.44; ember.scale.set(0.7,1,1); g.add(ember);
+  const glow=new THREE.Sprite(spriteMat(glowTex,glowColor("#ff6a1f",1.4),true)); glow.position.x=0.46; glow.scale.setScalar(0.34); g.add(glow);
+  g.userData={ember,glow}; return g;
 }
 
 /* -------- the kill badge: a slashed gig flyer, a little emblem per medal -------- */
@@ -5793,6 +5898,15 @@ function buildBoosts(w){
   }
   return list;
 }
+/* the joint pickup: a big spinning joint on a green pillar of light, so it can be found from anywhere */
+function buildJoint(w){
+  const g=new THREE.Group(), spin=new THREE.Group(), j=makeJoint(); j.scale.setScalar(2.1); j.rotation.z=0.5; spin.add(j); g.add(spin);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,0.06,32),new THREE.MeshBasicMaterial({color:"#12301c"})); disc.position.y=-1.15; g.add(disc);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.92,0.06,8,40),new THREE.MeshBasicMaterial({color:new THREE.Color("#46ff7a").multiplyScalar(1.7)})); rim.rotation.x=Math.PI/2; rim.position.y=-1.15; g.add(rim);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.6,70,18,1,true),new THREE.MeshBasicMaterial({color:"#46ff7a",transparent:true,opacity:0.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); beam.position.y=34; g.add(beam);
+  const glow=new THREE.Sprite(spriteMat(glowTex,glowColor("#46ff7a",1.1),true)); glow.scale.setScalar(3.4); g.add(glow);
+  g.visible=false; g.userData={spin,j,rim}; w.group.add(g); return g;
+}
 function showMap(id){
   id=MAPS[id]?id:"city"; if (WORLD&&WORLD.id===id&&mapId===id) return;
   loadMap(id);
@@ -5801,6 +5915,7 @@ function showMap(id){
   let w=WORLDS[id];
   if (!w){ w=WORLDS[id]={id,group:new THREE.Group(),pads:[],vinyls:[],pulsers:[],eqBars:[],ticks:[],look:null}; scene.add(w.group); WORLD=w; MAP_BUILD[id](); }
   if (!w.boosts) w.boosts=buildBoosts(w);
+  if (!w.joint) w.joint=buildJoint(w);
   for (const k in WORLDS) WORLDS[k].group.visible=k===id;
   WORLD=w; applyLook(w.look);
 }
@@ -6205,6 +6320,12 @@ function onEvent(e){
     case "capture": { const [,id,T,x,y,z]=e, col=TEAMS[T].color;
       ring(x,y+0.3,z,14,col,0.8,3); ring(x,y+1.5,z,9,"#ffffff",0.6,2); burst(x,y+2,z,col,40,12,0.24,5,0.7); flashSprite(x,y+2.3,z,"#ffffff",7,0.25); notes(x,y,z,16);
       comic(x,y+5.2,z,"CAPTURE!",col,6.5); audio.play("matchpoint",{gain:0.7,ui:true}); cam.shake+=0.4*near(x,y,z); if (mine(id)) cam.flash=0.4; break; }
+    case "jointup": { const [,x,y,z]=e; ring(x,y+0.3,z,5,"#46ff7a",0.9,2); burst(x,y+1.4,z,"#46ff7a",24,8,0.2,4,0.6); flashSprite(x,y+1.4,z,"#9dffb4",5,0.3); comic(x,y+4.4,z,"A JOINT DROPPED!","#46ff7a",4.6);
+      toast("A JOINT DROPPED SOMEWHERE. FOLLOW THE GREEN LIGHT","#46ff7a"); audio.play("ready",{gain:0.7,rate:0.75,ui:true}); break; }
+    case "smoke": { const [,id,x,y,z]=e, q=who(id);
+      ring(x,y+0.2,z,3.6,"#46ff7a",0.6,2); burst(x,y+1,z,"#46ff7a",20,8,0.18,4,0.5); flashSprite(x,y+1.2,z,"#9dffb4",3,0.2);
+      if (q){ comic(q.x,q.y+3.1,q.z,"THE JOINT!","#46ff7a",3.6); startSmoke(id); }
+      if (mine(id)){ audio.play("pad",{gain:0.7,rate:0.62}); toast("RAPID FIRE FOR 45 SECONDS","#46ff7a"); } else audio.at("pad",x,y,z,{gain:0.7,rate:0.62,max:3}); break; }
     case "boost": { const [,id,kind,x,y,z]=e, q=who(id), col=kind==="speed"?"#ffe234":"#4dd8ff";
       ring(x,y+0.2,z,3.4,col,0.5,2); burst(x,y+1,z,col,18,8,0.18,4,0.5); flashSprite(x,y+1,z,col,2.2,0.15); if (q) comic(q.x,q.y+3,q.z,kind==="speed"?"SPEED!":"JUMP!",col,3);
       if (mine(id)){ audio.play("pad",{gain:0.8,rate:kind==="speed"?1.4:1.1}); cam.dash=1; cam.flash=Math.max(cam.flash,0.2); } else audio.at("pad",x,y,z,{gain:0.7,rate:kind==="speed"?1.4:1.1,max:3}); break; }
@@ -6379,6 +6500,39 @@ function updateAds(dt){
   ads+=((want?1:0)-ads)*Math.min(1,dt*(want?20:8)); if (ads<0.003&&!want) ads=0;
   const sc=$("scope"); sc.style.opacity=ads.toFixed(3); sc.classList.toggle("tp",!firstPerson); sc.firstChild.classList.toggle("soft",!firstPerson);
   $("cross").style.opacity=ads>0.5&&firstPerson?0:1;
+}
+/* ---------------- THE JOINT: pickup, the smoking animation, the haze, and the 45 second rapid fire ---------------- */
+let highEnd=0, noiseBuf=null;
+function breathSound(kind,mineSound,x,y,z){
+  const c=audio.ctx; if (!c||c.state!=="running") return;
+  if (!noiseBuf){ noiseBuf=c.createBuffer(1,c.sampleRate*2,c.sampleRate); const d=noiseBuf.getChannelData(0); for (let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+  const t=c.currentTime, k=mineSound?1:Math.max(0,audio.near(x,y,z,40)); if (k<0.03) return;
+  const out=c.createGain(); out.gain.value=k; out.connect(mineSound?audio.ui:audio.world);
+  const src=c.createBufferSource(); src.buffer=noiseBuf; src.loop=true; const f=c.createBiquadFilter(), g=c.createGain(); f.type="bandpass"; f.Q.value=kind==="in"?1.4:0.7;
+  src.connect(f); f.connect(g); g.connect(out); g.gain.value=0;
+  if (kind==="in"){ f.frequency.setValueAtTime(500,t); f.frequency.exponentialRampToValueAtTime(2600,t+0.85); g.gain.linearRampToValueAtTime(0.32,t+0.75); g.gain.linearRampToValueAtTime(0,t+0.95);
+    const cr=c.createBufferSource(); cr.buffer=noiseBuf; cr.loop=true; const hp=c.createBiquadFilter(), cg=c.createGain(); hp.type="highpass"; hp.frequency.value=4200; cr.connect(hp); hp.connect(cg); cg.connect(out); cg.gain.value=0;   // the paper crackling
+    for (let i=0;i<16;i++){ const a=t+0.05+Math.random()*0.85; cg.gain.setValueAtTime(0,a); cg.gain.linearRampToValueAtTime(0.1+Math.random()*0.16,a+0.004); cg.gain.linearRampToValueAtTime(0,a+0.02+Math.random()*0.02); }
+    cr.start(t); cr.stop(t+1.05); }
+  else { f.frequency.setValueAtTime(3200,t); f.frequency.exponentialRampToValueAtTime(900,t+1.4); g.gain.linearRampToValueAtTime(0.4,t+0.12); g.gain.linearRampToValueAtTime(0.18,t+0.7); g.gain.linearRampToValueAtTime(0,t+1.5); }
+  src.start(t); src.stop(t+1.6);
+}
+/* the smoking itself is an arm animation on the character (avatars.js): the left hand brings the joint to the lips while the right keeps shooting */
+function startSmoke(id){ const q=view.players.get(id); if (q) q.tokeNow=true; if (id===net.myId) highEnd=now()+45; }
+function tokeOverlay(){ const o=$("jointFx"); o.classList.remove("hide","go"); void o.offsetWidth; o.classList.add("go"); clearTimeout(tokeOverlay.t); tokeOverlay.t=setTimeout(()=>o.classList.add("hide"),2500); }
+function updateJoint(dt,t){
+  /* the pickup on the ground */
+  const wj=WORLD.joint, j=view.joint;
+  if (wj){ wj.visible=!!net.mode&&!!j; if (j){ wj.position.set(j[0],j[1]+1.15+Math.sin(t*2.6)*0.14,j[2]); wj.userData.spin.rotation.y=t*1.7; wj.userData.rim.scale.setScalar(1+Math.sin(t*5)*0.04);
+      const u=wj.userData.j.userData; u.glow.scale.setScalar(0.5+Math.sin(t*9)*0.08); wj.userData.wT=(wj.userData.wT||0)-dt;
+      if (wj.userData.wT<=0){ wj.userData.wT=0.28; const a=t*1.7, ex=Math.cos(-a+0.1)*0.9*Math.cos(0.5), ez=Math.sin(-a+0.1)*0.9; smokePuff(j[0]+ex,j[1]+1.15+0.9,j[2]+ez,rnd(-0.1,0.1),rnd(0.5,0.8),rnd(-0.1,0.1),0.55,rnd(1.8,2.6),"#e7f6e7"); } } }
+  /* while it lasts: a wisp now and then off everyone who is high, a green haze and a timer for you */
+  for (const q of view.players.values()){
+    if (!q.high||q.dead){ continue; } q.wisp=(q.wisp||0)-dt;
+    if (q.wisp<=0){ q.wisp=rnd(0.4,0.8); if (!(q.id===net.myId&&firstPerson)) smokePuff(q.x+rnd(-0.15,0.15),q.y+1.95,q.z+rnd(-0.15,0.15),rnd(-0.2,0.2),rnd(0.4,0.8),rnd(-0.2,0.2),0.55,rnd(1.6,2.4),"#e3f4e3"); } }
+  const mp=me(), on=!!net.mode&&!!mp&&!!mp.high&&!mp.dead&&!show&&!view.winner, left=Math.max(0,Math.ceil(highEnd-now()));
+  const hh=$("highHud"); hh.classList.toggle("hide",!on); if (on) hh.textContent="THE JOINT  "+(left>0?left:"");
+  const ti=$("highTint"); ti.style.opacity=on?(0.16+0.05*Math.sin(t*1.3)).toFixed(3):0;
 }
 function placeCamera(dt){
   updateAds(dt);
@@ -6680,7 +6834,7 @@ function frame(fixed){
   for (const g of WORLD.pads){ g.userData.ring.scale.setScalar(1+pulse*0.16); g.userData.cone.position.y=0.24+pulse*0.25; }
   WORLD.eqBars.forEach((b,i)=>b.scale.y=0.15+Math.abs(Math.sin(songTime()*5+i*0.9)*Math.sin(songTime()*2.3+i*0.37))*0.7+pulse*0.3);
   for (const f of WORLD.ticks) f(t,dt,pulse);
-  updateCtf(t,dt);
+  updateCtf(t,dt); updateJoint(dt,t);
   if (WORLD.boosts) WORLD.boosts.forEach((g,i)=>{ g.visible=!!net.mode&&!!(view.boosts&&view.boosts[i]); g.rotation.y=t*2.4; g.position.y=BOOSTS[i][1]+1+Math.sin(t*3.6+i)*0.16; });
   WORLD.vinyls.forEach((g,i)=>{ g.visible=net.mode?!!view.vinyls[i]:i>0; g.rotation.y=t*2.5; g.position.y=VINYLS[i][1]+1+Math.sin(t*4+i)*0.18; });
   if (net.mode){ updateHud(dt); updateNums(dt); }
@@ -6709,7 +6863,7 @@ try{
   w.onmessage=tick;
 }catch(e){ setInterval(tick,16); }
 status("");
-window.__bh={get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
+window.__bh={get temps(){ return temps; },get highEnd(){ return highEnd; },get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
   setFirst:v=>firstPerson=v, setPaused,
   signSheet:()=>{ const names=Object.keys(SIGNS), cv=document.createElement("canvas"); cv.width=1600; cv.height=names.length*172; const c=cv.getContext("2d"); names.forEach((n,i)=>{ const one=document.createElement("canvas"); one.width=1024; one.height=216; const o=one.getContext("2d"); SIGNS[n](o,1024,216,mulberry(n.length*71)); weather(o,1024,216,0.55,mulberry(n.length*19)); c.drawImage(one,(i%2)*800,Math.floor(i/2)*172,796,168); }); cv.height; return cv.toDataURL(); },
   freeze:v=>{ frozen=v; lastTick=now(); },
