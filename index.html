@@ -569,6 +569,51 @@
     body.touch #vitals{top:calc(max(6px,env(safe-area-inset-top)) + 80px)}
     body.touch #perks{top:130px}
   }
+  /* ---------- top tabs + popups (v1.11) ---------- */
+  #menu{padding-top:calc(max(16px,env(safe-area-inset-top)) + 62px)}
+  #tabs{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:22;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px)}
+  #tabs button{display:flex;align-items:center;gap:8px;font-family:var(--head);font-size:25px;letter-spacing:.1em;line-height:1;padding:10px 26px 8px;white-space:nowrap;color:#cfc2ee;background:var(--dirt),rgba(16,9,34,.82);border-bottom:4px solid transparent;box-shadow:0 0 0 2px var(--ink),3px 3px 0 var(--ink);transform:skew(-8deg);cursor:pointer;transition:filter .12s,transform .12s}
+  #tabs button:hover{filter:brightness(1.25);transform:skew(-8deg) translateY(-2px)}
+  #tabs button.on{background:var(--dirt),var(--yellow);color:var(--ink);border-bottom-color:var(--pink)}
+  #tabs button .tix{width:26px;height:17px}
+  #tabs button small{font-family:var(--ui,sans-serif);font-weight:800;font-size:14px;letter-spacing:0;padding:2px 8px;background:#12081c;color:#ffd0e6;border-radius:9px}#tabs button.on small{background:var(--ink)}
+  #tabs button small b{font-size:14px;color:inherit}
+  #tabs .padk{display:none;font-family:var(--head);font-size:15px;letter-spacing:.06em;padding:4px 8px;background:#12081c;color:var(--cyan);border:2px solid var(--cyan);border-radius:5px;font-style:normal}
+  body.padnav #tabs .padk{display:block}
+  #menu[data-tab="chars"] #paneMain,#menu[data-tab="booth"] #paneMain,#menu[data-tab="play"] #paneChar,#menu[data-tab="booth"] #paneChar{display:none}
+  .btn.join{background:var(--dirt),linear-gradient(100deg,#7b3df0,#2f5fe8)}
+  #paneChar{margin:auto 0;width:min(400px,100%)}
+  #charHead{font-family:var(--head);font-size:34px;letter-spacing:.08em;color:var(--yellow);text-shadow:0 3px 0 var(--ink);margin-bottom:10px;transform:skew(-6deg)}
+  #charHint{font-size:14px;line-height:1.35;color:#cdbfe6;margin-top:6px}
+  #boothBack{display:none}
+  .modal{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:12px;background:rgba(13,7,24,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:shopIn .16s ease-out}
+  .modal.hide{display:none}
+  .modal .card{background:var(--dirt),rgba(13,7,24,.97);padding:18px 26px 12px;width:min(470px,100%);max-height:94vh;overflow:auto;overscroll-behavior:contain;border-top:5px solid var(--cyan);box-shadow:0 0 0 2px var(--ink),0 18px 60px rgba(0,0,0,.6)}
+  #joinMenu .card{border-top-color:#7b6bff}
+  .modal h2{font-family:var(--head);font-weight:400;font-size:38px;line-height:1;letter-spacing:.08em;color:var(--yellow);text-align:center;text-shadow:0 3px 0 var(--ink);margin-bottom:4px}
+  .modal .grp{margin:12px 0 6px;font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--cyan);text-align:left;border-top:2px solid rgba(255,255,255,.14);padding-top:10px}
+  .modal .btn{margin:10px 0 0}.modal .row .btn{margin:0}
+  .modal #roomList{max-height:190px}
+  #joinStatus{min-height:18px;margin-top:6px;color:#ff9cc4;font-size:13px}
+  #setup #modeNote,#setup #mapNote{margin-top:4px}
+  #pubBtn{margin:0}
+  @media (max-width:760px){#tabs button{font-size:19px;padding:8px 14px 6px}#tabs button .tix{width:20px;height:13px}#tabs .padk{display:none!important}}
+  @media (max-width:430px){#tabs button{font-size:16px;padding:7px 9px 5px}#tabs{gap:5px}#tabs button .tix{display:none}}
+  @media (max-height:520px){
+    #menu{padding-top:calc(max(8px,env(safe-area-inset-top)) + 40px)}
+    #tabs{top:max(6px,env(safe-area-inset-top))}#tabs button{font-size:18px;padding:5px 16px 3px}
+    #charHead{font-size:24px;margin-bottom:4px}#charHint{display:none}
+    .modal{padding:6px}.modal .card{padding:8px 18px 6px;max-height:98vh}.modal h2{font-size:26px}.modal .grp{margin:6px 0 3px;padding-top:5px;font-size:11px}.modal .btn{margin-top:5px;padding:4px 14px;font-size:22px}.modal .btn.main{font-size:24px}
+    #setup #modeNote{display:block;font-size:11px;margin:2px 0}#setup #mapNote{display:none}.modal #roomList{max-height:92px}
+    #paneChar{display:block;width:min(340px,60vw);margin:0}
+    #menu[data-tab="booth"] #ver{display:none}
+    .btn.join{font-size:22px}
+  }
+  @media (orientation:portrait) and (max-width:700px){
+    #tabs{top:calc(max(12px,env(safe-area-inset-top)) + 50px)}
+    #menu{padding-top:calc(max(16px,env(safe-area-inset-top)) + 108px)}
+    #paneChar{align-self:flex-end;margin:0 0 8px;width:100%;padding:12px 14px;background:rgba(14,7,26,.9);border-top:3px solid var(--yellow)}
+  }
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
@@ -677,7 +722,7 @@
 <div id="shop" class="hide"><div class="store">
   <header>
     <div class="sign"><div id="shopTitle"></div><p>Everything here expires when the set ends</p></div>
-    <div class="stub"><small>YOUR TOKENS</small><b><svg class="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd21f" stroke="#12081c" stroke-width="3"/><path d="M19 8v11.5a3.6 3 0 11-2.4-2.8V8l7 2.4v3z" fill="#12081c"/></svg><span id="shopBalance">0</span></b></div>
+    <div class="stub"><small>YOUR STREAMS</small><b><svg class="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd21f" stroke="#12081c" stroke-width="3"/><path d="M19 8v11.5a3.6 3 0 11-2.4-2.8V8l7 2.4v3z" fill="#12081c"/></svg><span id="shopBalance">0</span></b></div>
     <button id="shopClose">CLOSE <kbd>B</kbd></button>
   </header>
   <div class="floor">
@@ -696,28 +741,25 @@
   <footer><button id="classBack" type="button">BACK</button><button id="lockBtn" type="button"><span>LOCK IN</span><b id="lockName"></b></button></footer>
 </div></div>
 
-<div id="menu"><div class="panel">
-  <div class="colL">
+<div id="menu" data-tab="play">
+  <nav id="tabs" role="tablist" aria-label="Menu"><kbd class="padk">LB</kbd><button type="button" role="tab" data-t="play" class="on" aria-selected="true">PLAY</button><button type="button" role="tab" data-t="chars" aria-selected="false">CHARACTER</button><button type="button" role="tab" data-t="booth" aria-selected="false"><svg class="tix" viewBox="0 0 40 26"><path d="M3 2h34v7a4 4 0 000 8v7H3v-7a4 4 0 000-8z" fill="#ff5fa2" stroke="#12081c" stroke-width="3" stroke-linejoin="round"/><path d="M13 5v3m0 4v3m0 4v3" stroke="#12081c" stroke-width="2.4"/></svg><span>TICKET BOOTH</span><small><b id="menuTickets">100</b></small></button><kbd class="padk">RB</kbd></nav>
+  <div class="panel" id="paneMain"><div class="colL">
   <canvas id="logo" width="1100" height="640" role="img" aria-label="Bass Heads"></canvas>
   <div id="lvlCard" data-tier="0"><div id="lvlBadge"><i>LV</i><b id="lvlNum">1</b></div><div id="lvlInfo"><div id="lvlTop"><span id="lvlName">GARAGE BAND</span><em id="lvlXp"></em></div><div id="lvlTrack"><b id="lvlFill"></b></div><div id="lvlNext"></div></div></div>
+  </div><div class="colR">
+  <button class="btn main" id="soloBtn">PRACTICE VS BOTS</button>
+  <button class="btn alt" id="hostBtn">THROW A BLOCK PARTY</button>
+  <button class="btn join" id="joinOpen" type="button">JOIN A PARTY</button>
+  <div id="status">Loading...</div>
+  <div id="bank"><svg class="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd21f" stroke="#12081c" stroke-width="3"/><path d="M19 8v11.5a3.6 3 0 11-2.4-2.8V8l7 2.4v3z" fill="#12081c"/></svg><b id="menuTokens">100</b> streams &middot; spend them in a match at the <u>SHOP</u></div>
+  <div class="help"><b>WASD</b> move &middot; <b>Space</b> double jump &middot; <b>Shift</b> fast forward &middot; <b>Click</b> fire &middot; <b>Right click</b> rewind &middot; <b>G</b> pull out the mic &middot; <b>Z</b> or <b>middle click</b> sniper scope &middot; <b>Q</b> the drop &middot; <b>B</b> shop &middot; <b>Tab</b> scores &middot; <b>V</b> view &middot; <b>Esc</b> settings</div><div class="help"><b>CONTROLLER</b> &middot; <b>L stick</b> move &middot; <b>R stick</b> aim &middot; <b>RT</b> fire &middot; <b>LT</b> rewind &middot; <b>A</b> jump &middot; <b>B</b> fast forward &middot; <b>Y</b> or <b>D-pad right</b> the drop &middot; <b>L3</b> sniper scope &middot; <b>D-pad left</b> mic &middot; <b>Back</b> scores &middot; <b>Start</b> settings</div></div></div>
+  <div class="panel" id="paneChar">
+  <div id="charHead">YOUR CHARACTER</div>
   <input id="name" class="field" maxlength="12" placeholder="Your DJ name" autocomplete="off">
   <div id="skinRow"><button id="skinPrev" aria-label="Previous character">&#8249;</button><div id="skinName"></div><button id="skinNext" aria-label="Next character">&#8250;</button></div>
   <button id="skinBuy" type="button" class="hide"></button><div id="skinNote"></div>
-  <button id="boothBtn" type="button"><svg class="tix" viewBox="0 0 40 26"><path d="M3 2h34v7a4 4 0 000 8v7H3v-7a4 4 0 000-8z" fill="#ff5fa2" stroke="#12081c" stroke-width="3" stroke-linejoin="round"/><path d="M13 5v3m0 4v3m0 4v3" stroke="#12081c" stroke-width="2.4"/></svg><span>TICKET BOOTH</span><small><b id="menuTickets">100</b> tickets</small></button>
-  </div><div class="colR">
-  <div id="modes" role="group" aria-label="Game mode"><button data-m="duel">1V1</button><button data-m="ffa">FREE FOR ALL</button><button data-m="tdm">TEAM DM</button><button data-m="ctf">CAPTURE THE NOTE</button></div>
-  <div id="modeNote"></div>
-  <div id="maps" role="group" aria-label="Map"></div>
-  <div id="mapNote"></div>
-  <button class="btn main" id="soloBtn">PRACTICE VS BOTS</button>
-  <button class="btn alt" id="hostBtn">THROW A BLOCK PARTY</button>
-  <button type="button" id="pubBtn" aria-label="Public or invite only"></button>
-  <div class="row"><input id="code" class="field" maxlength="5" placeholder="Room code" autocomplete="off"><button class="btn" id="joinBtn">JOIN</button></div>
-  <div id="rooms"><div class="roomHead"><span>OPEN PARTIES</span><button type="button" id="roomRefresh" aria-label="Refresh the party list">&#8635;</button></div><div id="roomList"></div></div>
-  <div id="status">Loading...</div>
+  <div id="charHint">Swap your look here, then hit PLAY. Outfits and gun camos live in the Ticket Booth.</div>
   </div>
-  <div id="bank"><svg class="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd21f" stroke="#12081c" stroke-width="3"/><path d="M19 8v11.5a3.6 3 0 11-2.4-2.8V8l7 2.4v3z" fill="#12081c"/></svg><b id="menuTokens">100</b> tokens &middot; spend them in a match at the <u>SHOP</u></div>
-  <div class="help"><b>WASD</b> move &middot; <b>Space</b> double jump &middot; <b>Shift</b> fast forward &middot; <b>Click</b> fire &middot; <b>Right click</b> rewind &middot; <b>G</b> pull out the mic &middot; <b>Z</b> or <b>middle click</b> sniper scope &middot; <b>Q</b> the drop &middot; <b>B</b> shop &middot; <b>Tab</b> scores &middot; <b>V</b> view &middot; <b>Esc</b> settings</div><div class="help"><b>CONTROLLER</b> &middot; <b>L stick</b> move &middot; <b>R stick</b> aim &middot; <b>RT</b> fire &middot; <b>LT</b> rewind &middot; <b>A</b> jump &middot; <b>B</b> fast forward &middot; <b>Y</b> or <b>D-pad right</b> the drop &middot; <b>L3</b> sniper scope &middot; <b>D-pad left</b> mic &middot; <b>Back</b> scores &middot; <b>Start</b> settings</div></div>
   <div id="booth" class="hide" aria-label="Ticket booth">
     <header><h2 id="boothTitle"></h2><div class="bal"><svg class="tix" viewBox="0 0 40 26"><path d="M3 2h34v7a4 4 0 000 8v7H3v-7a4 4 0 000-8z" fill="#ff5fa2" stroke="#12081c" stroke-width="3" stroke-linejoin="round"/></svg><b id="boothTickets">100</b></div></header>
     <nav id="boothTabs"></nav>
@@ -726,10 +768,33 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.10 · DEC 15 2026 17:20</div>
+  <div id="ver">v1.11 · DEC 15 2026 18:12</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm8.6 5.3l1.7 1.3-2 3.5-2-.8a7.8 7.8 0 01-1.7 1l-.3 2.2h-4l-.3-2.2a7.8 7.8 0 01-1.7-1l-2 .8-2-3.5 1.7-1.3a8 8 0 010-2l-1.7-1.3 2-3.5 2 .8a7.8 7.8 0 011.7-1l.3-2.2h4l.3 2.2a7.8 7.8 0 011.7 1l2-.8 2 3.5-1.7 1.3a8 8 0 010 2z"/></svg>SETTINGS</button></div>
+
+<div id="setup" class="modal hide" role="dialog" aria-label="Match setup"><div class="card">
+  <h2 id="setupTitle">PRACTICE VS BOTS</h2>
+  <div class="grp">GAME MODE</div>
+  <div id="modes" role="group" aria-label="Game mode"><button data-m="duel">1V1</button><button data-m="ffa">FREE FOR ALL</button><button data-m="tdm">TEAM DM</button><button data-m="ctf">CAPTURE THE NOTE</button></div>
+  <div id="modeNote"></div>
+  <div class="grp">MAP</div>
+  <div id="maps" role="group" aria-label="Map"></div>
+  <div id="mapNote"></div>
+  <div id="pubWrap"><div class="grp">WHO CAN JOIN</div><button type="button" id="pubBtn" aria-label="Public or invite only"></button></div>
+  <button class="btn main" id="setupGo" type="button">START</button>
+  <button class="btn" id="setupBack" type="button">BACK</button>
+</div></div>
+
+<div id="joinMenu" class="modal hide" role="dialog" aria-label="Join a party"><div class="card">
+  <h2>JOIN A PARTY</h2>
+  <div class="grp">GOT AN INVITE CODE?</div>
+  <div class="row"><input id="code" class="field" maxlength="5" placeholder="Room code" autocomplete="off"><button class="btn" id="joinBtn">JOIN</button></div>
+  <div class="grp">OR PICK FROM THE LOBBY LIST</div>
+  <div id="rooms"><div class="roomHead"><span>OPEN PARTIES</span><button type="button" id="roomRefresh" aria-label="Refresh the party list">&#8635;</button></div><div id="roomList"></div></div>
+  <div id="joinStatus"></div>
+  <button class="btn" id="joinBack" type="button">BACK</button>
+</div></div>
 
 <div id="bar" class="hide">
   <button id="menuBtn"><kbd>ESC</kbd> SETTINGS</button>
@@ -1305,7 +1370,7 @@ const net={mode:null,peer:null,conns:new Map(),host:null,code:"",myId:0,rtt:0.08
 const view={players:new Map(),shots:[],vinyls:[1,1,1,1,1,1],boosts:[],flags:null,winner:0,mode:"ffa",teamScore:[0,0],offset:0,synced:false};
 const $=id=>document.getElementById(id);
 const now=()=>performance.now()/1000;
-const status=s=>$("status").textContent=s;
+const status=s=>{ $("status").textContent=s; const j=$("joinStatus"); if (j) j.textContent=s; };
 const cleanName=n=>String(n||"DJ").replace(/[^\w \-!?.]/g,"").slice(0,12).toUpperCase()||"DJ";
 const myName=()=>{ const n=cleanName($("name").value); try{localStorage.setItem("bh_name",n)}catch(e){} return n; };
 try{ $("name").value=localStorage.getItem("bh_name")||""; }catch(e){}
@@ -5651,7 +5716,7 @@ function renderShop(){
     return tokens-owed()<k.price?"poor":"ok"; };
   sleeves.forEach((b,i)=>{ const k=PERKS[i], st=state(i);
     b.className="sleeve "+st+(i===shopSel?" sel":""); b.querySelector(".tag").textContent=k.price; b.querySelector(".strip").textContent=st==="used"?"USED UP":"IN YOUR SET";
-    b.setAttribute("aria-label",k.name+", "+k.desc+", "+(st==="own"?"in your set":k.price+" tokens")); b.setAttribute("aria-pressed",String(i===shopSel)); });
+    b.setAttribute("aria-label",k.name+", "+k.desc+", "+(st==="own"?"in your set":k.price+" streams")); b.setAttribute("aria-pressed",String(i===shopSel)); });
   const k=PERKS[shopSel], st=state(shopSel), hero=$("hero");
   if (moved){
     copyArt($("heroCover"),shopSel); recordArt($("heroDisc"),shopSel);
@@ -5660,7 +5725,7 @@ function renderShop(){
     hero.classList.remove("drop"); void hero.offsetWidth; hero.classList.add("drop");
   }
   hero.classList.toggle("spin",st==="own");
-  const buy=$("pickBuy"); buy.className=st; buy.disabled=st!=="ok"; buy.setAttribute("aria-label",(st==="ok"?"Buy ":"")+k.name+", "+k.price+" tokens");
+  const buy=$("pickBuy"); buy.className=st; buy.disabled=st!=="ok"; buy.setAttribute("aria-label",(st==="ok"?"Buy ":"")+k.name+", "+k.price+" streams");
   if (st==="ok") buy.innerHTML="<span>BUY IT</span><b>"+TOKEN_SVG+k.price+"</b>";
   else buy.innerHTML="<span>"+({own:"IN YOUR SET",used:"USED UP",wait:"RINGING IT UP",over:"SET IS OVER",poor:"NEED "+(k.price-(tokens-owed()))+" MORE"})[st]+"</span>";
 }
@@ -5739,8 +5804,10 @@ function selectClass(i){
   audio.start(); audio.play("ui_pick",{v:i,vary:0});
 }
 /* done(): what happens after locking in. Without it we are between matches, already in the game. */
-function askClass(done){
+let classBackFn=null;
+function askClass(done,back){
   if (classOpen) return;
+  classBackFn=back||null;
   if (!gunShots) buildClasses();
   classOpen=true; classDone=done||null;
   closeShop(false); boardOpen=false;
@@ -5752,7 +5819,7 @@ function askClass(done){
 }
 function closeClass(){
   if (!classOpen) return;
-  classOpen=false; classDone=null; $("classes").classList.add("hide"); setPaused(false);
+  classOpen=false; classDone=null; classBackFn=null; $("classes").classList.add("hide"); setPaused(false);
 }
 function lockClass(){
   if (!classOpen) return;
@@ -5770,7 +5837,7 @@ function classTick(p){
   else if (!classOpen) askClass();
 }
 $("lockBtn").onclick=lockClass;
-$("classBack").onclick=closeClass;
+$("classBack").onclick=()=>{ const f=classBackFn; closeClass(); if (f) f(); };
 addEventListener("keydown",e=>{
   if (!classOpen) return;
   const num=/^(?:Digit|Numpad)([1-6])$/.exec(e.code);
@@ -6071,7 +6138,6 @@ const booth=(()=>{
     camera.setViewOffset(w,h,ox,oy,w,h); B.offset=true;
   };
 
-  $("boothBtn").onclick=e=>{ e.currentTarget.blur(); B.show(); audio.play("ui_click",{ui:true}); };
   $("boothBack").onclick=e=>{ e.currentTarget.blur(); B.close(); audio.play("ui_back",{ui:true}); };
   $("biAct").onclick=e=>{ e.currentTarget.blur(); B.act(); };
   let drag=null;
@@ -6397,7 +6463,7 @@ const fingers=new Map();
 })();
 /* nothing on this page may scroll, bounce, zoom or open a context menu, so an embedding page stays put */
 (function noPageScroll(){
-  const ok=t=>t&&t.closest&&t.closest("#menu,#roomList,#pause .card,#boothGrid,#classGrid,#shopGrid,.store,.floor,#board,.scroll");
+  const ok=t=>t&&t.closest&&t.closest("#menu,.modal,#roomList,#pause .card,#boothGrid,#classGrid,#shopGrid,.store,.floor,#board,.scroll");
   document.addEventListener("touchmove",e=>{ if (e.touches.length>1||!ok(e.target)) e.preventDefault(); },{passive:false});
   for (const t of ["gesturestart","gesturechange","gestureend"]) document.addEventListener(t,e=>e.preventDefault());
   document.addEventListener("contextmenu",e=>{ if (isTouch||e.target.tagName==="CANVAS") e.preventDefault(); });
@@ -6833,9 +6899,35 @@ function setMode(m){ myMode=m; try{ localStorage.setItem("bh_mode",m); }catch(e)
 for (const b of $("modes").children) b.onclick=()=>setMode(b.dataset.m);
 setMode(myMode);
 
+/* ---- top tabs (PLAY / CHARACTER / TICKET BOOTH) and the two popups: match setup and join ---- */
+const TABS=["play","chars","booth"]; let tab="play";
+function setTab(t,quiet){
+  if (!TABS.includes(t)) t="play"; const was=tab; tab=t; $("menu").dataset.tab=t;
+  for (const b of $("tabs").querySelectorAll("button")){ const on=b.dataset.t===t; b.classList.toggle("on",on); b.setAttribute("aria-selected",String(on)); }
+  if (t==="booth"){ if (!booth.open) booth.show(); } else booth.close();
+  if (!quiet&&was!==t) audio.play("ui_click",{ui:true});
+}
+for (const b of $("tabs").querySelectorAll("button")) b.onclick=e=>{ e.currentTarget.blur(); setTab(b.dataset.t); };
+$("boothBack").addEventListener("click",()=>setTab("play",true));
+const modalOpen=id=>!$(id).classList.contains("hide");
+function closeModals(){ $("setup").classList.add("hide"); $("joinMenu").classList.add("hide"); }
+let setupKind="solo";
+function openSetup(kind){
+  setupKind=kind; closeModals(); status("");
+  $("setupTitle").textContent=kind==="solo"?"PRACTICE VS BOTS":"THROW A BLOCK PARTY";
+  $("setupGo").textContent=kind==="solo"?"START PRACTICE":"THROW THE PARTY";
+  $("pubWrap").classList.toggle("hide",kind!=="host");
+  $("setup").classList.remove("hide"); audio.play("ui_click",{ui:true});
+}
+function openJoin(){ closeModals(); status(""); $("joinMenu").classList.remove("hide"); audio.play("ui_click",{ui:true}); refreshRooms(true); }
+$("setupBack").onclick=()=>{ closeModals(); audio.play("ui_back",{ui:true}); };
+$("joinBack").onclick=()=>{ closeModals(); audio.play("ui_back",{ui:true}); };
+for (const id of ["setup","joinMenu"]) $(id).addEventListener("pointerdown",e=>{ if (e.target===$(id)) closeModals(); });
+addEventListener("keydown",e=>{ if (e.code==="Escape"&&(modalOpen("setup")||modalOpen("joinMenu"))){ closeModals(); e.preventDefault(); } });
+
 function showMenu(msg){
   $("capture").classList.add("hide"); canvas.style.cursor=""; $("vinny").classList.add("hide"); closeNote(); clearTimeout(roomTimer); $("roomNote").classList.add("hide");
-  endShow(); showMap(myMap); booth.close(); closeShop(false); closeClass(); clsWant=null; boardOpen=false;
+  endShow(); showMap(myMap); setTab("play",true); closeModals(); closeShop(false); closeClass(); clsWant=null; boardOpen=false;
   $("menu").classList.remove("hide"); for (const id of ["hud","bar","pause","touch","rotate"]) $(id).classList.add("hide"); document.body.classList.remove("board");
   paused=false; releaseTouches(); inp.fire=false; triggerHeld=false; status(msg||"");
   view.players.clear(); view.shots=[];
@@ -6874,12 +6966,13 @@ function drawRooms(list,fail){
     const info=document.createElement("span"); info.textContent=[r.mode,r.map].filter(Boolean).join(" · ");
     const cnt=document.createElement("i"); cnt.textContent=r.n+"/"+r.max;
     b.append(nm,info,cnt);
-    b.onclick=e=>{ e.currentTarget.blur(); if (r.n>=r.max){ status("That party is full."); return; } $("code").value=r.code; askClass(joinGame); };
+    b.onclick=e=>{ e.currentTarget.blur(); if (r.n>=r.max){ status("That party is full."); return; } $("code").value=r.code; closeModals(); askClass(joinGame,openJoin); };
     box.append(b);
   }
 }
 async function refreshRooms(force){
-  if (roomsBusy||!net.mode===false||$("menu").classList.contains("hide")||document.hidden) return;
+  if (roomsBusy||net.mode||$("menu").classList.contains("hide")||document.hidden) return;
+  if (!force&&!modalOpen("joinMenu")) return;
   if (!force&&now()-roomsAt<3) return;
   roomsBusy=true; roomsAt=now(); $("roomRefresh").classList.add("spin");
   const list=await boardAsk({k:"list"});
@@ -6888,9 +6981,12 @@ async function refreshRooms(force){
 }
 $("roomRefresh").onclick=e=>{ e.currentTarget.blur(); refreshRooms(true); };
 drawRooms(null,false); setTimeout(()=>refreshRooms(true),900); setInterval(()=>refreshRooms(false),4000);
-$("hostBtn").onclick=e=>{ e.target.blur(); askClass(()=>hostGame(false)); };
-$("soloBtn").onclick=e=>{ e.target.blur(); askClass(()=>hostGame(true)); };
-$("joinBtn").onclick=e=>{ e.target.blur(); if ($("code").value.trim().length!==5){ status("Enter the 5 letter room code."); return; } askClass(joinGame); };
+$("hostBtn").onclick=e=>{ e.currentTarget.blur(); openSetup("host"); };
+$("soloBtn").onclick=e=>{ e.currentTarget.blur(); openSetup("solo"); };
+$("joinOpen").onclick=e=>{ e.currentTarget.blur(); openJoin(); };
+$("setupGo").onclick=e=>{ e.currentTarget.blur(); const k=setupKind; closeModals(); askClass(()=>hostGame(k==="solo"),()=>openSetup(k)); };
+$("joinBtn").onclick=e=>{ e.currentTarget.blur(); if ($("code").value.trim().length!==5){ status("Enter the 5 letter room code."); return; } closeModals(); askClass(joinGame,openJoin); };
+if ($("code").value.length===5) setTimeout(openJoin,300);   // opened from an invite link
 $("botBtn").onclick=e=>{ e.currentTarget.blur(); addBot(); matchRow(); };
 $("noBotBtn").onclick=e=>{ e.currentTarget.blur(); removeBot(); matchRow(); };
 $("inviteBtn").onclick=e=>{
@@ -6918,11 +7014,11 @@ addEventListener("gamepadconnected",e=>{ padOn=true; document.body.classList.add
 addEventListener("gamepaddisconnected",()=>{ padMove[0]=padMove[1]=0; padPrev=[]; if (padFiring){ padFiring=false; if (triggerHeld) fireUp(); } padToast("CONTROLLER DISCONNECTED"); if (net.mode&&!show&&!view.winner&&!paused) setPaused(true); });
 addEventListener("blur",()=>{ padMove[0]=padMove[1]=0; if (padFiring){ padFiring=false; if (triggerHeld) fireUp(); } });
 addEventListener("mousemove",()=>{ lastKbT=performance.now(); if (padOn&&!activePad()){ padOn=false; } document.body.classList.remove("padnav"); });
-function padRoot(){ for (const id of ["osk","noLock","booth","shop","classes","pause","menu"]){ const e=$(id); if (e&&!e.classList.contains("hide")&&e.getClientRects().length>0) return e; } return null; }
+function padRoot(){ for (const id of ["osk","noLock","setup","joinMenu","booth","shop","classes","pause","menu"]){ const e=$(id); if (e&&!e.classList.contains("hide")&&e.getClientRects().length>0) return e; } return null; }
 function padTargets(root){ return [...root.querySelectorAll("button,a[href],input,select")].filter(e=>{ if (e.disabled||e.type==="hidden") return false; const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return r.width>6&&r.height>6&&cs.visibility!=="hidden"&&cs.display!=="none"&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth; }); }
 function padFocusMove(root,dx,dy){
   const list=padTargets(root); if (!list.length) return;
-  let cur=document.activeElement; if (!cur||!list.includes(cur)){ const first=$("soloBtn")&&list.includes($("soloBtn"))?$("soloBtn"):list[0]; first.focus({preventScroll:true}); return; }
+  let cur=document.activeElement; if (!cur||!list.includes(cur)){ const first=["setupGo","soloBtn"].map($).find(e=>e&&list.includes(e))||list.find(e=>e.classList.contains("room")&&!e.classList.contains("full"))||list[0]; first.focus({preventScroll:true}); return; }
   const cr=cur.getBoundingClientRect(), cx=cr.left+cr.width/2, cy=cr.top+cr.height/2; let best=null, bs=1e9;
   for (const e of list){ if (e===cur) continue; const r=e.getBoundingClientRect(), ex=r.left+r.width/2-cx, ey=r.top+r.height/2-cy;
     const along=dx?ex*dx:ey*dy, across=dx?Math.abs(ey):Math.abs(ex); if (along<4) continue; const s=along+across*2.4; if (s<bs){ bs=s; best=e; } }
@@ -6978,7 +7074,7 @@ function pollPad(dt){
   }
   if (prev[8]) keys.Tab=false; if (padFiring){ padFiring=false; if (triggerHeld) fireUp(); }
   if (show&&(edge(0)||edge(9))){ skipShow(); return; }
-  if (!net.mode&&edge(9)){ const s=$("soloBtn"); if (s&&!$("menu").classList.contains("hide")) s.click(); }
+  if (!net.mode&&edge(9)){ const r0=padRoot(); if (r0&&r0.id==="menu"&&tab==="play") $("soloBtn").click(); else if (r0&&r0.id==="setup") $("setupGo").click(); }
   const root=padRoot(); if (!root) return;
   /* menus: sticks and D-pad move the highlight, A presses, B backs out, bumpers flip the character or tabs */
   let dx=0,dy=0; const sx=lx||0, sy=ly||0;
@@ -6988,9 +7084,9 @@ function pollPad(dt){
       else padFocusMove(root,dx,dy); } } else { padHold.dir=""; padHold.t=0; }
   if (edge(0)){ const cur=document.activeElement; if (cur&&root.contains(cur)&&cur!==document.body){ if (cur.type==="text") openOsk(cur); else cur.click(); } else padFocusMove(root,0,1); }
   if (oskEl){ if (edge(1)||edge(8)) closeOsk(false); else if (edge(3)||edge(9)) closeOsk(true); else if (edge(2)) oskKey("DEL"); else if (edge(4)||edge(5)) oskShift(); return; }
-  if (edge(1)||edge(8)){ if (shopOpen) closeShop(true); else if (!$("booth").classList.contains("hide")) $("boothBack").click(); else if (classOpen) $("classBack").click(); else if (root.id==="pause") $("resume").click(); }
+  if (edge(1)||edge(8)){ if (shopOpen) closeShop(true); else if (root.id==="setup"||root.id==="joinMenu") closeModals(); else if (!$("booth").classList.contains("hide")) $("boothBack").click(); else if (classOpen) $("classBack").click(); else if (root.id==="pause") $("resume").click(); }
   if (edge(9)&&root.id==="pause") $("resume").click();
-  if (root.id==="menu"&&(edge(4)||edge(5))) $(edge(4)?"skinPrev":"skinNext").click();
+  if ((root.id==="menu"||root.id==="booth")&&(edge(4)||edge(5))) setTab(TABS[(TABS.indexOf(tab)+(edge(4)?TABS.length-1:1))%TABS.length]);
   if (root.id==="classes"&&(edge(4)||edge(5))) selectClass((classSel+(edge(4)?WEAPONS.length-1:1))%WEAPONS.length);
 }
 /* A worker timer keeps the host running even when its tab is in the background. */
