@@ -1023,7 +1023,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.49 · DEC 17 2026 10:07</div>
+  <div id="ver">v1.50 · DEC 17 2026 13:16</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -9009,29 +9009,68 @@ Object.assign(sim,{
 
 /* ---------------- the story ---------------- */
 const Z_CHAPTERS=[
-  {name:"THE BLOCK",  sub:"CHAPTER ONE",   map:"city",    boss:"SUBWOOFER SAM",     note:"Two waves, then Sam."},
-  {name:"THE STUDIO", sub:"CHAPTER TWO",   map:"studio",  boss:"MIX MASTER MORTIS", note:"Four waves, then Mortis."},
-  {name:"THE BEDROOM",sub:"CHAPTER THREE", map:"bedroom", boss:"THE UNDERBED",      note:"Six waves, then the Underbed."},
-  {name:"THE VENUE",  sub:"CHAPTER FOUR",  map:"venue",   boss:"THE HEADLINER",     note:"Eight waves, then the Headliner."},
+  {name:"THE BLOCK",  sub:"CHAPTER ONE",   ann:"Tonight's location... the streets of... THE BLOCK!",   map:"city",    boss:"SUBWOOFER SAM",     note:"Two waves, then Sam."},
+  {name:"THE STUDIO", sub:"CHAPTER TWO",   ann:"Tonight's location... SUBSONIC STUDIO!",   map:"studio",  boss:"MIX MASTER MORTIS", note:"Four waves, then Mortis."},
+  {name:"THE BEDROOM",sub:"CHAPTER THREE", ann:"Tonight's location... the bedroom of Marcus Dell!", map:"bedroom", boss:"THE UNDERBED",      note:"Six waves, then the Underbed."},
+  {name:"THE VENUE",  sub:"CHAPTER FOUR",  ann:"Tonight's location... the main stage of... THE VENUE!",  map:"venue",   boss:"THE HEADLINER",     note:"Eight waves, then the Headliner."},
 ];
+const MX="MADAME MIX  ·  KBSS 108.8", DR="DR. REVERB  ·  TAPE LOG", MD="MARCUS DELL  ·  VOICEMAIL";
+/* a line is [who, subtitle, spoken version (optional, for numbers and call letters)] */
 const Z_RADIO=[
-  { intro:[["MADAME MIX  ·  KBSS 108.8","Day nine of the Dead Air. If you can hear this, your ears are still ringing. That ringing is the only thing keeping you human."],
-           ["MADAME MIX  ·  KBSS 108.8","Dr. Reverb's lab at Subsonic Studio holds the master of THE REMEDY. Cross the Block. Whatever you do, don't stop to listen to the humming."]],
-    boss:["MADAME MIX","That is no ordinary Flatliner. Sam swallowed every boombox on the Block. He is all subwoofer now. Keep moving!"],
-    clear:["MADAME MIX","Sam is down! The studio doors are open. Go, go, go!"] },
-  { intro:[["DR. REVERB  ·  TAPE LOG","Day one. The signal hid inside a track called DEAD AIR. Nineteen hertz, buried under the bass. It rewires whoever hears it."],
-           ["DR. REVERB  ·  TAPE LOG","The Remedy is a counter frequency. I split the master in two. The A-side is in this room. The B-side is with Patient Zero, if he is still himself."]],
-    boss:["MADAME MIX","Mortis! Dr. Reverb's mix engineer. He compressed himself into the console. Take him off the board!"],
-    clear:["MADAME MIX","You have the A-side. Patient Zero was a bedroom producer on Pressing Street. Find his room."] },
-  { intro:[["MADAME MIX","This is where DEAD AIR was made. One kid, one laptop, one cursed sample."],
-           ["PATIENT ZERO  ·  VOICEMAIL","Hey, it's me. Don't open the closet. Don't listen to the... it's under the bed, it's under the bed, it's..."]],
-    boss:["MADAME MIX","The Underbed. He never stopped producing. Put him down!"],
-    clear:["MADAME MIX","B-side recovered! One stop left: the broadcast tower above the Venue. That is how the whole world hears the Remedy."] },
-  { intro:[["MADAME MIX","The festival that started it all. The Headliner never left the stage. He is still waiting on his encore."],
-           ["MADAME MIX","Get to the booth and load the Remedy. When the lights go up, we go live to every speaker on Earth."]],
-    boss:["MADAME MIX","THE HEADLINER! One last set. Make him play it quiet!"],
-    clear:["MADAME MIX","Do it. Slam it in. Broadcast!"] },
+  { intro:[[MX,"Nine days since the Dead Air hit. This is Madame Mix on KBSS 108.8, broadcasting from a tower the dead haven't found yet.","Nine days since the Dead Air hit. This is Madame Mix on K B S S, one oh eight point eight, broadcasting from a tower the dead haven't found yet."],
+           [MX,"Listen close, survivor. They call them Flatliners. They move to the bass line, and they do not stop until something stops them."],
+           [MX,"Dr. Reverb locked the cure in a vault at Subsonic Studio, past the Block. Keep your back to a wall, and never stand still."]],
+    mid:[[[MX,"Movement on Pressing Street. They're pulling themselves up out of the pavement. Stay calm and pick them off."]],
+         [[MX,"Heavier steps now. Anything wearing a cone or a bucket is tougher than it looks. Keep hitting, and keep moving."]]],
+    boss:[[MX,"That's Sam. He ran the sound system at the block party. When the Dead Air hit, he was standing in front of the stacks."],
+          [MX,"He's more speaker than man now. When he raises his fists, run. That slam shakes the whole street."]],
+    clear:[[MX,"He's down! Sam is finally off the air. The studio doors are open, go, go, go!"]] },
+  { intro:[[DR,"Tape log, day one. Subsonic Studio. A track called DEAD AIR arrived in the submissions folder. Nineteen hertz, just under hearing. It makes your chest tight and your thoughts quiet."],
+           [DR,"By nightfall the whole staff was humming one note. By morning the fire doors stood open and nobody was inside. I'm sealing the control room."],
+           [DR,"The Remedy is a counter tone, a chord that resolves the signal. I split the master in two. The A-side stays on the console. The B-side went with the kid who made the track."],
+           [MX,"That was the doctor's last tape. The A-side is on the mixing console in Studio A. Careful, the glass up there hasn't held in days."]],
+    mid:[[[MX,"Eyes up. The vocal booth lights are flickering. Something is knocking from inside the glass."]],
+         [[MX,"I'm getting heavy interference on your channel. That means a lot of them in one room. Fall back to a corner."]],
+         [[DR,"Note to self. The infected pulse in time with the signal. If the tone weakens, so do they. The Remedy has to work."]],
+         [[MX,"That's the last wave on this floor. Something big is moving behind the glass in Studio A. I don't like the sound of it."]]],
+    boss:[[MX,"That's Mortis. Dr. Reverb's mix engineer, twenty years in that room. He fused into the console when the signal hit."],
+          [MX,"He sees through every monitor in the building. Don't let him pin you down. Stay off the walls and keep moving."]],
+    clear:[[MX,"A-side secured. The doctor's last note says the other half is with the kid who wrote DEAD AIR. Marcus Dell, Pressing Street, top floor bedroom. Go."]] },
+  { intro:[[MX,"Pressing Street, top floor. Marcus Dell. Nineteen years old, bedroom producer. He made DEAD AIR out of a bad sample, a pirated plugin and a very long night."],
+           [MD,"Hey, it's Marcus. If anyone gets this, I didn't mean it. I found a sound on an old tape and I put it in the track. I put it online. Everybody heard it."],
+           [MD,"I hid the B-side on the hard drive. Don't go near the bed. There's something under the bed. It keeps asking me to play it again."],
+           [MX,"That was his last message. Stay sharp. It's quiet in there. Too quiet."]],
+    mid:[[[MX,"The posters are moving on the walls. No, I'm serious. They're moving. Keep going."]],
+         [[MD,"Day two. They're in the hallway. They're all humming my song."]],
+         [[MX,"Breathe. The signal gets louder when you panic. Tell yourself it's only a bad dream."]],
+         [[DR,"Reverb, relaying through the tower. The drive with the B-side is warm. It's been running for nine days. Get to it."]],
+         [[MX,"Something is knocking under the floorboards. I'm reading a huge signal under the bed. Keep your distance."]],
+         [[MD,"It never stops asking me to play it again."]]],
+    boss:[[MX,"That's what Marcus made. The Underbed. It grows out of the dark and it's been listening to that track for nine days."],
+          [MX,"Stay out from under it. Keep to open floor. If it drops from the ceiling, move."]],
+    clear:[[MX,"B-side recovered. Both halves of the Remedy are in your pack."],
+           [MX,"Mine is only a backup transmitter. The main tower sits on the Venue roof, and it's the only one strong enough to reach the whole world. That's your last stop."]] },
+  { intro:[[MX,"The Venue. Forty thousand people showed up for opening night of the festival. They all heard DEAD AIR at the same moment, on the main stage."],
+           [MX,"The booth is at the back of the floor. Load the Remedy there and the tower carries it to every speaker, every phone and every car radio on Earth."],
+           [MX,"Fight your way through the crowd. When the last of them drops, the booth is yours."]],
+    mid:[[[MX,"The floodlights are on. They've been on for nine days. Somebody is still running this show."]],
+         [[MX,"I can hear the crowd from here. That isn't cheering. That's them, chanting in time."]],
+         [[DR,"Last entry on the tape. The cure only works if it plays through the main system. It has to be loud."]],
+         [[MX,"Halfway there. You've done what a hundred patrols couldn't. Keep your head down."]],
+         [[MX,"Heavy ones in the pit. Mind the barricades, they won't hold much longer."]],
+         [[MX,"I've never been prouder to be on the air. Three waves left."]],
+         [[MX,"Whatever happens next, you've already given people a reason to turn a radio on again."]],
+         [[MX,"Final wave. After this, the Headliner takes the stage. Give them the show of their lives."]]],
+    boss:[[MX,"There he is. The Headliner. He was the first one who heard it, and the last one still performing."],
+          [MX,"He's waiting on his encore. Let's make it a quiet one."]],
+    clear:[[MX,"The booth is yours. Load the Remedy. Slam it in and let's go live!"]] },
 ];
+const Z_END=[[MX,"Remedy loaded. The signal is going out on every frequency at once. All I can say is, thank you."],
+             [MX,"Wait. I'm getting reports. The Flatliners are stopping. They're turning their heads. They're listening."],
+             [MX,"They're nodding. They're nodding on the beat. Everyone is, all over the city. They're coming back."],
+             [MX,"You did that. This is Madame Mix on K B S S, and the next track is on the house.","You did that. This is Madame Mix on K B S S, and the next track is on the house."]];
+const Z_FAIL=[[[MX,"Signal's breaking up. Stay with me. Stay with me!"]],[[MX,"Survivor, come in. Come in. Please."]],[[MX,"They got another one. Reset the tower. We try again."]]];
+const Z_INF=[[MX,"Still with me? Good. I'm keeping the tower warm for you."],[MX,"Nobody's counting. Except me. I'm counting."],[MX,"The dead keep coming. So does the music. Keep it up."],[MX,"Whatever you're doing out there, do more of it."],[MX,"I've got a request line open. Everyone's asking for you."],[MX,"Breathe. Reload. Breathe again."]];
 const Z_ENDING="You slam the Remedy into the board. KBSS 108.8 goes live and a perfect tone rolls out of every speaker on Earth. Across the city the drone breaks. One by one the Flatliners lift their heads, blink, and start to nod in time. Madame Mix cues the next track. Somewhere a crowd is dancing again. The end... until the next drop.";
 
 /* ---------------- progress ---------------- */
@@ -9086,32 +9125,51 @@ function zStinger(low){
 }
 
 /* ---------------- the announcer: a boxing ring / fighting game voice, from the browser's own speech ---------------- */
-const Ann={ q:[], busy:false, wd:0,
-  voice(){ if (!window.speechSynthesis) return null; const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)); if (!vs.length) return null;
-    if (this.v&&vs.includes(this.v)) return this.v;
-    const want=[/google uk english male/i,/daniel/i,/microsoft (guy|david|mark|ryan)/i,/\balex\b/i,/fred/i,/aaron/i,/male/i,/google us english/i];
-    for (const re of want){ const v=vs.find(x=>re.test(x.name)); if (v) return this.v=v; } return this.v=vs[0]; },
+const ANN_ROLE={ann:{r:0.9,p:0.62},mix:{r:1.0,p:1.0},rev:{r:0.93,p:0.82},zero:{r:1.1,p:1.16}};
+const ANN_PREF={
+  ann:[/natural.*(guy|davis|christopher|eric|roger|steffan|brian|andrew)|(guy|davis|christopher|eric|roger|steffan|brian|andrew).*natural/i,/google uk english male/i,/\bdaniel\b/i,/microsoft (guy|david|mark|ryan)/i,/\balex\b/i,/\baaron\b/i,/\bfred\b/i,/\bmale\b/i,/google us english/i],
+  mix:[/natural.*(aria|jenny|sonia|michelle|ava|emma)|(aria|jenny|sonia|michelle|ava|emma).*natural/i,/samantha/i,/\bzira\b/i,/google uk english female/i,/karen|moira|tessa|serena|allison|ava|susan|female/i,/google us english/i],
+  rev:[/natural.*(ryan|ray|brian|andrew|william)|(ryan|ray|brian|andrew|william).*natural/i,/\balex\b/i,/microsoft (david|mark)/i,/oliver|arthur|rishi|lee\b|male/i],
+  zero:[/natural.*(guy|eric|davis)|(guy|eric|davis).*natural/i,/\baaron\b|\bfred\b|\bralph\b|junior|evan|nathan/i,/\bmale\b/i],
+};
+/* the announcer shouts first; the story radio waits its turn and, if the ring announcer cuts in, the cut-off line is played again from the top */
+const Ann={ aq:[], rq:[], cur:null, busy:false, wd:0, tok:0, vc:{},
+  list(){ return window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[]; },
+  can(){ return !!window.speechSynthesis&&!opts.mute&&opts.sfx>=0.05; },
+  pick(role){
+    const vs=this.list(); if (!vs.length) return null; if (this.vc[role]&&vs.includes(this.vc[role])) return this.vc[role];
+    const used=Object.entries(this.vc).filter(([k])=>k!==role).map(([,v])=>v);
+    for (const re of ANN_PREF[role]){ const v=vs.find(x=>re.test(x.name)&&!used.includes(x))||vs.find(x=>re.test(x.name)); if (v&&(!used.includes(v)||role==="ann")) return this.vc[role]=v; }
+    const free=vs.find(x=>!used.includes(x)); return this.vc[role]=free||vs[0];
+  },
   /* parts: [text, {r:rate, p:pitch, v:volume, pause:ms after}] */
   say(parts,prio){
-    if (!window.speechSynthesis||opts.mute||opts.sfx<0.05) return;
-    if (prio){ this.stop(); }
-    this.q.push(parts.slice()); if (!this.busy) this.next();
+    if (!this.can()) return;
+    if (prio){ this.aq.length=0; if (this.cur&&this.cur.kind==="r"){ this.rq.unshift(this.cur.part); this.tok++; this.cur=null; this.busy=false; clearTimeout(this.wd); try{ speechSynthesis.cancel(); }catch(e){} setTimeout(()=>this.pump(),70); } else if (this.cur){ this.tok++; this.cur=null; this.busy=false; clearTimeout(this.wd); try{ speechSynthesis.cancel(); }catch(e){} setTimeout(()=>this.pump(),70); } }
+    for (const p of parts) this.aq.push(p); this.pump();
   },
-  next(){
-    const job=this.q[0]; if (!job){ this.busy=false; return; }
-    const part=job.shift(); if (!part){ this.q.shift(); this.next(); return; }
-    this.busy=true; const [text,o={}]=part, u=new SpeechSynthesisUtterance(text), v=this.voice(); if (v) u.voice=v;
-    u.rate=o.r??0.86; u.pitch=o.p??0.42; u.volume=Math.min(1,(o.v??1)*Math.min(1,opts.sfx*1.2)); u.lang="en-US";
-    let done=false; const fin=()=>{ if (done) return; done=true; clearTimeout(this.wd); setTimeout(()=>this.next(),o.pause??160); };
-    u.onend=fin; u.onerror=fin; this.wd=setTimeout(fin,Math.max(900,text.length*130)+1200);
+  radio(part){ if (!this.can()) return false; this.rq.push(part); this.pump(); return true; },
+  pump(){ if (this.busy) return; const part=this.aq.shift(); if (part) return this.speak(part,"a"); const r=this.rq.shift(); if (r) this.speak(r,"r"); },
+  speak(part,kind){
+    const [text,o={}]=part, role=o.role||"ann", P=ANN_ROLE[role]||ANN_ROLE.ann, u=new SpeechSynthesisUtterance(o.say||text), v=this.pick(role); if (v){ u.voice=v; u.lang=v.lang; } else u.lang="en-US";
+    /* the old numbers in the calls below were tuned for a very low robot voice; fold them into a natural announcer range */
+    const hasO=o.p!==undefined, rr=o.r??P.r;
+    u.rate=Math.max(0.74,Math.min(1.12,role==="ann"?(rr<0.8?0.8:rr):rr));
+    u.pitch=Math.max(0.1,Math.min(2,(role==="ann"?(hasO?0.42+o.p*0.5:P.p):(o.p??P.p))+(Math.random()-0.5)*0.06));
+    u.volume=Math.min(1,(o.v??1)*Math.min(1,opts.sfx*1.2));
+    const id=++this.tok; this.cur={part,kind}; this.busy=true; let done=false;
+    const fin=()=>{ if (done||id!==this.tok) return; done=true; clearTimeout(this.wd); this.cur=null; this.busy=false; if (o.end) o.end(); setTimeout(()=>this.pump(),o.pause??160); };
+    u.onend=fin; u.onerror=fin; this.wd=setTimeout(fin,Math.max(1200,text.length*110)+2200);
+    if (o.on) o.on();
     try{ speechSynthesis.speak(u); }catch(e){ fin(); }
   },
-  stop(){ this.q.length=0; this.busy=false; clearTimeout(this.wd); try{ speechSynthesis.cancel(); }catch(e){} },
+  stop(){ this.aq.length=0; this.rq.length=0; this.busy=false; this.cur=null; this.tok++; clearTimeout(this.wd); try{ speechSynthesis.cancel(); }catch(e){} },
 };
+if (window.speechSynthesis) try{ speechSynthesis.addEventListener("voiceschanged",()=>{ Ann.vc={}; }); }catch(e){}
 const NUM_WORD=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
 const numWord=n=>NUM_WORD[n]||String(n);
 const pickOf=a=>a[Math.floor(Math.random()*a.length)];
-const BIG={r:0.7,p:0.3,v:1,pause:260}, HYPE={r:0.95,p:0.5,v:1,pause:120};
+const BIG={r:0.8,p:0.3,v:1,pause:280}, HYPE={r:1.04,p:0.5,v:1,pause:120};
 
 /* ---------------- what a zombie looks like ---------------- */
 let _zk=null;
@@ -9285,16 +9343,35 @@ function zCorpseStep(c,dt){
 
 /* ---------------- the show: banners, radio, overlays, events ---------------- */
 const ZEVENTS=new Set(["zintro","zmap","zwave","zclear","zbossin","zboss","zbossdead","zrise","zatk","zslamw","zslam","zroar","zpop","zrevive"]);
-const ZS={mi:0,inf:false,radio:[],radioT:0,lastState:-1,wasBoss:false,over:false,won:false,shownEnd:0,bannerAnim:null};
+const ZS={voiced:false,hold:0,cur:null,typed:0,infN:0,mi:0,inf:false,radio:[],radioT:0,lastState:-1,wasBoss:false,over:false,won:false,shownEnd:0,bannerAnim:null};
 function zBanner(sub,main,color){
   const b=$("zBanner"); b.innerHTML=(sub?"<small>"+sub+"</small>":"")+main; b.style.color=color||""; b.style.opacity=1;
   if (ZS.bannerAnim) ZS.bannerAnim.cancel();
   ZS.bannerAnim=b.animate([{transform:"scale(2.4) rotate(-5deg)",opacity:0},{transform:"scale(0.96) rotate(1deg)",opacity:1,offset:0.16},{transform:"scale(1) rotate(0)",opacity:1,offset:0.22},{transform:"scale(1)",opacity:1,offset:0.8},{transform:"scale(1.15)",opacity:0}],{duration:2800,easing:"ease-out"});
   ZS.bannerAnim.onfinish=()=>{ b.style.opacity=0; };
 }
-function zRadio(lines){ ZS.radio=lines.map(l=>({who:l[0],txt:l[1]})); ZS.radioT=-1; ZS.radioIdx=-1; }
+function zStatic(open){
+  const c=zCtx(); if (!c) return; const t=c.currentTime, n=c.createBufferSource(); n.buffer=zNoise(c);
+  const bp=c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=open?2400:1500; bp.Q.value=0.7; const g=zGain(c,0.16*opts.sfx,t,0.01,open?0.22:0.12,audio.ui); n.connect(bp); bp.connect(g); n.start(t,Math.random()); n.stop(t+0.3);
+  const o=c.createOscillator(); o.type="square"; o.frequency.value=open?1180:820; const og=zGain(c,0.05*opts.sfx,t,0.004,0.05,audio.ui); o.connect(og); o.start(t); o.stop(t+0.08);
+}
+const zWho=who=>/REVERB/.test(who)?"rev":/MARCUS/.test(who)?"zero":"mix";
+function zRadio(lines){
+  lines=lines.filter(Boolean); if (!lines.length) return;
+  if (Ann.can()){
+    for (const [who,txt,say] of lines){
+      Ann.radio([txt,{role:zWho(who),say:say,pause:420,
+        on:()=>{ ZS.voiced=true; ZS.hold=1e9; ZS.cur={who,txt}; ZS.typed=0; $("zRadio").classList.remove("hide"); $("zRadioWho").textContent=who; $("zRadioTxt").textContent=""; zStatic(true); },
+        end:()=>{ ZS.hold=1.4; zStatic(false); }}]);
+    }
+    return;
+  }
+  ZS.radio=lines.map(l=>({who:l[0],txt:l[1]})); ZS.radioT=-1; ZS.radioIdx=-1;
+}
 function zRadioStep(dt){
-  const box=$("zRadio"); if (!ZS.radio.length&&ZS.radioIdx<0){ if (!box.classList.contains("hide")) box.classList.add("hide"); return; }
+  const box=$("zRadio");
+  if (ZS.voiced){ const l=ZS.cur; if (l&&ZS.typed<l.txt.length){ ZS.typed=Math.min(l.txt.length,ZS.typed+dt*19); $("zRadioTxt").textContent=l.txt.slice(0,Math.floor(ZS.typed)); }
+    if (ZS.hold<1e8){ ZS.hold-=dt; if (ZS.hold<=0){ box.classList.add("hide"); ZS.voiced=false; } } return; } if (!ZS.radio.length&&ZS.radioIdx<0){ if (!box.classList.contains("hide")) box.classList.add("hide"); return; }
   if (!ZS.radio.length&&ZS.radioIdx>=0){ ZS.radioT-=dt; if (ZS.radioT<=0){ box.classList.add("hide"); ZS.radioIdx=-1; } return; }
   ZS.radioT-=dt;
   if (ZS.radioT<=0){ const l=ZS.radio.shift(); ZS.radioIdx=0; ZS.cur=l; ZS.typed=0; ZS.radioT=Math.max(3.2,l.txt.length*0.045+1.8); box.classList.remove("hide"); $("zRadioWho").textContent=l.who; ZS.radioSnd=true; }
@@ -9307,25 +9384,28 @@ function zEvent(e){
   switch(k){
     case "zintro": { const [,mi,inf]=e; ZS.mi=mi; ZS.inf=!!inf; ZS.over=ZS.won=false; $("zEnd").classList.add("hide");
       const C=Z_CHAPTERS[mi]; zBanner(inf?"INFINITE MODE":C.sub,C.name,"#f4ffd8"); zStinger(true);
-      Ann.say(inf?[["Infinite mode!",BIG],["How long can you last?",HYPE]]:[[C.sub.toLowerCase().replace("chapter ","Chapter "),BIG],[C.name.toLowerCase()+"!",{r:0.7,p:0.3,pause:300}]],true);
-      if (!inf) zRadio(Z_RADIO[mi].intro); else zRadio([]);
+      Ann.say(inf?[["Infinite mode!",BIG],["Tonight's location... "+C.name.toLowerCase()+"!",HYPE],["How long can you last?",{r:0.9,p:0.4}]]:[[C.sub.toLowerCase().replace("chapter ","Chapter "),BIG],[C.ann,{r:0.86,p:0.4,pause:250}]],true);
+      ZS.infN=0; if (!inf) zRadio(Z_RADIO[mi].intro);
       break; }
     case "zmap": { showMap(e[1]); for (const q of view.players.values()){ q.px=q.x; q.pz=q.z; } break; }
     case "zwave": { const [,n,total,mi,inf,bossWave]=e, last=!inf&&n===total;
       zBanner(bossWave?"BOSS WAVE":inf?"SURVIVE":last?"FINAL WAVE":"OF "+total,"WAVE "+n,bossWave||last?"#ff9a7a":"#f4ffd8"); zBell(3,0.32); zStinger(false);
       const lead=last?[["Final wave!",BIG]]:[["Wave "+numWord(n)+"!",BIG]];
       Ann.say([...lead,[pickOf(["Let's get ready to rumble!","Here they come!","Fight!","Make some noise!","Round "+numWord(n)+"... fight!","Ding ding ding!"]),HYPE]],true);
-      if (n===1&&!inf) setTimeout(()=>zCrowd(),400); break; }
+      if (n===1&&!inf) setTimeout(()=>zCrowd(),400);
+      if (!inf&&!bossWave&&Z_RADIO[mi].mid[n-1]) zRadio(Z_RADIO[mi].mid[n-1]);
+      else if (inf&&n>1&&n%3===2) zRadio([Z_INF[(ZS.infN++)%Z_INF.length]]);
+      break; }
     case "zclear": { const [,n,total,mi,inf,boss]=e;
       if (boss){ zBanner("THE BLOCK IS SAFE".replace("THE BLOCK",Z_CHAPTERS[mi].name),"AREA CLEAR","#b6e04a"); if (!inf&&!ZS.inf) zStoryDone(mi,false); zCrowd(); }
       else zBanner(inf?"KEEP GOING":"WAVE "+n,"CLEARED","#b6e04a");
       zBell(2,0.4); Ann.say(boss?[["Area clear!",BIG]]:[[pickOf(["Wave cleared!","Nice work!","They're down!","Outstanding!"]),HYPE],[inf?"Catch your breath.":"Next wave incoming...",{r:0.85,p:0.4}]]);
-      if (boss&&!ZS.inf) zRadio([Z_RADIO[mi].clear]); break; }
+      if (boss&&!ZS.inf) zRadio(Z_RADIO[mi].clear); break; }
     case "zbossin": { const mi=e[1]; zBanner("WARNING","SOMETHING HUGE","#ff6a6a"); zSiren(3); zStinger(true);
-      Ann.say([["Warning!",BIG],["A massive mutation approaches!",{r:0.8,p:0.34,pause:200}]],true); if (!ZS.inf) zRadio([Z_RADIO[mi].boss]); break; }
+      Ann.say([["Warning!",BIG],["A massive mutation approaches!",{r:0.86,p:0.36,pause:200}]],true); if (!ZS.inf) zRadio(Z_RADIO[mi].boss); break; }
     case "zboss": { const [,mi,id,name]=e; zBanner("BOSS FIGHT",name,"#ff5d7a"); zStinger(true);
       setTimeout(()=>{ const b=view.players.get(id); if (b) zRoar(b.x,b.y,b.z,true); cam.shake+=0.8; },700);
-      Ann.say([[name.toLowerCase()+"!",BIG],["Fight!",{r:0.8,p:0.5,pause:100}]],true); zBell(3,0.3); break; }
+      Ann.say([["Ladies and gentlemen...",{r:0.86,p:0.4,pause:300}],[name.toLowerCase()+"!",BIG],["Fight!",{r:0.9,p:0.55,pause:100}]],true); zBell(3,0.3); break; }
     case "zbossdead": { const [,mi,id,x,y,z]=e; zBanner("DEFEATED","K.O.!","#ffe234"); zBell(4,0.22); zCrowd(); zThud(x,y,z,2);
       for (let i=0;i<4;i++) setTimeout(()=>{ burst(x+rnd(-2,2),y+rnd(0.5,4),z+rnd(-2,2),i%2?"#7be03a":"#ffe234",30,12,0.4,10,1); ring(x,y+0.3,z,rnd(5,9),"#b6e04a",0.7,2); },i*260);
       cam.shake+=1.2; Ann.say([["K!",{r:0.6,p:0.3,pause:350}],["O!",{r:0.6,p:0.3,pause:420}],[Z_CHAPTERS[mi]?Z_CHAPTERS[mi].boss.toLowerCase()+" has been defeated!":"Boss defeated!",HYPE]],true); break; }
@@ -9348,18 +9428,18 @@ function zEndCard(kind,zm){
     $("zEndT").textContent="THE DEAD BEAT WINS"; $("zEndP").textContent=zm[7]?"The horde finally got you. Every run makes you tougher.":"You went down on "+Z_CHAPTERS[zm[1]].name+". The signal swallows another set of ears.";
     $("zEndS").textContent=(zm[7]?"WAVE "+zm[2]+"  ·  ":"WAVE "+zm[2]+" OF "+zm[3]+"  ·  ")+zm[8]+" ZOMBIES";
     $("zEndB").replaceChildren(...(host?[btn("TRY AGAIN",()=>{ sim.zStart(sim.zm.cfg); $("zEnd").classList.add("hide"); ZS.shownEnd=0; try{ grabMouse(); }catch(e){} },"main")]:[el("p","","Waiting for the host to try again...")]),leave);
-    zBell(2,0.7); Ann.say([["Game over!",BIG],["The dead beat wins.",{r:0.8,p:0.35}]],true);
+    zBell(2,0.7); Ann.say([["Game over!",BIG],["The dead beat wins.",{r:0.84,p:0.36}]],true); if (!zm[7]) zRadio(pickOf(Z_FAIL));
     if (zm[7]){ const b=pr.best; const key=Z_CHAPTERS[zm[1]].map; b[key]=Math.max(b[key]|0,zm[2]-1); pr.best=b; zSave(pr); }
   } else {
     $("zEndT").textContent="THE LAST DROP"; $("zEndP").textContent=Z_ENDING; $("zEndS").textContent=zm[8]+" ZOMBIES  ·  INFINITE MODE UNLOCKED";
     zStoryDone(3,true);
     $("zEndB").replaceChildren(...(host?[btn("INFINITE MODE",()=>{ quitToMenu(); setTimeout(()=>openZomb(true),150); },"main")]:[]),leave);
-    zCrowd(); zBell(5,0.25); Ann.say([["Victory!",BIG],["The world is healed!",HYPE],["Madame Mix is back on the air!",{r:0.9,p:0.5}]],true);
+    zCrowd(); zBell(5,0.25); Ann.say([["Victory!",BIG],["The world is healed!",HYPE]],true); zRadio(Z_END);
   }
 }
 function zUpdate(dt){
   const on=view.mode==="zomb"&&!!net.mode&&!!view.zm&&!show; const ui=$("zUi");
-  if (!on){ if (!ui.classList.contains("hide")){ ui.classList.add("hide"); Ann.stop(); ZS.radio=[]; $("zRadio").classList.add("hide"); $("zEnd").classList.add("hide"); ZS.shownEnd=0; ZS.lastMapSt=-1; } return; }
+  if (!on){ if (!ui.classList.contains("hide")){ ui.classList.add("hide"); Ann.stop(); ZS.radio=[]; ZS.voiced=false; $("zRadio").classList.add("hide"); $("zEnd").classList.add("hide"); ZS.shownEnd=0; ZS.lastMapSt=-1; } return; }
   ui.classList.remove("hide"); const zm=view.zm, st=zm[0], inf=zm[7], need=Z_CHAPTERS[zm[1]].map;
   if (mapId!==need) showMap(need);
   $("zWave").textContent=st===0?"GET READY":inf?"WAVE "+zm[2]:"WAVE "+zm[2]+" / "+zm[3];
@@ -10204,7 +10284,7 @@ for (const id of ["setup","joinMenu","ctrlMenu"]) $(id).addEventListener("pointe
 addEventListener("keydown",e=>{ if (e.code==="Escape"&&(modalOpen("setup")||modalOpen("joinMenu")||modalOpen("ctrlMenu")||modalOpen("zombMenu"))){ closeModals(); e.preventDefault(); } });
 
 function showMenu(msg){
-  Ann.stop(); view.zm=null; ZS.radio=[]; ZS.shownEnd=0;
+  Ann.stop(); view.zm=null; ZS.radio=[]; ZS.voiced=false; ZS.shownEnd=0;
   try{ sessionStorage.removeItem("bh_last"); }catch(e){}
   $("capture").classList.add("hide"); canvas.style.cursor=""; $("vinny").classList.add("hide"); closeNote(); clearTimeout(roomTimer); $("roomNote").classList.add("hide");
   endShow(); tnReset(false); showMap(myMap); setTab("play",true); closeModals(); closeShop(false); closeClass(); clsWant=null; boardOpen=false;
