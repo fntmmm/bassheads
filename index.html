@@ -1393,7 +1393,7 @@
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tRing"></div><div id="tFlash"></div>
 <button id="tPlay" type="button">PLAY</button>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v1.83 · DEC 18 2026 05:47</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v1.84 · DEC 18 2026 07:05</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1720,7 +1720,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.83 · DEC 18 2026 05:47</div>
+  <div id="ver">v1.84 · DEC 18 2026 07:05</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -2844,7 +2844,7 @@ void main(){
   float r2q=dot(q,q);
   // lens-style colour fringing: nothing in the middle, growing into the corners, and much stronger near death
   float corner=smoothstep(0.03,0.48,r2q);
-  vec2 off=q*(0.0006+corner*0.0105+aberr*0.018*(0.25+r2q*3.0)+danger*(0.0045+corner*0.034));
+  vec2 off=q*(0.0004+corner*0.0042+aberr*0.018*(0.25+r2q*3.0)+danger*(0.0045+corner*0.034));
   vec3 col=vec3(texture2D(tColor,v+off).r, texture2D(tColor,v).g, texture2D(tColor,v-off).b);
   // ink lines from depth: flat surfaces have no second derivative, edges and creases do
   float c=D(v), w=max(1.0,dpr*1.15);
@@ -2866,23 +2866,23 @@ void main(){
   float dt=length(fract(g)-0.5);
   if(c<0.99999){
     float sh=smoothstep(0.2,0.02,lum);
-    col=mix(col,col*vec3(0.5,0.3,0.9),step(dt,sh*0.55)*0.8);
+    col=mix(col,col*vec3(0.62,0.46,0.92),step(dt,sh*0.5)*0.4);
     float mid=smoothstep(0.16,0.32,lum)*smoothstep(0.62,0.38,lum);
-    col+=vec3(0.11,0.0,0.07)*step(dt,mid*0.2);
+    col+=vec3(0.06,0.0,0.04)*step(dt,mid*0.16);
   }
-  col=mix(col,vec3(0.008,0.002,0.02),edge*0.92);
+  col=mix(col,vec3(0.012,0.004,0.028),edge*0.8);
   col+=texture2D(tBloom,v).rgb*(0.85+bpulse*0.2);
   // richer colour, soft highlight roll-off
   lum=dot(col,vec3(0.3,0.55,0.15));
-  col=max(mix(vec3(lum),col,1.14),0.0);
-  col=pow(col/0.2,vec3(1.17))*0.2;                       // harsher contrast: crushed shadows, hot highlights
-  col=mix(col,0.78+0.22*(1.0-exp(-(col-0.78)/0.22)),step(vec3(0.78),col));
+  col=max(mix(vec3(lum),col,1.1),0.0);
+  col=pow(col/0.2,vec3(1.08))*0.2;                       // a gentle filmic contrast: deep but open shadows
+  col=mix(col,0.72+0.28*(1.0-exp(-(col-0.72)/0.28)),step(vec3(0.72),col));        // soft highlight shoulder
   // speed lines while dashing or launching
   if(speed>0.01){
     float a=atan(q.y,q.x), n=fract(sin(floor(a*38.0)+floor(time*24.0)*7.0)*43758.5);
     col+=vec3(0.8,0.95,1.0)*step(0.84,n)*smoothstep(0.1,0.4,r2q)*speed*0.7;
   }
-  col*=mix(1.0,0.14,smoothstep(0.035,0.46,r2q));                 // a heavy vignette
+  col*=mix(1.0,0.46,smoothstep(0.06,0.52,r2q));                 // a soft lens vignette
   col=mix(col,col*vec3(1.25,0.28,0.4),danger*smoothstep(0.03,0.4,r2q)*0.85);
   col=mix(col,vec3(1.0,0.9,0.95),flash);
   if(ult>0.01) col=mix(col,vec3(dot(col,vec3(0.33)))*vec3(1.6,0.35,1.2)+edge,ult*0.6);
@@ -2893,9 +2893,9 @@ void main(){
   float n1=ign(cell+5.588238*tk), n2=ign(cell.yx+vec2(17.0,3.0)+5.588238*mod(tick+29.0,64.0));
   float soft=ign(floor(cell*0.5)+vec2(91.0,57.0)+5.588238*mod(tick+11.0,64.0));
   float l2=dot(col,vec3(0.3,0.55,0.15));
-  col+=((n1+n2-1.0)*0.8+(soft-0.5)*0.35)*grain*mix(0.125,0.07,l2);
+  col+=((n1+n2-1.0)*0.8+(soft-0.5)*0.35)*grain*mix(0.075,0.04,l2);
   vec2 jit=vec2(mod(tick,4.0),mod(floor(tick*1.75),4.0));
-  float levels=mix(60.0,22.0,grain);
+  float levels=mix(180.0,90.0,grain);
   float thr=mix(bayer4(cell+jit),ign(cell+vec2(37.0,91.0)+5.588238*mod(tick*1.7,64.0)),0.72);
   col=floor(col*levels+thr)/levels;
   // dust, hairs and scratches on the film: a real dust map that jumps to a new spot a few times a second
@@ -2928,7 +2928,7 @@ function renderFrame(sc=scene,cm=camera){
     renderer.autoClear=ac; sc.overrideMaterial=ov; sc.background=bg; cm.layers.mask=mask;
   }
   brightMat.uniforms.t.value=rtMain.texture; pass(brightMat,rtA);
-  for (const step of [1,2]){
+  for (const step of [1,2,3.2]){
     blurMat.uniforms.t.value=rtA.texture; blurMat.uniforms.d.value.set(step/rtA.width,0); pass(blurMat,rtB);
     blurMat.uniforms.t.value=rtB.texture; blurMat.uniforms.d.value.set(0,step/rtA.height); pass(blurMat,rtA);
   }
@@ -2937,17 +2937,18 @@ function renderFrame(sc=scene,cm=camera){
 }
 
 /* ---------------- MATERIALS ---------------- */
-const grad=new THREE.DataTexture(new Uint8Array([40,62,232,255]),4,1,THREE.RedFormat);
-grad.minFilter=grad.magFilter=THREE.NearestFilter; grad.needsUpdate=true;
+/* a soft cel ramp: still reads as toon shading, but the shadow edge rolls off instead of snapping */
+const grad=new THREE.DataTexture(new Uint8Array([46,50,62,92,150,206,232,244,250,255]),10,1,THREE.RedFormat);
+grad.minFilter=grad.magFilter=THREE.LinearFilter; grad.needsUpdate=true;
 /* the dirt: r blotches, g run-off streaks, b pitting (grime.png) and cracks plus scratches (crack.png) */
 const grimeTex=surfTex("grime",0), crackTex=surfTex("crack",0);
 /* toon shading, a hard two-colour rim light, and optional grime.
    grime.local pins the dirt to the model (for things that move); otherwise it is pinned to the world */
 function rimToon(params,strength,grime){
   const m=new THREE.MeshToonMaterial({gradientMap:grad,...params});
-  const k=grime?(grime.k||0):0, local=!!(grime&&grime.local), scale=(grime&&grime.scale)||1;
+  const k=grime?(grime.k||0)*0.62:0, local=!!(grime&&grime.local), scale=(grime&&grime.scale)||1;
   /* optional surface detail (concrete, asphalt, wood, carpet, vinyl): a fine real texture laid over the painted one by world position */
-  const spc=(grime&&grime.spec)||0, shn=(grime&&grime.sheen)||0, dname=grime&&grime.detail, det=dname?surfTex("d_"+dname,128):null, dsc=(grime&&grime.ds)||0.6, dk=(grime&&grime.dk)||0.6;
+  const spc=(grime&&grime.spec)||0, shn=(grime&&grime.sheen)||0, dname=grime&&grime.detail, det=dname?surfTex("d_"+dname,128):null, dsc=(grime&&grime.ds)||0.6, dk=((grime&&grime.dk)||0.6)*0.36;
   m.onBeforeCompile=sh=>{
     if (k||det){
       sh.uniforms.grimeTex={value:grimeTex}; sh.uniforms.crackTex={value:crackTex}; if (det) sh.uniforms.detailTex={value:det};
@@ -3101,7 +3102,7 @@ function paintSky(SUN_DIR=SUN0){        // the city sunset (the sun can sit anyw
 const hemi=new THREE.HemisphereLight("#9486ff","#7a2858",1.05); scene.add(hemi);
 const sun=new THREE.DirectionalLight("#ffa25a",3.9); sun.position.set(SUN_DIR.x*80,36,SUN_DIR.z*80); sun.castShadow=true;
 sun.shadow.mapSize.set(isTouch?1024:2560,isTouch?1024:2560); Object.assign(sun.shadow.camera,{left:-66,right:66,top:48,bottom:-48,near:5,far:200});
-sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.06; scene.add(sun);
+sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.06; sun.shadow.radius=2.2; sun.shadow.blurSamples=10; scene.add(sun);
 const fill=new THREE.DirectionalLight("#3ac4ff",0.85); fill.position.set(40,18,42); scene.add(fill);
 
 await bootStep(32,"PAINTING THE SKY");
@@ -4030,7 +4031,7 @@ function buildGround(poolSpots){
     const roads=[...ROADS.ew.map(r=>[-HX,r.z0,HX,r.z1]),...ROADS.ns.map(n=>[n.x0,n.from,n.x1,n.to])];
     for (const [x0,z0,x1,z1] of roads) rect(x0,z0,x1,z1,"#342d3b");
     for (const [x0,z0,x1,z1] of roads){
-      speck(x0,z0,x1,z1,(x1-x0)*(z1-z0)*16,"rgba(200,190,215,.2)","rgba(6,3,10,.45)");
+      speck(x0,z0,x1,z1,(x1-x0)*(z1-z0)*16,"rgba(200,190,215,.14)","rgba(6,3,10,.26)");
       for (let i=0;i<(x1-x0)*(z1-z0)/70;i++){ const x=x0+R()*(x1-x0-3), z=z0+R()*(z1-z0-2); c.fillStyle=R()<0.5?"rgba(18,12,22,.6)":"rgba(100,90,112,.35)"; c.fillRect(X(x),Z(z),(1+R()*2.6)*S,(0.6+R()*1.4)*S); }   // patched repairs
     }
     /* lane paint: double yellow down the middle, broken at junctions; crossings and stop lines */
@@ -4059,8 +4060,8 @@ function buildGround(poolSpots){
     for (const r of ROADS.ew) for (let x=-40;x<=40;x+=16) for (const z of [r.z0+0.16,r.z1-0.62]){ rect(x,z,x+1,z+0.46,"#15101a"); for (let k=0.1;k<1;k+=0.18) rect(x+k,z+0.06,x+k+0.07,z+0.4,"#6a606c"); }
     for (const b of BOXES) if (b.kind==="car"||b.kind==="bin"){ blot(b.x+0.6,b.z,1.5,"8,4,10",0.6); blot(b.x-0.9,b.z+0.4,0.6,"8,4,10",0.7); }
     for (let i=0;i<120;i++) crack((R()-0.5)*HX*2,(R()-0.5)*HZ*2,4+R()*16);
-    for (let i=0;i<240;i++) blot((R()-0.5)*HX*2,(R()-0.5)*HZ*2,0.25+R()*R()*2.8,R()<0.7?"24,12,18":"70,40,26",0.12+R()*0.26);
-    for (let i=0;i<700;i++){ c.fillStyle=R()<0.5?"#2c2028":"#c9b8c0"; c.beginPath(); c.arc(R()*W,R()*H,1.5+R()*2.5,0,7); c.fill(); }   // old gum
+    for (let i=0;i<240;i++) blot((R()-0.5)*HX*2,(R()-0.5)*HZ*2,0.25+R()*R()*2.8,R()<0.7?"24,12,18":"70,40,26",0.05+R()*0.12);
+    for (let i=0;i<700;i++){ if (R()<0.6) continue; c.fillStyle=R()<0.5?"#2c2028":"#c9b8c0"; c.beginPath(); c.arc(R()*W,R()*H,1.5+R()*2.5,0,7); c.fill(); }   // old gum
     /* puddles catching the sunset */
     for (const [x,z,rx,rz] of [[-30,-10.2,2.6,0.9],[6,16.6,2,0.8],[-17,6,1,2],[30,13,2.4,1],[-8,-9.4,1.4,0.6],[18,-3,1,1.7],[40,-10,1.8,0.8]]){
       c.save(); c.beginPath(); for (let k=0;k<18;k++){ const a=k/18*6.28, m=0.7+R()*0.45; c.lineTo(X(x+Math.cos(a)*rx*m),Z(z+Math.sin(a)*rz*m)); } c.closePath(); c.clip();
@@ -4073,7 +4074,7 @@ function buildGround(poolSpots){
     for (const [x,z,r,col] of poolSpots){ const g=c.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*S);
       g.addColorStop(0,col+"52"); g.addColorStop(0.5,col+"28"); g.addColorStop(1,col+"00"); c.fillStyle=g; c.fillRect(X(x-r),Z(z-r),r*2*S,r*2*S); }
   });
-  const gm=new THREE.Mesh(new THREE.PlaneGeometry(HX*2,HZ*2),rimToon({map:ground},0,{k:0.55,detail:"asphalt",ds:0.6,dk:0.85,sheen:0.55}));
+  const gm=new THREE.Mesh(new THREE.PlaneGeometry(HX*2,HZ*2),rimToon({map:ground},0,{k:0.3,detail:"asphalt",ds:0.6,dk:0.85,sheen:0.55}));
   gm.rotation.x=-HALF; gm.receiveShadow=true; WORLD.group.add(gm);
   const under=new THREE.Mesh(new THREE.PlaneGeometry(700,700),rimToon({color:"#4a3a50"},0,{k:1,detail:"asphalt",ds:0.6,dk:0.8,sheen:0.45})); under.rotation.x=-HALF; under.position.y=-0.08; WORLD.group.add(under);
   /* the streets carry on past the barriers */
@@ -5119,7 +5120,7 @@ function buildVenue(){
       float h=max(d.y,0.0);
       col=mix(vec3(0.05,0.025,0.11),vec3(0.008,0.006,0.03),smoothstep(0.0,0.7,h));
     `),
-    fog:["#1a0e2c",110,300], hemi:["#cfc4ff","#6a4488",2.2], sun:["#ffe0c0",2.6,[0.28,0.9,0.18]], fill:["#ff3fa0",1.3,[-52,14,0]] };
+    fog:["#1a0e2c",110,300], hemi:["#cfc4ff","#6a4488",2.45], sun:["#ffe0c0",2.6,[0.28,0.9,0.18]], fill:["#ff3fa0",1.3,[-52,14,0]] };
   const stripe=(c,W,H,a,b,n=16,ang=1)=>{ c.save(); c.beginPath(); c.rect(0,0,W,H); c.clip(); c.fillStyle=a; c.fillRect(0,0,W,H); c.fillStyle=b;
     for (let i=-H;i<W+H;i+=n*2){ c.beginPath(); c.moveTo(i,0); c.lineTo(i+n,0); c.lineTo(i+n-H*ang,H); c.lineTo(i-H*ang,H); c.fill(); } c.restore(); };
   const _sg={};
@@ -5754,7 +5755,13 @@ function buildBounce(){
   for (const z of [-22,-8,8,22]) bag.add(bx(HXb*2,0.35,0.35),"#2a2448",0,CEIL-0.4,z).add(bx(HXb*2,0.3,0.3),"#2a2448",0,CEIL-1.6,z);
   for (const x of [-30,-10,10,30]) bag.add(bx(0.3,0.3,HZb*2),"#2a2448",x,CEIL-1.0,0);
   for (const x of [-36,-18,0,18,36]) for (const z of [-22,0,22]){ const col=pick(NEON); bag.add(cyl(0.04,0.04,CEIL-12,5),"#2a2448",x,(CEIL+12)/2,z).add(tor(2.0,0.1,28),col,x,12,z,{rx:HALF,glow:2.6}).add(tor(1.3,0.07,24),pick(NEON),x,12,z,{rx:HALF,glow:2.6}); }
-  for (const [x,z] of [[-20,-14],[20,-14],[-20,14],[20,14],[0,0]]) bag.add(sph(1.6,16,12),"#fff",x,16,z,{glow:1.0}).add(cyl(0.04,0.04,CEIL-16,5),"#2a2448",x,(CEIL+16)/2,z);
+  /* mirror balls: faceted tiles that catch the coloured lights, turning slowly */
+  const mirT=canvasTex(512,256,(c,W,H)=>{ const Q=mulberry(31); c.fillStyle="#2a2440"; c.fillRect(0,0,W,H); const cs=["#ffffff","#dfe6ff","#b8c2e8","#8c94b8","#ff9ad0","#9afcff","#fff2a0","#6a7090"];
+    for (let y=0;y<H;y+=16) for (let x=0;x<W;x+=16){ c.fillStyle=cs[(Q()*cs.length)|0]; c.globalAlpha=0.55+Q()*0.45; c.fillRect(x+1,y+1,14,14); } c.globalAlpha=1; });
+  const mirM=new THREE.MeshBasicMaterial({map:mirT,color:new THREE.Color(1.25,1.25,1.3)}), balls=[];
+  for (const [x,z] of [[-20,-14],[20,-14],[-20,14],[20,14],[0,0]]){ bag.add(cyl(0.04,0.04,CEIL-16,5),"#2a2448",x,(CEIL+16)/2,z).add(cyl(0.18,0.12,0.3,10),"#8c86a8",x,17.65,z);
+    const m=K.mesh(new THREE.SphereGeometry(1.6,28,18),mirM,x,16,z,0,0,0,false); m.material.map.anisotropy=4; balls.push(m); }
+  K.tick((t)=>{ for (let i=0;i<balls.length;i++) balls[i].rotation.y=t*0.35+i; });
   /* ---------- foam blocks (colours by the c field of each box), hoops and banners ---------- */
   const foamTex=[["#ff2e88","#ff7ac0"],["#1ff2e8","#7afff6"],["#ffd21f","#ffe97a"],["#8dff4d","#c4ff9a"]].map(([a,b])=>{ const t=canvasTex(128,128,(c,W,H)=>{ c.fillStyle=a; c.fillRect(0,0,W,H); c.fillStyle=b; c.fillRect(0,0,W,12); c.fillRect(0,0,12,H); c.fillStyle="rgba(0,0,0,.25)"; c.fillRect(0,H-12,W,12); c.fillRect(W-12,0,12,H);
     c.strokeStyle="rgba(0,0,0,.3)"; c.lineWidth=3; c.strokeRect(2,2,W-4,H-4); }); t.wrapS=t.wrapT=THREE.RepeatWrapping; return K.flat(t,0.9); });
@@ -5949,7 +5956,7 @@ const printMats=new Map();
 const printMat=S=>{ if (!printMats.has(S.custom)) printMats.set(S.custom,rimToon({map:personPrint(S),transparent:true,alphaTest:0.3,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3},0.6)); return printMats.get(S.custom); };
 function makeAvatar(skinIndex,lite){
   const S=SKINS[skinIndex%SKINS.length], key="s"+(skinIndex%SKINS.length), pal=bodyPalette(S);
-  const toonMat=rimToon({vertexColors:true},0.9,{k:S.custom?0.1:0.6,local:true,scale:5,spec:0.24}), glowMat=new THREE.MeshBasicMaterial({vertexColors:true});
+  const toonMat=rimToon({vertexColors:true},0.5,{k:S.custom?0.1:0.5,local:true,scale:5,spec:0.24}), glowMat=new THREE.MeshBasicMaterial({vertexColors:true});
   const root=new THREE.Group(), spin=new THREE.Group(), body=new THREE.Group();
   spin.position.y=1.15; body.position.y=-1.15; root.add(spin); spin.add(body);
   const bones={}, list=[];
@@ -6124,7 +6131,9 @@ function animate(a,p,dt,pulse){
   let ang=p.spd>1?Math.atan2(side,fwd):0, dirn=1;
   if (Math.abs(ang)>HALF+0.1){ ang-=Math.sign(ang)*Math.PI; dirn=-1; }
   p.legYaw=(p.legYaw||0)+(-ang*0.8-(p.legYaw||0))*k;
-  const run=p.ground?Math.min(1,p.spd/6):0, still=(1-Math.min(1,p.spd/2.5))*(p.ground?1:0);
+  /* run and stand blend smoothly (no snapping when you leave or touch the ground) */
+  const bk=1-Math.exp(-11*dt); a.runS=(a.runS??0)+((p.ground?Math.min(1,p.spd/6):0)-(a.runS??0))*bk; a.stillS=(a.stillS??1)+((1-Math.min(1,p.spd/2.5))*(p.ground?1:0)-(a.stillS??1))*bk;
+  const run=a.runS, still=a.stillS;
   const lastStep=Math.floor((p.walk||0)/Math.PI);
   p.walk=(p.walk||0)+Math.min(p.spd,11)*dt*1.25*dirn;
   p.air=(p.air||0)+((p.ground?0:1)-(p.air||0))*(1-Math.exp(-14*dt));
@@ -6145,14 +6154,14 @@ function animate(a,p,dt,pulse){
   a.twirl=Math.max(0,a.twirl-dt*1.5); a.dash=Math.max(0,a.dash-dt*3.2);
   const n=Math.ceil(dt/(1/60)), s=dt/Math.max(1,n);
   for (let i=0;i<n;i++){
-    kick(a.sq,0,230,10,s); kick(a.recoil,0,420,22,s); kick(a.wobX,0,160,6.5,s); kick(a.wobZ,0,150,6,s);
-    kick(a.leanF,clamp(fwd/11,-1.2,1.2),95,8.5,s);                 // over-leans on starting, rocks back on stopping
-    kick(a.leanS,clamp(side/11,-1.2,1.2),95,8.5,s);
-    kick(a.head,0,190,9,s);                                        // the head lags and bobbles
-    kick(a.look,still>0.5?a.lookTo:0,60,9,s);
-    kick(a.bank,clamp(a.turnV*0.09,-0.34,0.34),80,9,s);
-    kick(a.top,-a.sq.x*0.8+run*0.3*Math.sin(p.walk*2)-p.air*0.3+a.leanF.x*0.35,120,4.5,s);
-    kick(a.pack,run*0.2*Math.sin(p.walk*2+1)-a.sq.x*0.4,140,6,s);
+    kick(a.sq,0,230,17,s); kick(a.recoil,0,420,30,s); kick(a.wobX,0,160,12,s); kick(a.wobZ,0,150,11.5,s);
+    kick(a.leanF,clamp(fwd/11,-1.2,1.2),95,12.5,s);                 // over-leans on starting, rocks back on stopping
+    kick(a.leanS,clamp(side/11,-1.2,1.2),95,12.5,s);
+    kick(a.head,0,190,15,s);                                        // the head lags and bobbles
+    kick(a.look,still>0.5?a.lookTo:0,60,13,s);
+    kick(a.bank,clamp(a.turnV*0.09,-0.34,0.34),80,13,s);
+    kick(a.top,-a.sq.x*0.8+run*0.3*Math.sin(p.walk*2)-p.air*0.3+a.leanF.x*0.35,120,9,s);
+    kick(a.pack,run*0.2*Math.sin(p.walk*2+1)-a.sq.x*0.4,140,10,s);
   }
   p.flash=Math.max(0,(p.flash||0)-dt*7); p.happy=Math.max(0,(p.happy||0)-dt); p.flip=Math.max(0,(p.flip||0)-dt*2.3); p.slam=Math.max(0,(p.slam||0)-dt*1.8);
   a.age+=dt;
@@ -6161,7 +6170,7 @@ function animate(a,p,dt,pulse){
   a.root.position.set(p.x,p.y,p.z); a.root.rotation.y=p.yaw; a.root.scale.setScalar(Math.max(0.01,pop));
   a.spin.rotation.x=p.flip>0?-Math.PI*2*(1-p.flip*p.flip):-a.dash*0.45;
   a.spin.rotation.z=a.bank.x*(0.4+run*0.6)-a.leanS.x*0.1;
-  const sq=clamp(a.sq.x,-0.34,0.4), stretch=clamp(Math.abs(p.vyS)*0.006,0,0.1)*p.air;
+  const sq=clamp(a.sq.x,-0.24,0.28)*0.85, stretch=clamp(Math.abs(p.vyS)*0.006,0,0.1)*p.air;
   a.body.scale.set(1+sq*0.65-stretch*0.5,1-sq+stretch,1+sq*0.65-stretch*0.5+a.dash*0.22);
 
   const beat=(1-run)*(1-p.air)*pulse, victory=p.happy>0?Math.abs(Math.sin(p.happy*13))*Math.min(1,p.happy*2):0;
@@ -6180,7 +6189,7 @@ function animate(a,p,dt,pulse){
     -twist*0.85-Math.sin(p.walk)*0.05*run+a.look.x*0.75+clamp(a.turnV*0.06,-0.4,0.4),
     Math.sin(p.walk)*0.13*run+a.wobZ.x+Math.sin(t*1.4+id*2)*0.08*still+a.leanS.x*0.14+a.bank.x*0.5);
   B_.head.position.y=B_.head.userData.rest.y+beat*0.03-bounce*0.2+Math.max(0,-sq)*0.14+a.head.x*0.12;
-  const headSq=clamp(a.head.x*0.5+sq*0.35,-0.16,0.16); B_.head.scale.set(1+headSq*0.55,1-headSq,1+headSq*0.55);
+  const headSq=clamp(a.head.x*0.4+sq*0.3,-0.1,0.1); B_.head.scale.set(1+headSq*0.55,1-headSq,1+headSq*0.55);
   B_.top.rotation.set(a.top.x*0.85,0,a.wobZ.x*0.9-a.bank.x*0.8); B_.pack.rotation.set(a.pack.x*0.6,0,a.leanS.x*0.2);
   B_.woof.scale.setScalar(1+pulse*0.22+Math.max(0,a.recoil.x)*1.4);
 
@@ -6190,10 +6199,10 @@ function animate(a,p,dt,pulse){
     const bend=Math.acos(clamp(1-crouch/0.72,0.5,1));
     let th=bend, sh=-2*bend, ft=bend;
     if (still>0.9&&i===1&&a.idle>1.2) ft+=Math.max(0,pulse-0.4)*0.9;               // one foot taps the beat
-    if (run>0.01){ const up=Math.max(0,Math.cos(ph)), rt=Math.sin(ph)*1.15+up*0.2, rs=-Math.pow(up,0.85)*2.15-0.12, rf=-Math.sin(ph)*0.5+up*0.75;
+    if (run>0.01){ const up=Math.max(0,Math.cos(ph)), rt=Math.sin(ph)*1.0+up*0.2, rs=-Math.pow(up,0.85)*2.15-0.12, rf=-Math.sin(ph)*0.5+up*0.75;
       th+=(rt-th)*run; sh+=(rs-sh)*run; ft+=(rf-ft)*run; }
     /* in the air: tuck on the way up, pedal like mad on the way down */
-    const pedal=Math.sin(t*17+i*Math.PI), at=(i?0.35:1.35)*(1-falling)+(0.55+pedal*0.75)*falling, as=(i?-0.7:-2.0)*(1-falling)+(-1.0-pedal*0.55)*falling;
+    const pedal=Math.sin(t*10.5+i*Math.PI), at=(i?0.35:1.25)*(1-falling)+(0.5+pedal*0.5)*falling, as=(i?-0.7:-1.9)*(1-falling)+(-1.0-pedal*0.4)*falling;
     th+=(at-th)*p.air; sh+=(as-sh)*p.air; ft+=((-0.35+falling*0.7)-ft)*p.air;
     if (p.slam>0){ th=i?-0.3:1.4; sh=i?-1.5:-2.1; }
     legPose(a,S,th,sh,ft,splay+p.air*(i?0.2:-0.2));
@@ -6207,6 +6216,8 @@ function animate(a,p,dt,pulse){
   /* a dumped mag: the gun dips, rolls over while the new one clicks in, and comes back up */
   if (p.reloadT>0){ p.reloadT-=dt; const u=clamp(1-Math.max(0,p.reloadT)/(p.reloadD||1),0,1), dip=Math.sin(u*Math.PI);
     a.aim.rotation.x-=dip*0.5; a.aim.position.y-=dip*0.3; a.aim.position.z-=dip*0.12; a.aim.rotation.z+=Math.sin(clamp((u-0.25)/0.55,0,1)*Math.PI)*0.95; B_.head.rotation.x+=dip*0.28; }
+  /* switching weapons: the new one comes up from the hip */
+  if (a.lastW!==undefined&&a.lastW!==p.w) a.swapT=1; a.lastW=p.w; if (a.swapT>0){ a.swapT=Math.max(0,a.swapT-dt*4.2); const e=a.swapT*a.swapT; a.aim.rotation.x-=e*0.7; a.aim.position.y-=e*0.22; }
   a.ultT=Math.max(0,(a.ultT||0)-dt); const UL=a.ultT>0?a.ultKind:null;
   a.spin.rotation.y=UL==="hvin"?(1-a.ultT/0.7)*Math.PI*4:0;
   a.clap=Math.max(0,(a.clap||0)-dt*3);
@@ -8564,7 +8575,11 @@ const audio={
     if (!this.ctx){
       const AC=window.AudioContext||window.webkitAudioContext; if (!AC) return;
       const c=this.ctx=new AC({latencyHint:"interactive"});
-      const comp=c.createDynamicsCompressor(); comp.threshold.value=-12; comp.knee.value=8; comp.ratio.value=5; comp.attack.value=0.003; comp.release.value=0.16; comp.connect(c.destination);
+      /* master bus: a rumble cut, a gentle glue compressor, then a fast limiter so loud moments get bigger without crackling */
+      const lim=c.createDynamicsCompressor(); lim.threshold.value=-1.5; lim.knee.value=0; lim.ratio.value=20; lim.attack.value=0.001; lim.release.value=0.09; lim.connect(c.destination);
+      const glue=c.createDynamicsCompressor(); glue.threshold.value=-16; glue.knee.value=12; glue.ratio.value=2.6; glue.attack.value=0.012; glue.release.value=0.24; glue.connect(lim);
+      const air=c.createBiquadFilter(); air.type="highshelf"; air.frequency.value=9500; air.gain.value=1.5; air.connect(glue);
+      const comp=c.createBiquadFilter(); comp.type="highpass"; comp.frequency.value=28; comp.Q.value=0.7; comp.connect(air);
       const node=(v,to)=>{ const g=c.createGain(); g.gain.value=v; g.connect(to); return g; };
       this.out=node(1,comp);
       this.fx=node(1,this.out);                                   // the player's effects slider
@@ -8596,7 +8611,7 @@ const audio={
     const count=VOICES[name]||1; let v=pick??0; if (pick==null&&count>1){ v=((this.turn.get(name)||0)+1+Math.floor(Math.random()*(count-1)))%count; this.turn.set(name,v); }
     const buf=this.get(name,v)||this.get(name,0); if (!buf) return null;
     const s=c.createBufferSource(); s.buffer=buf; s.playbackRate.value=rate*(1+(Math.random()*2-1)*vary);
-    const g=c.createGain(); g.gain.value=gain; let head=s;
+    const g=c.createGain(); g.gain.value=gain*(ui?1:1+(Math.random()*2-1)*vary*2.4); let head=s;      // tiny level changes too, so repeats never sound copy-pasted
     if (lp&&lp<16000){ const f=c.createBiquadFilter(); f.type="lowpass"; f.frequency.value=lp; head.connect(f); head=f; }
     head.connect(g); let tail=g;
     if (pan&&c.createStereoPanner){ const p=c.createStereoPanner(); p.pan.value=clamp(pan,-1,1); g.connect(p); tail=p; }
@@ -13550,9 +13565,12 @@ function placeCamera(dt){
   if (p.dead){
     const a=now()*0.8, c=cam.killCam; camera.position.set(c.x+Math.cos(a)*7,c.y+4.5,c.z+Math.sin(a)*7); camera.lookAt(c.x,c.y+1,c.z); return;
   }
-  if (firstPerson) camera.position.set(p.x,p.y+1.85,p.z);
+  /* the camera height eases over steps, landings and little bumps instead of jumping with them */
+  { const dy=p.y-(cam.yS??p.y); cam.yS=Math.abs(dy)>2.5?p.y:(cam.yS??p.y)+dy*Math.min(1,dt*(p.ground?16:30)); if (Math.abs(p.y-cam.yS)>0.45) cam.yS=p.y-Math.sign(p.y-cam.yS)*0.45; }
+  const cy=cam.yS;
+  if (firstPerson) camera.position.set(p.x,cy+1.85,p.z);
   else {
-    const o={x:p.x,y:p.y+2.35,z:p.z}, tall=camera.aspect<1.1;
+    const o={x:p.x,y:cy+2.35,z:p.z}, tall=camera.aspect<1.1;
     const side=(tall?0.75:1.15)*(1+0.45*ads), back=(tall?5.6:4.5)*(1-0.3*ads);
     const tx=o.x+Math.cos(yaw)*side-dir.x*back, ty=o.y-dir.y*back, tz=o.z-Math.sin(yaw)*side-dir.z*back;
     const d={x:tx-o.x,y:ty-o.y,z:tz-o.z}, l=Math.hypot(d.x,d.y,d.z); d.x/=l; d.y/=l; d.z/=l;
@@ -13953,8 +13971,12 @@ function frame(fixed){
   cam.dash=Math.max(0,cam.dash-dt*2.6); cam.flash=Math.max(0,cam.flash-dt*1.4); cam.ult=Math.max(0,cam.ult-dt*2);
   const fovB=clamp(+opts.fov||72,55,110), fov0=(camera.aspect<1.1?fovB+10:fovB)+cam.punch+Math.sin(now()*1.5)*5*cam.dizzy+cam.dash*10+pulse*0.35, fov=fov0+((firstPerson?24:34)-fov0)*ads; if (!CUT.on&&Math.abs(camera.fov-fov)>0.02){ camera.fov=fov; camera.updateProjectionMatrix(); }
   viewRig.visible=firstPerson&&!!net.mode;
-  viewGuns.forEach((g,i)=>{ const p=me(); g.visible=!!p&&!p.dead&&ultMine<=0&&i===(micOut(p)?WEAPONS.length:(p.lt&&p.lt[0]>0?1:inp.w))&&!(i===3&&ads>0.4); const k=Math.min(1,dt*13), sway=p?Math.sin((p.walk||0))*0.012:0;
-    g.position.x+=((i===5?0:0.3)+sway-g.position.x)*k; g.position.y+=((i===5?-0.2:-0.27)+Math.abs(sway)-g.position.y)*k; g.position.z+=((i===5?-0.5:-0.66)-g.position.z)*k; g.rotation.x*=1-k; g.scale.setScalar(i===5?0.78:0.62);
+  /* the gun in your hands trails your aim a touch, breathes when still and settles smoothly */
+  { let dyw=look.yaw-(cam.lyaw??look.yaw); dyw=Math.atan2(Math.sin(dyw),Math.cos(dyw)); const dpt=look.pitch-(cam.lpit??look.pitch); cam.lyaw=look.yaw; cam.lpit=look.pitch;
+    const kk=Math.min(1,dt*9), id_=1/Math.max(dt,0.004); cam.vsx=(cam.vsx||0)+(clamp(dyw*id_*0.006,-0.05,0.05)-(cam.vsx||0))*kk; cam.vsy=(cam.vsy||0)+(clamp(-dpt*id_*0.006,-0.04,0.04)-(cam.vsy||0))*kk; }
+  viewGuns.forEach((g,i)=>{ const p=me(); g.visible=!!p&&!p.dead&&ultMine<=0&&i===(micOut(p)?WEAPONS.length:(p.lt&&p.lt[0]>0?1:inp.w))&&!(i===3&&ads>0.4); const k=Math.min(1,dt*13), sway=p?Math.sin((p.walk||0))*0.012:0, br=Math.sin(now()*1.7)*0.004*(1-ads);
+    if (g.visible&&!g.userData.was){ g.position.y=(i===5?-0.2:-0.27)-0.42; g.position.z+=0.08; g.rotation.x=-0.75; } g.userData.was=g.visible;      // a quick raise when you pull out a weapon
+    g.position.x+=((i===5?0:0.3)+sway+cam.vsx*(1-ads*0.8)-g.position.x)*k; g.position.y+=((i===5?-0.2:-0.27)+Math.abs(sway)+br+cam.vsy*(1-ads*0.8)-g.position.y)*k; g.position.z+=((i===5?-0.5:-0.66)-g.position.z)*k; g.rotation.x*=1-k; g.scale.setScalar(i===5?0.78:0.62);
     if (i===5&&g.visible) poseCymbals(g.userData.cym,vClap>0?1-vClap:0,1);
     if (i===WEAPONS.length&&vSwing>0){ const u=1-vSwing; g.rotation.x=u<0.25?-1.4*(u/0.25):-1.4+2.6*Math.min(1,(u-0.25)/0.35); g.position.z-=Math.sin(u*Math.PI)*0.3; g.position.y+=Math.sin(u*Math.PI)*0.12; } });
   if (vReload>0){ const u=clamp(1-vReload/vReloadD,0,1), dip=Math.sin(u*Math.PI), roll=Math.sin(clamp((u-0.25)/0.55,0,1)*Math.PI), g=viewGuns[inp.w];
