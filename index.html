@@ -1393,7 +1393,7 @@
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tRing"></div><div id="tFlash"></div>
 <button id="tPlay" type="button">PLAY</button>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v1.84 · DEC 18 2026 07:05</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v1.85 · DEC 18 2026 14:12</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1720,7 +1720,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.84 · DEC 18 2026 07:05</div>
+  <div id="ver">v1.85 · DEC 18 2026 14:12</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -8585,7 +8585,8 @@ const audio={
       this.fx=node(1,this.out);                                   // the player's effects slider
       this.world=node(1,this.fx); this.ui=node(1,this.fx);
       this.mus=node(1,this.out);                                  // the player's music slider
-      this.duckBus=node(1,this.mus);
+      this.musHold=node(1,this.mus);                              // fades the songs right out (the crate win song plays on its own)
+      this.duckBus=node(1,this.musHold);
       this.filter=c.createBiquadFilter(); this.filter.type="lowpass"; this.filter.frequency.value=18000; this.filter.Q.value=0.6; this.filter.connect(this.duckBus);
       /* the city's echo: a short, dark slap off the buildings */
       const n=Math.floor(c.sampleRate*1.3), ir=c.createBuffer(2,n,c.sampleRate);
@@ -12738,6 +12739,20 @@ function crRiser(dur){ const c=zCtx(); if (!c) return; const t=c.currentTime;
 function crBoom(big){ const c=zCtx(); if (!c) return; const t=c.currentTime;
   const o=c.createOscillator(); o.type="sine"; o.frequency.setValueAtTime(big?120:90,t); o.frequency.exponentialRampToValueAtTime(30,t+0.9); const g=zGain(c,(big?0.75:0.5)*opts.sfx,t,0.01,big?1.2:0.8,audio.ui); o.connect(g); o.start(t); o.stop(t+1.4);
   const n=c.createBufferSource(); n.buffer=zNoise(c); const lp=c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.setValueAtTime(5000,t); lp.frequency.exponentialRampToValueAtTime(200,t+0.6); const ng=zGain(c,(big?0.5:0.3)*opts.sfx,t,0.005,0.6,audio.ui); n.connect(lp); lp.connect(ng); n.start(t); n.stop(t+0.8); }
+/* the legendary win song: quieter than before, and the background music steps aside while it plays */
+let crSongSrc=null;
+function crSong(delay=0){
+  const c=audio.ctx; if (!c||c.state!=="running"||!audio.musHold) return;
+  if (crSongSrc) return;                                   // already playing: never stack two copies
+  const s=audio.play("concert",{gain:0.42,vary:0,ui:true,delay}); if (!s) return; crSongSrc=s;
+  const g=audio.musHold.gain, t=c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(0,t+0.25);
+  const len=(s.buffer?s.buffer.duration:6)+delay; g.setValueAtTime(0,t+len); g.linearRampToValueAtTime(1,t+len+1.2);
+  s.addEventListener("ended",()=>{ if (crSongSrc===s) crSongSrc=null; });
+}
+function crSongStop(){
+  const c=audio.ctx; if (crSongSrc){ try{ crSongSrc.stop(); }catch(e){} crSongSrc=null; }
+  if (c&&audio.musHold){ const g=audio.musHold.gain, t=c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(1,t+0.8); }
+}
 function crSparkle(n,gap){ const c=zCtx(); if (!c) return; const t0=c.currentTime; for (let i=0;i<n;i++){ const t=t0+i*gap, o=c.createOscillator(); o.type="triangle"; o.frequency.value=880*Math.pow(2,[0,4,7,12,16,19,24][i%7]/12); const g=zGain(c,0.12*opts.sfx,t,0.004,0.35,audio.ui); o.connect(g); o.start(t); o.stop(t+0.45); } }
 
 /* ---- the crate drawing ---- */
@@ -12852,14 +12867,14 @@ async function crPlay(res){
   if (nearDir&&tier>=2){ audio.play("ui_deny",{gain:0.45,ui:true,rate:0.8}); }
   PFX.ring(cx,cy+40,tc,520,12,0.8); await wait(legend?700:420);
   { const word=res.type==="stash"?(res.tier>=3?"JACKPOT!!!":res.tier===2?"HUGE WIN!":res.tier===1?"BIG WIN!":""):(tier===0?"MEGA WIN!":tier===1?"BIG WIN!":tier===2?"NICE!":"");
-    if (word&&!skipped){ const bg=$("cfBig"); bg.textContent=word; bg.className=""; void bg.offsetWidth; bg.className="on"; audio.play(tier===0?"concert":"multi2",{gain:0.8,ui:true}); if (tier<=1) PFX.coins(tier===0?70:40); await wait(tier===0?1150:850); } }
+    if (word&&!skipped){ const bg=$("cfBig"); bg.textContent=word; bg.className=""; void bg.offsetWidth; bg.className="on"; if (tier===0) crSong(); else audio.play("multi2",{gain:0.8,ui:true}); if (tier<=1) PFX.coins(tier===0?70:40); await wait(tier===0?1150:850); } }
   /* 3. the reveal */
   $("cfReel").classList.add("hide"); $("cfCrate").className="gone"; $("cfFlash").className="b"; $("cfStage").className="shake"+(big?" big":"");
   crBoom(true); const sp=big?(legend?880:640):420, n=legend?170:tier===1?110:tier===2?64:36; const cols=[tc,"#ffffff","#ffe234",tc,"#ff2e88","#1ff2e8"];
   PFX.burst(cx,cy,n,cols,{speed:sp,life:legend?2.4:1.8,size:legend?12:9}); PFX.ring(cx,cy,tc,innerWidth*0.7,legend?22:14,1.1); if (big) setTimeout(()=>PFX.ring(cx,cy,"#ffffff",innerWidth*0.55,10,0.9),180);
   if (legend){ for (let i=1;i<=3;i++) setTimeout(()=>PFX.burst(cx+(Math.random()-0.5)*innerWidth*0.6,cy+(Math.random()-0.5)*innerHeight*0.3,50,cols,{speed:560,life:1.8,size:11}),i*300); }
   if (res.type==="stash"){ const nC=4+res.tier*5; for (let i=0;i<nC;i++) audio.play("coin",{gain:0.6,ui:true,delay:i*0.07,rate:1+(i%5)*0.08}); crSparkle(6+res.tier*2,0.07); PFX.coins(14+res.tier*22); } else {
-    if (tier===3){ audio.play("ui_buy",{gain:0.8,ui:true}); } else if (tier===2){ audio.play("chord",{gain:0.8,ui:true}); crSparkle(5,0.06); } else if (tier===1){ audio.play("encore",{gain:0.8,ui:true}); audio.play("multi3",{gain:0.7,ui:true,delay:0.1}); crSparkle(8,0.06); } else { audio.play("encore",{gain:0.9,ui:true}); audio.play("concert",{gain:0.8,ui:true,delay:0.15}); audio.play("multi4",{gain:0.9,ui:true,delay:0.1}); crSparkle(12,0.05); } }
+    if (tier===3){ audio.play("ui_buy",{gain:0.8,ui:true}); } else if (tier===2){ audio.play("chord",{gain:0.8,ui:true}); crSparkle(5,0.06); } else if (tier===1){ audio.play("encore",{gain:0.8,ui:true}); audio.play("multi3",{gain:0.7,ui:true,delay:0.1}); crSparkle(8,0.06); } else { audio.play("encore",{gain:0.9,ui:true}); crSong(0.15); audio.play("multi4",{gain:0.9,ui:true,delay:0.1}); crSparkle(12,0.05); } }
   try{ rumble(legend?500:big?300:150,legend?1:0.6,0.8); }catch(e){}
   const card=$("cfCard"); const c=res.type==="skin"?COS.get(res.id):null;
   $("cfTier").textContent=res.type==="stash"?(res.tier>=3?"\u2605  JACKPOT  \u2605":res.name):RARS[tier][0]+(res.foil?"  \u2605  FOIL":"")+(res.type==="cos"?" COSMETIC":" SKIN");
@@ -12875,7 +12890,7 @@ async function crPlay(res){
   $("cfDone").onclick=()=>crClose();
   try{ crateRender(); }catch(e){}
 }
-function crClose(){ const fx=$("crateFx"); if (fx._key) removeEventListener("keydown",fx._key,true); fx._key=null; fx.className="hide"; $("cfFlash").className=""; PFX.clear(); crBusy=false; try{ crateRender(); }catch(e){} }
+function crClose(){ crSongStop(); const fx=$("crateFx"); if (fx._key) removeEventListener("keydown",fx._key,true); fx._key=null; fx.className="hide"; $("cfFlash").className=""; PFX.clear(); crBusy=false; try{ crateRender(); }catch(e){} }
 
 /* ---------------- INPUT STATE ---------------- */
 const padMove=[0,0];
@@ -14030,7 +14045,7 @@ if (BH_RESTARTED){
   if (L&&!$("code").value){ $("code").value=L; try{ $("joinOpen").click(); }catch(e){} }
   status("Your phone restarted the game to free up memory."+(isTouch?" Graphics are on LIGHT now (you can change that in Settings).":"")+(L?" Tap JOIN to get back into room "+L+".":""));
 }
-window.__bh={get hero(){return hero},STAGE,stageOn,stageOff,stageSync,GP,gpRequest,gpTick,gpUpdate,gpCan,gpAsk,metaRoll,crateRoll,DUPE_TK,get xpT(){return xpTotal},set xpT(v){xpTotal=v},canPrestige,prestigeK,eggCache,eggPlaces,eggHave,showMap,showMenu,applySnapshot,twistSet,TWISTS,get curTwist(){return curTwist},CFG,WEAPONS,sim,booth,META,COS,COSMETICS,crateOpen,crateRoll,collGroups,ACH,achCheck,metaEv,crPlay,CRATES,msAdd,doPrestige,chClaim,metaPump,get tickets(){return tickets},set tickets(v){tickets=v},backupNow,saveCode,parseSave,frameGuard,CR,sunShadow:()=>sun.castShadow,showTab,cutFrame,opts,cutBeat,unpackModel,MODELS,ZS,WORLDS,showMap,BOXES,THREE,blocked,updateShow,CUT,cutStart,cutEnd,CUTS,hx:()=>[HX,HZ],PADS,BOOSTS,VINYLS,LOOTS,LOOT,onEvent,levelUpShow,get camObj(){ return camera; },unbox,recapShow,recapHide,MR,AQ,adaptQuality,Ann,VCLIPS,applySnapshot,predict,net,viewTime,netBuf,look,cam,avatars,view,ZSel,zEvent,booth,viewToke,get tokeJoint(){ return tokeJoint; },startShow,get show(){ return show; },personPrint,moveBody,doJump,makeGun,setCamo,CAMOS,CAMO_T,get TN(){ return TN; },get TNV(){ return TNV; },get tnCur(){ return tnCur(); },get bbRank(){ return bbRank; },get ST(){ return ST; },rankUpShow,bbGive,bbBuild,tnStart,get temps(){ return temps; },get highEnd(){ return highEnd; },get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
+window.__bh={crSong,crSongStop,get hero(){return hero},STAGE,stageOn,stageOff,stageSync,GP,gpRequest,gpTick,gpUpdate,gpCan,gpAsk,metaRoll,crateRoll,DUPE_TK,get xpT(){return xpTotal},set xpT(v){xpTotal=v},canPrestige,prestigeK,eggCache,eggPlaces,eggHave,showMap,showMenu,applySnapshot,twistSet,TWISTS,get curTwist(){return curTwist},CFG,WEAPONS,sim,booth,META,COS,COSMETICS,crateOpen,crateRoll,collGroups,ACH,achCheck,metaEv,crPlay,CRATES,msAdd,doPrestige,chClaim,metaPump,get tickets(){return tickets},set tickets(v){tickets=v},backupNow,saveCode,parseSave,frameGuard,CR,sunShadow:()=>sun.castShadow,showTab,cutFrame,opts,cutBeat,unpackModel,MODELS,ZS,WORLDS,showMap,BOXES,THREE,blocked,updateShow,CUT,cutStart,cutEnd,CUTS,hx:()=>[HX,HZ],PADS,BOOSTS,VINYLS,LOOTS,LOOT,onEvent,levelUpShow,get camObj(){ return camera; },unbox,recapShow,recapHide,MR,AQ,adaptQuality,Ann,VCLIPS,applySnapshot,predict,net,viewTime,netBuf,look,cam,avatars,view,ZSel,zEvent,booth,viewToke,get tokeJoint(){ return tokeJoint; },startShow,get show(){ return show; },personPrint,moveBody,doJump,makeGun,setCamo,CAMOS,CAMO_T,get TN(){ return TN; },get TNV(){ return TNV; },get tnCur(){ return tnCur(); },get bbRank(){ return bbRank; },get ST(){ return ST; },rankUpShow,bbGive,bbBuild,tnStart,get temps(){ return temps; },get highEnd(){ return highEnd; },get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
   setFirst:v=>firstPerson=v, setPaused,
   signSheet:()=>{ const names=Object.keys(SIGNS), cv=document.createElement("canvas"); cv.width=1600; cv.height=names.length*172; const c=cv.getContext("2d"); names.forEach((n,i)=>{ const one=document.createElement("canvas"); one.width=1024; one.height=216; const o=one.getContext("2d"); SIGNS[n](o,1024,216,mulberry(n.length*71)); weather(o,1024,216,0.55,mulberry(n.length*19)); c.drawImage(one,(i%2)*800,Math.floor(i/2)*172,796,168); }); cv.height; return cv.toDataURL(); },
   freeze:v=>{ frozen=v; lastTick=now(); },
