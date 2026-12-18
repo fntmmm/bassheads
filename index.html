@@ -253,14 +253,17 @@
   @keyframes tPulse{0%,100%{opacity:1}50%{opacity:.35}}
   @keyframes tOut{0%{opacity:1;filter:none}22%{filter:brightness(2.4)}100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){#tRays,#tGrain,#tLogo,#tLogo::after{animation:none}}
-  #lvlUp{position:fixed;left:0;right:0;top:20%;z-index:60;display:flex;justify-content:center;pointer-events:none}
+  /* level-up: a slim banner that drops in from the top, so it never covers the action */
+  #lvlUp{position:fixed;left:0;right:0;top:max(58px,calc(env(safe-area-inset-top) + 52px));z-index:60;display:flex;justify-content:center;pointer-events:none;padding:0 10px}
   #lvlUp.hide{display:none}
-  #lvlUp .luBox{display:flex;flex-direction:column;align-items:center;padding:10px 38px 14px;background:linear-gradient(100deg,#12081c,#2a1448);box-shadow:0 0 0 4px #ffe234,8px 8px 0 4px var(--ink);transform:rotate(-2deg)}
-  #lvlUp.go .luBox{animation:luPop .55s cubic-bezier(.2,1.5,.4,1) both}
-  @keyframes luPop{0%{transform:rotate(-8deg) scale(.2);opacity:0}100%{transform:rotate(-2deg) scale(1);opacity:1}}
-  .luT{font-family:var(--disp);font-size:clamp(26px,5vw,44px);color:#ffe234;letter-spacing:.08em;text-shadow:3px 3px 0 var(--ink)}
-  #luNum{font:400 clamp(54px,11vw,96px)/0.95 var(--disp);color:#fff;text-shadow:-3px -3px 0 #ff2e88,3px 3px 0 #1ff2e8,6px 6px 0 var(--ink)}
-  #luRew{font:400 clamp(14px,2.6vw,22px) var(--disp);color:#b9acec;letter-spacing:.08em;margin-top:6px;text-align:center}
+  body.touch #lvlUp{top:max(150px,calc(env(safe-area-inset-top) + 144px))}
+  @media (max-height:520px){body.touch #lvlUp{top:max(60px,calc(env(safe-area-inset-top) + 54px))}}
+  #lvlUp .luBox{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:12px;row-gap:1px;max-width:min(94vw,520px);padding:6px 18px 8px;background:linear-gradient(100deg,#12081c,#2a1448);box-shadow:0 0 0 3px #ffe234,5px 5px 0 3px var(--ink);transform:rotate(-1deg)}
+  #lvlUp.go .luBox{animation:luPop .5s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes luPop{0%{transform:translateY(-160%) rotate(-1deg);opacity:0}100%{transform:rotate(-1deg);opacity:1}}
+  .luT{font-family:var(--disp);font-size:clamp(17px,3.2vw,24px);color:#ffe234;letter-spacing:.08em;text-shadow:2px 2px 0 var(--ink);text-align:right}
+  #luNum{font:400 clamp(26px,5vw,38px)/1 var(--disp);color:#fff;text-shadow:-2px -2px 0 #ff2e88,2px 2px 0 #1ff2e8,3px 3px 0 var(--ink)}
+  #luRew{grid-column:1/-1;font:400 clamp(11px,2vw,14px) var(--disp);color:#b9acec;letter-spacing:.07em;margin-top:2px;text-align:center}
   #luRew.gift{color:#8dff4d;text-shadow:0 2px 0 var(--ink)}
   /* ---- ping and frame counter ---- */
   #perf{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:7px;z-index:3}
@@ -837,7 +840,7 @@
   #bbRankBadge svg{width:100%;height:100%}
   #bbRank{cursor:pointer}#bbRank:hover{box-shadow:0 0 0 2px var(--t),3px 3px 0 var(--ink)}
   #bbRankMore{font-size:11px;letter-spacing:.14em;color:#9d8fbf;margin-top:2px}
-  #luEmb{display:none;width:min(260px,60vw);height:auto;margin:-8px 0 -4px}#luEmb svg{width:100%;height:auto}
+  #luEmb{display:none;width:min(120px,28vw);height:auto;margin:-6px 0 -6px}#luEmb svg{width:100%;height:auto}
   #lvlUp.rk #luEmb{display:block}#lvlUp.rk #luNum{display:none}
   .tnRow .rkM{width:34px;height:24px;flex:none;margin:-4px -2px -4px 0}.tnRow .rkM svg{width:100%;height:100%}
   #bbRanks .card{width:min(640px,94vw)}
@@ -985,7 +988,7 @@
 <div id="tCenter"><div id="tLogo" role="img" aria-label="Bass Heads"></div><div id="tTag">THE BLOCK PARTY SHOOTER</div></div>
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tGo">PRESS ANY KEY</div>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v1.60 · DEC 17 2026 16:57</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v1.61 · DEC 17 2026 18:16</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1193,7 +1196,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v1.60 · DEC 17 2026 16:57</div>
+  <div id="ver">v1.61 · DEC 17 2026 18:16</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -3226,7 +3229,7 @@ function buildCity(){ FLICKER.length=0;
     city.add(tube([[x,5.45,z],[x+dx*0.1,5.9,z+dz*0.1],[x+dx*0.6,6.1,z+dz*0.6],[x+dx*1.15,5.95,z+dz*1.15]],0.065,14),"#3a343f");
     const hx=x+dx*1.2, hz=z+dz*1.2;
     city.add(cone(0.4,0.3,14),"#2a2430",hx,5.82,hz); city.add(sph(0.17,12,8),col,hx,5.66,hz,{glow:3.4});
-    poolSpots.push([hx,hz,6,col]);
+    poolSpots.push([hx,hz,6,col]); (WORLD.lamps||(WORLD.lamps=[])).push([hx,5.5,hz,col]); WORLD.lampR=26;
     const beam=new THREE.Mesh(cyl(0.2,2.2,5.5,20,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.045,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
     beam.position.set(hx,2.85,hz); WORLD.group.add(beam);
   }
@@ -3984,7 +3987,7 @@ function buildStudio(){
     const y=x===0?23:17;
     bag.add(cyl(0.07,0.07,WALL-y-1.4,6),ink,x,(WALL+y+1.4)/2,z);
     bag.add(lathe([[0.35,1.7],[0.9,1.5],[2.3,0.2],[2.45,0],[2.2,0.05],[0.3,1.3]],28),pick(["#1f8a9a","#c4213f","#e8a22a"]),x,y,z);
-    bag.add(sph(0.85,16,12),"#ffd9a0",x,y+0.35,z,{glow:2.6,sy:0.7});
+    bag.add(sph(0.85,16,12),"#ffd9a0",x,y+0.35,z,{glow:2.6,sy:0.7}); (WORLD.lamps||(WORLD.lamps=[])).push([x,y+0.2,z,"#ffd9a0"]); WORLD.lampR=62; WORLD.lampK=0.065;
     K.mesh(new THREE.CylinderGeometry(2.3,8,y,28,1,true),beamM,x,y/2,z,0,0,0,false);
   }
   K.lights([-36,WALL-2,-HZ+2],[0,WALL-2,0],5,18); K.lights([36,WALL-2,-HZ+2],[0,WALL-2,0],5,18); K.lights([-36,WALL-2,HZ-2],[0,WALL-2,0],5,18); K.lights([36,WALL-2,HZ-2],[0,WALL-2,0],5,18);
@@ -4233,6 +4236,7 @@ function buildBedroom(){
   for (let i=0;i<3;i++) bag.add(cyl(3.6,3.6,0.5,20),pick(["#ff2e88","#1ff2e8","#ffe234"]),-62+i*8,FLOOR+68,ZF-3,{rx:HALF}).add(cyl(1,1,0.6,10),"#140d22",-62+i*8,FLOOR+68,ZF-2.9,{rx:HALF});
   poster(40,FLOOR+62,24,32,"TOUR DATES","SOLD OUT: MOM'S GARAGE","#1ff2e8","#143a8a",9,ZF-0.4,Math.PI); poster(0,FLOOR+66,15,20,"FEEDBACK","NO ENCORE","#ff7a2e","#7a1a4a",10,ZF-0.4,Math.PI);
   bag.add(rbox(3,5,0.8,0.3),"#f4eadd",100,FLOOR+40,ZF-0.8);
+  WORLD.lamps=[[0,52,70,"#fff0c8"],[34,17.6,-31,"#ffe2a8"],[-17,24,-26,"#7fbfff"],[17,24,-26,"#7fbfff"],[0,30,40,"#ffb0d8"]]; WORLD.lampR=125;
   /* ceiling: a pendant lamp and a slow fan */
   bag.add(cyl(0.3,0.3,22,6),ink,0,CEIL-11,70).add(lathe([[1,0],[11,0],[9,-7],[2,-9]],22),"#ff5fa2",0,CEIL-24,70).add(sph(2.4,12,10),"#fff0c8",0,CEIL-26,70,{glow:3});
   const fan=new THREE.Group(); fan.position.set(0,CEIL-6,8); K.G.add(fan); const fb=new Bag(); fb.add(cyl(1.2,1.2,6,10),ink,0,2,0).add(cyl(3,3,2,16),"#cfd6e8",0,-1,0).add(cyl(0.5,0.5,3,8),ink,0,-3,0);
@@ -4895,6 +4899,7 @@ function buildVenue(){
           headHalo=bas({map:glowTex,color:"#fff2cc",transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0.5,polygonOffset:true,polygonOffsetFactor:-3});
     const lamp=(x,z,dir)=>{ bag.add(cyl(0.1,0.14,8.4,8),"#2a2638",x,4.2,z).add(bx(1.9,0.1,0.12),"#2a2638",x+dir*0.95,8.35,z).add(bx(0.9,0.16,0.4),"#3a3450",x+dir*1.9,8.3,z).add(bx(0.8,0.05,0.34),"#fff0c8",x+dir*1.9,8.2,z,{glow:2.6}).add(cyl(0.18,0.2,0.5,8),"#2a2638",x,0.25,z);
       K.put(haloMat,new THREE.PlaneGeometry(4.5,4.5),x+dir*1.9-0.1,8.1,z,-HALF); K.put(poolMat,new THREE.PlaneGeometry(10,10),x+dir*1.9,-0.075,z,0,-HALF); };
+    WORLD.lamps=[[-50,12,0,"#ff4fa0"],[-40,11,-14,"#3ff5ea"],[-40,11,14,"#ffb46a"],[-12,9,-22,"#ffd9a0"],[-12,9,22,"#ffd9a0"],[16,9,0,"#ff4fa0"],[38,9,-20,"#ffd9a0"],[38,9,20,"#ffd9a0"],[58,9,0,"#ffb46a"]]; WORLD.lampR=36; WORLD.lampK=0.24;
     for (const z of [-42,-18,6,30,54]) lamp(73.2,z,1); for (const z of [-30,-6,18,42]) lamp(92.8,z,-1);
     /* mast-arm traffic light, pedestrian signals, a shelter, hydrant, bin and street signs */
     bag.add(cyl(0.14,0.18,7,8),"#2a2638",74.6,3.5,-18.5).add(bx(10,0.18,0.18),"#2a2638",79.6,6.8,-18.5);
@@ -8121,6 +8126,36 @@ function applyLook(l){
   sun.color.set(l.sun[0]); sun.intensity=l.sun[1]; sun.position.set(l.sun[2][0]*80,l.sun[2][1]*80,l.sun[2][2]*80);
   fill.color.set(l.fill[0]); fill.intensity=l.fill[1]; fill.position.set(...l.fill[2]);
 }
+/* ---- night: the zombie campaign is played after dark, lit by lamps instead of the sun ---- */
+let NIGHT_SKY=null;
+function nightSky(){ return NIGHT_SKY||(NIGHT_SKY=cubeSky(`
+  float h=max(d.y,0.0);
+  col=mix(vec3(0.05,0.07,0.18),vec3(0.006,0.01,0.05),smoothstep(0.0,0.6,h));
+  col+=vec3(0.10,0.05,0.14)*exp(-h*9.0)*0.6;
+  vec2 sg=vec2(atan(d.x,d.z)*110.0,d.y*170.0); float sr=h21(floor(sg));
+  col+=vec3(1.2,1.2,1.4)*step(0.985,sr)*smoothstep(0.34,0.1,length(fract(sg)-0.5))*smoothstep(0.03,0.35,d.y)*(0.5+sr);
+  vec3 mn=normalize(vec3(-0.5,0.55,-0.7)); float ang=acos(clamp(dot(d,mn),-1.0,1.0));
+  float cl=smoothstep(0.5,0.78,fbm(vec2(atan(d.x,d.z)*2.2,d.y*6.0)+vec2(2.0,5.0)));
+  col=mix(col,vec3(0.06,0.08,0.18)+vec3(0.35,0.4,0.6)*exp(-ang*3.0),cl*0.65*smoothstep(0.02,0.2,d.y));
+  col=mix(col,vec3(2.4,2.5,2.9),smoothstep(0.052,0.047,ang)*(1.0-cl*0.7));
+  col+=vec3(0.25,0.32,0.6)*exp(-ang*7.0)*0.8+vec3(0.08,0.12,0.3)*exp(-ang*2.2)*0.5;
+  if(d.y<0.0) col=mix(col,vec3(0.01,0.012,0.03),smoothstep(0.0,-0.1,d.y));
+`)); }
+function nightLook(l){ return {sky:nightSky(),fog:["#070a20",l.fog[1]*0.55,l.fog[2]*0.8],hemi:["#3a4a96","#0a0818",0.62],sun:["#8aa0ff",1.1,[-0.5,0.55,-0.7]],fill:["#4a64ff",0.3,l.fill[2]]}; }
+const LAMP_LIGHTS=[]; let nightKey="";
+function updateNight(dt,camPos){
+  const want=!!net.mode&&view.mode==="zomb"&&!!WORLD&&!!WORLD.look, key=want?"n:"+WORLD.id:"d";
+  if (key!==nightKey||(want&&scene.background!==NIGHT_SKY)||(!want&&WORLD&&WORLD.look&&scene.background!==WORLD.look.sky)){
+    nightKey=key; applyLook(want?nightLook(WORLD.look):WORLD.look);
+    if (want&&!LAMP_LIGHTS.length) for (let i=0;i<4;i++){ const L=new THREE.PointLight("#ffd9a0",0,40,2); scene.add(L); LAMP_LIGHTS.push(L); }
+    if (!want) while (LAMP_LIGHTS.length){ const L=LAMP_LIGHTS.pop(); scene.remove(L); L.dispose&&L.dispose(); }
+  }
+  if (!want||!LAMP_LIGHTS.length) return;
+  const lamps=WORLD.lamps||[], R=WORLD.lampR||26, cx=camPos.x, cy=camPos.y, cz=camPos.z;
+  const near=lamps.map(l=>[l,(l[0]-cx)**2+(l[1]-cy)**2+(l[2]-cz)**2]).sort((a,b)=>a[1]-b[1]).slice(0,LAMP_LIGHTS.length);
+  LAMP_LIGHTS.forEach((L,i)=>{ const n=near[i]; if (!n){ L.intensity=0; return; } const [l,d2]=n, fade=1-Math.min(1,Math.sqrt(d2)/(R*1.8))**2;
+    L.position.set(l[0],l[1],l[2]); L.color.set(l[3]); L.distance=R*1.25; L.decay=2; L.intensity=(WORLD.lampK||0.16)*R*R*Math.max(0,fade)*(0.97+0.03*Math.sin(performance.now()*0.011+i*7)); });
+}
 /* speed (yellow bolt) and jump (blue chevrons) pickups, standing discs like the health vinyls */
 function buildBoosts(w){
   const list=[];
@@ -10859,7 +10894,7 @@ function frame(fixed){
   for (const g of WORLD.pads){ g.userData.ring.scale.setScalar(1+pulse*0.16); g.userData.cone.position.y=0.24+pulse*0.25; }
   WORLD.eqBars.forEach((b,i)=>b.scale.y=0.15+Math.abs(Math.sin(songTime()*5+i*0.9)*Math.sin(songTime()*2.3+i*0.37))*0.7+pulse*0.3);
   for (const f of WORLD.ticks) f(t,dt,pulse);
-  updateCtf(t,dt); updateJoint(dt,t); updateBlobs(dt,t); updateMotes(t,dt,camera.position.x,camera.position.y,camera.position.z); sndFrame(t,dt);
+  updateNight(dt,camera.position); updateCtf(t,dt); updateJoint(dt,t); updateBlobs(dt,t); updateMotes(t,dt,camera.position.x,camera.position.y,camera.position.z); sndFrame(t,dt);
   if (WORLD.boosts) WORLD.boosts.forEach((g,i)=>{ g.visible=!!net.mode&&!!(view.boosts&&view.boosts[i]); g.rotation.y=t*2.4; g.position.y=BOOSTS[i][1]+1+Math.sin(t*3.6+i)*0.16; });
   WORLD.vinyls.forEach((g,i)=>{ g.visible=net.mode?!!view.vinyls[i]:i>0; g.rotation.y=t*2.5; g.position.y=VINYLS[i][1]+1+Math.sin(t*4+i)*0.18; });
   if (net.mode){ updateHud(dt); updateNums(dt); }
@@ -10896,7 +10931,7 @@ if (BH_RESTARTED){
   if (L&&!$("code").value){ $("code").value=L; try{ $("joinOpen").click(); }catch(e){} }
   status("Your phone restarted the game to free up memory."+(isTouch?" Graphics are on LIGHT now (you can change that in Settings).":"")+(L?" Tap JOIN to get back into room "+L+".":""));
 }
-window.__bh={onEvent,get camObj(){ return camera; },unbox,recapShow,recapHide,MR,AQ,adaptQuality,Ann,VCLIPS,applySnapshot,predict,net,viewTime,netBuf,look,cam,avatars,view,ZSel,zEvent,booth,viewToke,get tokeJoint(){ return tokeJoint; },startShow,get show(){ return show; },personPrint,moveBody,doJump,makeGun,setCamo,CAMOS,CAMO_T,get TN(){ return TN; },get TNV(){ return TNV; },get tnCur(){ return tnCur(); },get bbRank(){ return bbRank; },get ST(){ return ST; },rankUpShow,bbGive,bbBuild,tnStart,get temps(){ return temps; },get highEnd(){ return highEnd; },get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
+window.__bh={onEvent,levelUpShow,get camObj(){ return camera; },unbox,recapShow,recapHide,MR,AQ,adaptQuality,Ann,VCLIPS,applySnapshot,predict,net,viewTime,netBuf,look,cam,avatars,view,ZSel,zEvent,booth,viewToke,get tokeJoint(){ return tokeJoint; },startShow,get show(){ return show; },personPrint,moveBody,doJump,makeGun,setCamo,CAMOS,CAMO_T,get TN(){ return TN; },get TNV(){ return TNV; },get tnCur(){ return tnCur(); },get bbRank(){ return bbRank; },get ST(){ return ST; },rankUpShow,bbGive,bbBuild,tnStart,get temps(){ return temps; },get highEnd(){ return highEnd; },get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
   setFirst:v=>firstPerson=v, setPaused,
   signSheet:()=>{ const names=Object.keys(SIGNS), cv=document.createElement("canvas"); cv.width=1600; cv.height=names.length*172; const c=cv.getContext("2d"); names.forEach((n,i)=>{ const one=document.createElement("canvas"); one.width=1024; one.height=216; const o=one.getContext("2d"); SIGNS[n](o,1024,216,mulberry(n.length*71)); weather(o,1024,216,0.55,mulberry(n.length*19)); c.drawImage(one,(i%2)*800,Math.floor(i/2)*172,796,168); }); cv.height; return cv.toDataURL(); },
   freeze:v=>{ frozen=v; lastTick=now(); },
