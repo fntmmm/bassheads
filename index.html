@@ -1521,7 +1521,7 @@
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tRing"></div><div id="tFlash"></div>
 <button id="tPlay" type="button">PLAY</button>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.27 · DEC 19 2026 16:21</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.28 · DEC 19 2026 17:19</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1876,7 +1876,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v2.27 · DEC 19 2026 16:21</div>
+  <div id="ver">v2.28 · DEC 19 2026 17:19</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -6906,7 +6906,7 @@ for (const c of [...CRATE_CAMOS,...FOIL_CAMOS,...MASTERY_CAMOS,...SPECIAL_CAMOS]
 /* ---------------- COSMETICS: everything sold at the ticket booth ----------------
    To add one, add an entry to COSMETICS:
      id     short, unique, never change it once people own it
-     slot   "hat" | "face" | "back" | "feet" | "pal"
+     slot   "hat" | "face" | "back" | "feet"
      name, price (tickets), note (one line shown in the booth)
      make(g,side)   build it inside the group g with part(g,name,x,y,z,bag=>...)   side is -1/1 for shoes
      tick(g,c)      optional, called every frame: c = {t,dt,a,run,air,pulse,side,spd}
@@ -7041,28 +7041,6 @@ const COSMETICS=[
     make(g,s){ const P=["#f4efe0","#2b2440","#ff2e88","#ffffff","#9aa3b8"]; part(g,"shoe",0,-0.01,-0.08,b=>b.mdl("cos_skate",P,0,0.145,0.08));
       let i=0; for (const x of [-0.11,0.11]) for (const z of [-0.26,0.1]) part(g,"w"+(i++),x,-0.1,z,b=>b.mdl("cos_wheel",["#ffe234","#ff9a1f","#c9ced8"])); },
     tick(g,c){ for (let i=0;i<4;i++) kid(g,"w"+i).rotation.x-=c.dt*(c.spd*9+c.air*6); }},
-  /* ------------------------------ pals */
-  {id:"boombox",slot:"pal",name:"BOOMBOX BUDDY",price:300,note:"Knows one song. Loves it.",
-    make(g){ part(g,"body",0,0,0,b=>{ b.add(rbox(0.56,0.34,0.22,0.08,3),"#ff2e88",0,0,0); b.add(tube([[-0.2,0.16,0],[-0.14,0.27,0],[0.14,0.27,0],[0.2,0.16,0]],0.025,16),"#d9d3ee",0,0,0);
-        for (const x of [-0.15,0.15]){ b.add(tor(0.098,0.022,24),"#17101f",x,-0.03,-0.115); b.add(sph(0.075,14,10),"#2b2440",x,-0.03,-0.1,{sz:0.4}); b.add(sph(0.028,8,6),"#1ff2e8",x,-0.03,-0.14,{glow:2}); b.add(sph(0.036,8,6),"#ffffff",x,0.11,-0.12,{glow:1.2}); b.add(sph(0.018,6,4),"#140d22",x,0.108,-0.153); }
-        b.add(cyl(0.01,0.01,0.26,6),"#d9d3ee",0.22,0.28,0.04,{rz:-0.5}); b.add(sph(0.028,8,6),"#ffe234",0.285,0.4,0.04,{glow:2}); });
-      for (const [n,x] of [["l0",-0.13],["l1",0.13]]) part(g,n,x,-0.17,0,b=>{ b.add(cyl(0.024,0.024,0.14,8),"#17101f",0,-0.07,0); b.add(rbox(0.1,0.06,0.13,0.025),"#ffe234",0,-0.15,-0.025); }); },
-    tick(g,c){ const o=kid(g,"body"); o.scale.set(1+c.pulse*0.14,1-c.pulse*0.1,1+c.pulse*0.14); o.rotation.z=Math.sin(c.t*4.2)*0.14; for (let i=0;i<2;i++) kid(g,"l"+i).rotation.x=Math.sin(c.t*9+i*Math.PI)*(0.3+c.run*0.7); }},
-  {id:"rock",slot:"pal",name:"PET ROCK",price:80,note:"Very loyal. Mostly because it cannot leave.",
-    make(g){ part(g,"body",0,0,0,b=>{ b.add(ico(0.19,1),"#8f8a9e",0,0,0,{sy:0.78,sx:1.1}); b.add(ico(0.08,0),"#7c778c",0.13,-0.06,0.03); b.add(cone(0.075,0.18,14),"#2f8bff",0.02,0.21,0,{rz:-0.2}); b.add(sph(0.035,8,6),"#ffe234",0.04,0.31,0); b.add(tor(0.058,0.012,16),"#ff2e88",0.012,0.16,0,{rx:HALF,rz:-0.2}); });
-      googlyEyes(g,0.07,0.062,-0.17); },
-    tick(g,c){ swingEyes(g,c,0.07,0.062); g.rotation.z=Math.sin(c.t*3)*0.1; }},
-  {id:"cloud",slot:"pal",name:"PERSONAL RAIN CLOUD",price:220,note:"Follows you. Judges you. Waters you.",
-    make(g){ part(g,"body",0,0.45,0,b=>{ for (const [x,y,r] of [[0,0.03,0.21],[-0.2,-0.02,0.15],[0.2,-0.01,0.16],[-0.08,0.11,0.14],[0.11,0.12,0.13]]) b.add(sph(r,18,12),"#a9a6c4",x,y,0);
-        for (const x of [-0.08,0.08]){ b.add(sph(0.03,8,6),"#140d22",x,0.02,-0.205); b.add(bx(0.075,0.018,0.018),"#140d22",x,0.072,-0.21,{rz:x*4}); } b.add(tor(0.035,0.01,12,Math.PI),"#140d22",0,-0.07,-0.2); });
-      for (let i=0;i<5;i++) part(g,"d"+i,(i-2)*0.11+(i%2)*0.02,0.25,(i%3-1)*0.07,b=>{ b.add(sph(0.026,8,6),"#4dd8ff",0,0,0,{glow:1.5,sy:1.9}); }); },
-    tick(g,c){ for (let i=0;i<5;i++){ const u=(c.t*1.3+i*0.41)%1, o=kid(g,"d"+i); o.position.y=0.3-u*u*0.75; o.scale.setScalar(u>0.92?0.001:1); } const o=kid(g,"body"); o.scale.set(1+Math.sin(c.t*2)*0.04,1-Math.sin(c.t*2)*0.04,1); }},
-  {id:"ghost",slot:"pal",name:"BOO-BASS",price:240,note:"A ghost who only haunts good parties.",
-    make(g){ part(g,"body",0,0,0,b=>{ b.add(lathe([[0.001,0.25],[0.11,0.23],[0.18,0.15],[0.2,0.0],[0.22,-0.17],[0.19,-0.19]],22),"#eef4ff",0,0,0); for (let i=0;i<7;i++){ const a=i/7*Math.PI*2; b.add(cone(0.07,0.14,8),"#eef4ff",Math.cos(a)*0.15,-0.22,Math.sin(a)*0.15,{rz:Math.PI}); }
-        for (const x of [-0.07,0.07]) b.add(sph(0.038,10,8),"#140d22",x,0.08,-0.175,{sy:1.35,sz:0.5}); b.add(sph(0.04,10,8),"#140d22",0,-0.03,-0.2,{sy:1.15,sz:0.4});
-        b.add(tor(0.215,0.024,26,Math.PI),"#8b4dff",0,0.09,0); for (const s of [-1,1]){ b.add(cyl(0.075,0.075,0.07,18),"#8b4dff",s*0.22,0.08,0,{rz:HALF}); b.add(cyl(0.042,0.042,0.085,14),"#1ff2e8",s*0.225,0.08,0,{rz:HALF,glow:1.8}); }
-        for (const s of [-1,1]) b.add(sph(0.06,10,8),"#eef4ff",s*0.21,-0.07,-0.05,{sx:1.3,sy:0.7}); }); },
-    tick(g,c){ const o=kid(g,"body"); o.rotation.z=Math.sin(c.t*2.2)*0.16+c.a.leanS.x*0.2; o.rotation.y=Math.sin(c.t*1.1)*0.45; o.scale.y=1+Math.sin(c.t*4.4)*0.07; }},
   /* ------------------------------ the silly shelf (v1.20) */
   {id:"pizza",slot:"hat",name:"SLICE OF LIFE",price:100,note:"Always a hat. Occasionally a snack. Nobody checks which.",
     make(g){ part(g,"body",0,0.02,0,b=>{ b.add(cyl(0.5,0.5,0.07,3),"#f2b23a",0,0.02,0,{ry:HALF*0.0+Math.PI}); b.add(cyl(0.44,0.44,0.05,3),"#ffd45c",0,0.06,0.0,{ry:Math.PI});
@@ -7119,15 +7097,6 @@ const COSMETICS=[
   {id:"paws",slot:"feet",name:"MONSTER PAWS",price:120,note:"Not shoes. Never were. Stop asking.",
     make(g,s){ const P=["#8b4dff","#a978ff","#6a2fd0","#f4efe0","#ff8ab8"]; const shoe=part(g,"shoe",0,-0.05,-0.12,b=>b.mdl("cos_paw",P,0,0.05,0.12)); },
     tick(g,c){ const o=kid(g,"shoe"); o.rotation.x=-Math.max(0,c.a.sq.x)*0.5+Math.sin((c.walk||0)+c.side*HALF)*0.2*c.run-c.air*0.25; o.scale.y=1+c.pulse*0.06; }},
-  {id:"chicken",slot:"pal",name:"RUBBER CHICKEN",price:150,note:"Honks when it is scared. It is always scared.",
-    make(g){ part(g,"body",0,0,0,b=>{ b.add(sph(0.18,16,12),"#fff0b8",0,0,0,{sy:0.9,sz:1.1}); b.add(sph(0.08,10,8),"#fff0b8",0.0,-0.02,0.2,{sy:0.9,sz:1.5}); for (const s of [-1,1]) b.add(sph(0.1,10,8),"#ffe27a",s*0.17,0.0,0.02,{sx:0.35,sy:1.0,sz:0.9,rz:s*0.3});
-        b.add(cone(0.06,0.14,8),"#ff8a1f",0,0.15,-0.2,{rx:-HALF}); b.add(sph(0.045,8,6),"#e3173f",0,0.03,-0.17,{sy:1.6}); b.add(sph(0.03,6,4),"#140d22",0.05,0.2,-0.12); b.add(sph(0.03,6,4),"#140d22",-0.05,0.2,-0.12); b.add(sph(0.012,4,3),"#fff",0.056,0.21,-0.14,{glow:1});
-        b.add(sph(0.075,10,8),"#fff0b8",0,0.2,-0.1); for (const s of [-1,1]){ b.add(cyl(0.015,0.015,0.2,6),"#ff8a1f",s*0.07,-0.28,0.02); b.add(rbox(0.1,0.02,0.14,0.01),"#ff8a1f",s*0.07,-0.38,-0.03); } b.add(cone(0.06,0.14,6),"#ffe27a",0,0.12,0.23,{rx:0.9}); }); },
-    tick(g,c){ const o=kid(g,"body"); o.rotation.z=Math.sin(c.t*4.4)*0.25+c.a.leanS.x*0.4; o.rotation.x=Math.sin(c.t*3.1)*0.15+c.a.leanF.x*0.3; o.scale.set(1+c.pulse*0.1,1-c.pulse*0.08,1+c.pulse*0.1); }},
-  {id:"trex",slot:"pal",name:"TINY REX",price:280,note:"Tiny arms. Huge opinions. Roars on the beat.",
-    make(g){ const P=["#4fbf4a","#c9eb8a","#2f8a2a","#fffbea","#140d22","#f2e6c4","#b8324a","#ffffff","#ffffff"]; const bd=part(g,"body",0,0,0,b=>b.mdl("cos_trex",P)); part(bd,"jaw",0,0.17,-0.17,b=>b.mdl("cos_trexjaw",P)); },
-    tick(g,c){ const o=kid(g,"body"); o.rotation.z=Math.sin(c.t*3.2)*0.08; o.rotation.x=Math.sin(c.t*2.1)*0.05; o.position.y=Math.abs(Math.sin(c.t*4.2))*0.05; const j=kid(g,"jaw"); j.rotation.x=-(0.03+c.pulse*0.42); }},
-
 ];
 /* ---- win shows: the scene the winner's encore is staged in (all of them play to the same song; see winner.js) ---- */
 COSMETICS.push(
@@ -7190,25 +7159,17 @@ COSMETICS.push(
   {id:"flamekicks",slot:"feet",name:"FLAMING SNEAKS",price:170,note:"Not safe. Extremely fast. Probably.",
     make(g,s){ const P=["#f6f0e4","#e3173f","#ff8a1f","#ffffff","#e3173f","#17101f","#000000","#ff5a1f","#ffd23a"]; const shoe=part(g,"shoe",0,-0.05,-0.12,b=>b.mdl("cos_flame",P,0,0.05,0.12)); part(shoe,"fire",0,0.0,0.2,b=>b.mdl("cos_flamefire",P)); },
     tick(g,c){ const o=kid(g,"shoe"); o.rotation.x=-Math.max(0,c.a.sq.x)*0.5+Math.sin((c.walk||0)+c.side*HALF)*0.16*c.run-c.air*0.25; const f=kid(g,"fire"), k=0.75+Math.sin(c.t*22+c.side)*0.15+c.run*0.5; f.scale.set(1,k,k); }},
-  {id:"metronome",slot:"pal",name:"METRONOME",price:160,note:"Keeps perfect time. Judges yours.",
-    make(g){ part(g,"body",0,0,0,b=>{ b.add(cyl(0.05,0.17,0.46,4),"#7a4a1c",0,0,0,{ry:Math.PI/4}); b.add(rbox(0.12,0.04,0.12,0.015),"#3a2418",0,-0.24,0); b.add(sph(0.012,6,4),"#ffffff",0,0.04,-0.1,{glow:1}); });
-      part(g,"arm",0,-0.18,-0.07,b=>{ b.add(cyl(0.008,0.008,0.4,6),"#d9d3ee",0,0.2,0); b.add(rbox(0.07,0.05,0.04,0.015),"#ffe234",0,0.26,0); }); },
-    tick(g,c){ kid(g,"arm").rotation.z=Math.sin(c.t*5.2)*0.6; kid(g,"body").rotation.z=c.a.wobZ.x*0.3; }},
-  {id:"cassette",slot:"pal",name:"CASSETTE BUDDY",price:180,note:"Has to be rewound. Has feelings about it.",
-    make(g){ part(g,"body",0,0,0,b=>{ b.add(rbox(0.5,0.32,0.07,0.03),"#ff8a1f",0,0,0); b.add(rbox(0.38,0.13,0.01,0.01),"#f6f0e4",0,0.045,-0.04); b.add(rbox(0.28,0.07,0.012,0.01),"#17101f",0,-0.09,-0.04); b.add(sph(0.025,6,4),"#17101f",-0.2,0.13,-0.04); b.add(sph(0.025,6,4),"#17101f",0.2,0.13,-0.04); });
-      for (const [n,x] of [["r0",-0.1],["r1",0.1]]) part(g,n,x,0.045,-0.05,b=>{ b.add(cyl(0.05,0.05,0.012,14),"#17101f",0,0,0,{rx:HALF}); for (let i=0;i<3;i++){ const a=i*2.09; b.add(bx(0.012,0.012,0.014),"#f6f0e4",Math.cos(a)*0.03,Math.sin(a)*0.03,-0.01); } }); },
-    tick(g,c){ const w=c.dt*(3+c.pulse*10); for (const n of ["r0","r1"]) kid(g,n).rotation.z-=w; kid(g,"body").rotation.z=Math.sin(c.t*2.4)*0.1; }},
 );
 COSMETICS.push(...CAMOS);          // level rewards: gun camos (see camos.js)
 
 /* which finish each cosmetic wears */
 const COS_FIN={duck:"gloss",cone:"gloss",prop:"fabric",egg:"gloss",plunger:"gloss",halo:"gloss",sprout:"gloss",googly:"gloss",stache:"fabric",shades:"gloss",honker:"gloss",gum:"gloss",
-  cape:"fabric",wings:"wood",balloons:"gloss",toaster:"metal",bunny:"fabric",clownshoes:"gloss",skates:"gloss",boombox:"metal",rock:"stone",cloud:"fabric",ghost:"fabric",
+  cape:"fabric",wings:"wood",balloons:"gloss",toaster:"metal",bunny:"fabric",clownshoes:"gloss",skates:"gloss",
   pizza:"gloss",spaghetti:"gloss",fishbowl:"glass",nest:"wood",unibrow:"fabric",glasses3d:"gloss",tongue:"gloss",teeth:"gloss",turtle:"gloss",tp:"fabric",floatie:"gloss",flippers:"gloss",paws:"fabric",
-  chicken:"gloss",trex:"gloss",croissant:"fabric",bucket:"gloss",topspk:"metal",notecrown:"metal",eqvisor:"gloss",headsetmic:"metal",groucho:"fabric",guitar:"wood",spkpack:"metal",auxtail:"gloss",
-  boomboots:"gloss",flamekicks:"gloss",metronome:"wood",cassette:"gloss"};
+  croissant:"fabric",bucket:"gloss",topspk:"metal",notecrown:"metal",eqvisor:"gloss",headsetmic:"metal",groucho:"fabric",guitar:"wood",spkpack:"metal",auxtail:"gloss",
+  boomboots:"gloss",flamekicks:"gloss",};
 const COS=new Map(COSMETICS.map(c=>[c.id,c]));
-const COS_SLOTS=[["hat","HATS"],["face","FACE GEAR"],["back","BACKPACKS"],["feet","SHOES"],["pal","SIDEKICKS"],["win","VICTORY SHOWS"],["camo","GUN CAMOS"]];
+const COS_SLOTS=[["hat","HATS"],["face","FACE GEAR"],["back","BACKPACKS"],["feet","SHOES"],["win","VICTORY SHOWS"],["camo","GUN CAMOS"]];
 /* a player's outfit travels as a short string such as "duck,cape,bunny"; keep one known item per slot */
 function cleanFit(s){
   const by={}; for (const id of String(s||"").slice(0,120).split(",")){ const c=COS.get(id); if (c) by[c.slot]=id; }
@@ -7223,6 +7184,9 @@ function cosTemplate(c,side){
 /* hair stays on under a hat, and the hat rides up to sit on top of it (how far depends on the hairdo) */
 const HAIR_LIFT={mayo:0.15,gio:0.13,hvin:0.33,fantumm:0.27,nittari:0.21,mohawk:0,buns:0,homie:0.2,monsta:0.08,shock:0.02};
 const SK0=a=>SKINS[a.skin%SKINS.length];
+/* measured per-skin fit of hats and face gear (search against the standard heads' clip depth): skin id -> [faceForward, faceUp, faceScale, hatUp, hatForward, hatScale] */
+const HEADFIT={8:[0.10,0.02,0.95,0.11,0.06,0.95],9:[0.11,0,0.85,0.08,0.02,1],10:[0.09,0.1,0.95,-0.08,0.04,0.95],11:[0.2,0,0.8,0.12,0.1,0.9],12:[0.21,0.08,0.9,0.08,0.06,1],19:[0.27,0.04,0.78,0.18,0.1,0.9],20:[0.15,0.08,0.85,0.1,0.04,1],21:[0.12,0.06,0.85,0.13,0.02,1]};
+function headFit(a){ return HEADFIT[a.skin%SKINS.length]||null; }
 function hatLift(a){ const SK=SKINS[a.skin%SKINS.length]; return HAIR_LIFT[SK.custom&&!SK.std?SK.custom:SK.top]||0; }
 /* put an outfit on a character (or swap it) */
 function wear(a,fit){
@@ -7235,8 +7199,8 @@ function wear(a,fit){
     if (c.slot==="win") continue;                                    // win shows play at the end of a match, not on the body
     for (const side of c.slot==="feet"?[-1,1]:[0]){
       const node=cosTemplate(c,side).clone(true), holder=new THREE.Group(); holder.add(node);
-      if (c.slot==="hat"){ holder.position.set(0,0.775+hatLift(a),0); a.bones.head.add(holder); hasHat=true; }
-      else if (c.slot==="face"){ holder.position.set(0,0.355,-0.405); a.bones.head.add(holder); }
+      if (c.slot==="hat"){ const hf=headFit(a); holder.position.set(0,0.775+hatLift(a)+(hf?hf[3]:0),hf?-hf[4]:0); if (hf) holder.scale.setScalar(hf[5]); a.bones.head.add(holder); hasHat=true; }
+      else if (c.slot==="face"){ const hf=headFit(a); holder.position.set(0,0.355+(hf?hf[1]:0),-0.405-(hf?hf[0]:0)); if (hf) holder.scale.setScalar(hf[2]); a.bones.head.add(holder); }
       else if (c.slot==="back") a.bones.chest.add(holder);
       else if (c.slot==="feet") a.bones[side<0?"footL":"footR"].add(holder);
       else a.root.add(holder);
@@ -7252,9 +7216,6 @@ function tickOutfit(a,dt,info){
   if (!a.worn||!a.worn.length) return;
   const t=now();
   for (const w of a.worn){
-    if (w.c.slot==="pal"){                       // pals float by your right shoulder and lag behind a little
-      w.holder.position.set(0.95-a.leanS.x*0.35+Math.sin(t*1.3)*0.07, 2.05+Math.sin(t*2.6)*0.11-a.sq.x*0.3, 0.3+a.leanF.x*0.55+Math.cos(t*1.1)*0.07);
-    }
     if (w.c.tick) w.c.tick(w.node,{t,dt,a,side:w.side,run:info.run,air:info.air,spd:info.spd,walk:info.walk,pulse:info.pulse});
   }
 }
@@ -9089,6 +9050,9 @@ await bootStep(86,"SOUND CHECK");
 const booth=(()=>{
   const owned=new Set();
   try{ for (const id of JSON.parse(localStorage.getItem("bh_owned")||"[]")) if (COS.has(id)) owned.add(id); }catch(e){}
+  /* the sidekicks were removed from the game: anyone who owned one gets the tickets back, once */
+  try{ const GONE={boombox:300,rock:80,cloud:220,ghost:240,chicken:150,trex:280,metronome:160,cassette:180}, raw=JSON.parse(localStorage.getItem("bh_owned")||"[]"); let back=0; for (const id of raw) if (GONE[id]) back+=GONE[id];
+    if (back){ tickets+=back; localStorage.setItem("bh_owned",JSON.stringify(raw.filter(id=>!GONE[id]))); saveTokens(); } }catch(e){}
   for (const c of REWARDS) if (c.lvl<=level) owned.add(c.id);          // level rewards are yours as soon as you reach the level
   try{ myFit=cleanFit((localStorage.getItem("bh_fit")||"").split(",").filter(id=>owned.has(id)).join(",")); }catch(e){}
   const save=()=>{ try{ localStorage.setItem("bh_owned",JSON.stringify([...owned])); localStorage.setItem("bh_fit",myFit); }catch(e){} saveTokens(); };
@@ -9180,7 +9144,7 @@ const booth=(()=>{
   const at=new THREE.Vector3(), eye=new THREE.Vector3(), look_=new THREE.Vector3(), dir_=new THREE.Vector3();
   B.frame=(dt,hero)=>{
     B.k+=((B.open?1:0)-B.k)*(1-Math.exp(-9*dt));
-    const c=B.sel&&COS.get(B.sel), want=B.open?((c&&c.slot==="back"?Math.PI:c&&c.slot==="pal"?0.25:0)+B.spin):0;
+    const c=B.sel&&COS.get(B.sel), want=B.open?((c&&c.slot==="back"?Math.PI:0)+B.spin):0;
     let d=want-B.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); B.yaw+=d*(1-Math.exp(-8*dt));
     if (hero){ hero.root.visible=!(B.open&&B.mode==="camo"&&B.k>0.5); }
     if (B.showGun){ B.showGun.visible=B.open&&B.mode==="camo"&&B.k>0.5; if (B.showGun.visible){ B.showGun.position.set(0,heroFloor()+1.45+Math.sin(performance.now()/900)*0.04,0); B.showGun.rotation.y=Math.PI*0.5+B.spin+Math.sin(performance.now()/1700)*0.85; CAMO_T.value=performance.now()/1000; } }
@@ -12842,7 +12806,7 @@ const crateBase=rar=>COSMETICS.filter(c=>c.crate&&!c.foil&&c.rar===rar);
 /* cosmetics that can drop: every hat, face, back, feet, palette and win dance you can buy with tickets. Rarity follows price. */
 let _cosPool=null;
 function crCosPool(){ if (_cosPool) return _cosPool;
-  const L=COSMETICS.filter(c=>["hat","face","back","feet","pal","win"].includes(c.slot)&&c.price>0&&!c.lvl&&!c.crate&&!c.foil&&!c.mastery), srt=[...L].sort((a,b)=>b.price-a.price), rk=new Map(srt.map((c,i)=>[c.id,i/srt.length]));
+  const L=COSMETICS.filter(c=>["hat","face","back","feet","win"].includes(c.slot)&&c.price>0&&!c.lvl&&!c.crate&&!c.foil&&!c.mastery), srt=[...L].sort((a,b)=>b.price-a.price), rk=new Map(srt.map((c,i)=>[c.id,i/srt.length]));
   return _cosPool=L.map(c=>({c,rar:c.slot==="win"?0:rk.get(c.id)<0.1?0:rk.get(c.id)<0.3?1:rk.get(c.id)<0.62?2:3})); }
 const crCosRar=id=>{ const e=crCosPool().find(x=>x.c.id===id); return e?e.rar:3; };
 function crateRoll(kind){
@@ -14029,6 +13993,13 @@ function runQuit(){
   viewRig.visible=false; $("runHud").classList.add("hide"); $("runEnd").classList.add("hide"); $("leave").textContent="LEAVE MATCH";
   const u=comicMat.uniforms; u.speed.value=0; u.aberr.value=0; u.flash.value=0;
   showMenu("");
+}
+/* the run HUD speaks the controller's language while you are using one (set from the same check as the main game's ability labels) */
+let _rhHintKb="";
+function runPadLabels(pl){
+  const L=pl?["A","B","Y","X"]:["SPACE","SHIFT","Q","I"]; ["mvJump","mvDash","mvSlam","rhInspect"].forEach((id,i)=>{ const k=$(id)&&$(id).querySelector("kbd"); if (k) k.textContent=L[i]; });
+  const sp=$("rhHint")&&$("rhHint").querySelector("span"); if (!sp) return; if (!_rhHintKb) _rhHintKb=sp.innerHTML;
+  sp.innerHTML=pl?"Hold the <kbd>L-STICK</kbd> up to run, left and right to steer · <kbd>A</kbd> jump (twice for a double jump) · <kbd>B</kbd> dash · <kbd>Y</kbd> slam down · <kbd>RT</kbd> shoot · jump and steer toward a wall and gravity swings to it, so you can run wall to wall and across the ceiling · <kbd>X</kbd> inspect · <kbd>R3</kbd> changes view":_rhHintKb;
 }
 function runAct(k){
   if (paused||!RUN.on||RUN.done) return;
@@ -15398,7 +15369,7 @@ function frame(fixed){
     else if (slowTime>5&&opts.shadows!==false){ opts.shadows=false; applyShadows(); slowTime=0; syncSettingsUI(); padToast("TURNED SHADOWS OFF TO KEEP IT SMOOTH",2600); }
   }
   audio.update(dt); holdMouse(); pollPad(Math.min(dt,0.05)); tnUI(); zUpdate(dt);
-  { const pl=lastPadT>lastKbT&&!!activePad(); if (pl!==padLab){ padLab=pl; const lab=pl?["B","LT","Y"]:ABILITIES.map(a=>a[1]); document.querySelectorAll("#abils .abil kbd").forEach((k,i)=>{ k.textContent=lab[i]; }); } }
+  { const pl=lastPadT>lastKbT&&!!activePad(); if (pl!==padLab){ padLab=pl; const lab=pl?["B","LT","Y"]:ABILITIES.map(a=>a[1]); document.querySelectorAll("#abils .abil kbd").forEach((k,i)=>{ k.textContent=lab[i]; }); runPadLabels(pl); } }
   if (RUN.on){ runFrame(dt); return; }
   if (show){ updateShots(dt); updateFx(dt); if (net.mode) updateHud(dt); if (updateShow(dt)) return; }
   if (CUT.on&&cutFrame(dt)) return;
