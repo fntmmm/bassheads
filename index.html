@@ -1514,7 +1514,7 @@
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tRing"></div><div id="tFlash"></div>
 <button id="tPlay" type="button">PLAY</button>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.21 · DEC 19 2026 03:35</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.22 · DEC 19 2026 05:00</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1869,7 +1869,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v2.21 · DEC 19 2026 03:35</div>
+  <div id="ver">v2.22 · DEC 19 2026 05:00</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -13464,8 +13464,8 @@ function runStep(dt,I){
      sideways: then it swings toward whichever wall you are heading for, so you can go wall to wall */
   let dphi=0;
   if (ground){ if (gx||gy) dphi=clamp(Math.atan2(-gx,gy),-9*dt,9*dt); P.turn=0; }
-  else { const c0=Math.cos(P.phi), s0=Math.sin(P.phi), wxp=px*c0-py*s0, wyp=px*s0+py*c0, a=angNorm(Math.atan2(wxp,-wyp)+((wxp*wxp+wyp*wyp>(RTB.R+0.9)*(RTB.R+0.9))?Math.PI:0)-P.phi);
-    if (Math.abs(I.mx)>0.15) P.turn=0.28; else P.turn=Math.max(0,P.turn-dt);
+  else { const c0=Math.cos(P.phi), s0=Math.sin(P.phi), wxp=px*c0-py*s0, wyp=px*s0+py*c0, a=angNorm(Math.atan2(wxp,-wyp)-P.phi), outside=wxp*wxp+wyp*wyp>(RTB.R+0.9)*(RTB.R+0.9);
+    if (Math.abs(I.mx)>0.15&&!outside) P.turn=0.28; else P.turn=outside?0:Math.max(0,P.turn-dt);
     if (P.turn>0&&Math.abs(a)>0.02&&wxp*wxp+wyp*wyp>7) dphi=clamp(a,-6*dt,6*dt); }
   if (touch){ if (touch.kind==="boost"){ const cur=-P.mz; if (cur<14) P.mz-=(14-cur)*Math.min(1,dt*12); if (!touch.hot||t-touch.hot>0.5){ touch.hot=t; RUN.ev.push(["boost"]); } }
     if (touch.kind==="pad"&&P.vy<=0.01){ P.vy=11; P.mz-=12; P.ground=false; P.jumps=1; P.coyote=0; P.buf=0; RUN.ev.push(["pad"]); } }
@@ -13482,7 +13482,8 @@ function runDanger(t,dt){
   const P=RP, r=Math.hypot(P.x,P.y-RTB.Yc);
   /* the outside of the tube is walkable too: you only fall into the void when you are well clear of it and dropping, not just because you are outside */
   if (r>RTB.R+22) return "void";
-  if (r>RTB.R+1.5&&!P.ground&&P.vy<-9){ P.outT=(P.outT||0)+dt; if (P.outT>0.55) return "void"; } else if (P.ground||r<=RTB.R+1.5) P.outT=0;
+  /* outside: gravity stays with the side you were on (no swinging round the tube in mid-air), and you only get a short hang time out there */
+  if (r>RTB.R+1.5&&!P.ground){ P.outT=(P.outT||0)+dt; if (P.outT>2.4||(P.vy<-9&&P.outT>0.9&&r>RTB.R+6)) return "void"; } else if (P.ground||r<=RTB.R+1.5) P.outT=0;
   for (const w of RL.PW){ if (!w.alive||Math.abs(w.z-P.z)>3) continue; const ux=-Math.sin(P.phi), uy=Math.cos(P.phi);
     if (Math.hypot(P.x+ux*1.0-w.x,P.y+uy*1.0-w.y,P.z-w.z)<1.7){ w.alive=false; if (w.kind==="speed") P.sp=12; else P.lj=12; RUN.ev.push(["pw",w.kind,w.x,w.y,w.z]); } }
   for (const m of RL.MN){ if (!m.alive||Math.abs(m.z-P.z)>3) continue; const ux=-Math.sin(P.phi), uy=Math.cos(P.phi);
@@ -13633,9 +13634,29 @@ function runHullAttrs(g,hx,hy,hz,seed){
   g.setAttribute("aHalf",new THREE.BufferAttribute(half,3)); g.setAttribute("aSeed",new THREE.BufferAttribute(sd,1));
   return g;
 }
+const _hullTpl=new Map();
+/* all the tiles of one look in a chunk, written straight into one geometry: each tile's rounded box is turned by its angle and moved into place,
+   with the same per-vertex attributes runHullAttrs adds (local position and normal, half size, seed). Much cheaper than a geometry per tile. */
+function runHullBatch(list){
+  const tpl=b=>{ const W=b.hx*2, H=b.hy*2, D=b.hz*2, r=Math.min(0.14,b.hy*0.42,b.hx*0.42,b.hz*0.42), k=W.toFixed(3)+"|"+H.toFixed(3)+"|"+D.toFixed(3)+"|"+r.toFixed(3);
+    let tp=_hullTpl.get(k); if (!tp){ tp=new RoundedBoxGeometry(W,H,D,1,r); if (tp.index) tp=tp.toNonIndexed(); _hullTpl.set(k,tp); } return tp; };
+  let N=0; const tps=list.map(b=>{ const t=tpl(b); N+=t.attributes.position.count; return t; });
+  const pos=new Float32Array(N*3), nor=new Float32Array(N*3), loc=new Float32Array(N*3), ln=new Float32Array(N*3), half=new Float32Array(N*3), sd=new Float32Array(N);
+  let o=0;
+  for (let j=0;j<list.length;j++){ const b=list[j], tp=tps[j], P=tp.attributes.position.array, Q=tp.attributes.normal.array, n=tp.attributes.position.count, c=Math.cos(b.rz||0), s=Math.sin(b.rz||0), seed=(b.id*0.6180339)%1;
+    loc.set(P,o*3); ln.set(Q,o*3);
+    for (let i=0;i<n;i++){ const a=i*3, w=(o+i)*3, x=P[a], y=P[a+1], nx=Q[a], ny=Q[a+1];
+      pos[w]=x*c-y*s+b.x; pos[w+1]=x*s+y*c+b.y; pos[w+2]=P[a+2]+b.z; nor[w]=nx*c-ny*s; nor[w+1]=nx*s+ny*c; nor[w+2]=Q[a+2];
+      half[w]=b.hx; half[w+1]=b.hy; half[w+2]=b.hz; sd[o+i]=seed; }
+    o+=n; }
+  const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(pos,3)); g.setAttribute("normal",new THREE.BufferAttribute(nor,3));
+  g.setAttribute("aLoc",new THREE.BufferAttribute(loc,3)); g.setAttribute("aLN",new THREE.BufferAttribute(ln,3)); g.setAttribute("aHalf",new THREE.BufferAttribute(half,3)); g.setAttribute("aSeed",new THREE.BufferAttribute(sd,1));
+  g.computeBoundingSphere(); return g; }
 function runHullGeo(b){
   const W=b.hx*2, H=b.hy*2, D=b.hz*2, r=Math.min(0.14,b.hy*0.42,b.hx*0.42,b.hz*0.42);
-  return runHullAttrs(new RoundedBoxGeometry(W,H,D,1,r),b.hx,b.hy,b.hz,(b.id*0.6180339)%1);
+  /* every tile is the same size, so the rounded box is built once and copied */
+  const k=W.toFixed(3)+"|"+H.toFixed(3)+"|"+D.toFixed(3)+"|"+r.toFixed(3); let tp=_hullTpl.get(k); if (!tp){ tp=new RoundedBoxGeometry(W,H,D,1,r); _hullTpl.set(k,tp); }
+  return runHullAttrs(tp.clone(),b.hx,b.hy,b.hz,(b.id*0.6180339)%1);
 }
 /* a rock: flat on top where you land (matching its box), a jagged asteroid hanging underneath */
 function runRockGeo(b){
@@ -13849,13 +13870,19 @@ function runPwIcon(kind){ if (_pwIcons[kind]) return _pwIcons[kind]; const cv=do
   else { c.lineWidth=26; c.strokeStyle="#0b0612"; draw(); c.stroke(); c.lineWidth=12; c.strokeStyle=col; draw(); c.stroke(); }
   const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; return (_pwIcons[kind]=tex); }
 let _pwGeo=null;
-function runPwMesh(kind,mats){ const col=kind==="speed"?"#ffe234":"#4dff9a"; _pwGeo=_pwGeo||{ball:new THREE.SphereGeometry(0.52,20,14),ink:new THREE.SphereGeometry(0.6,16,12),ring:new THREE.TorusGeometry(0.78,0.045,8,32),ringInk:new THREE.TorusGeometry(0.78,0.085,6,32),inkM:new THREE.MeshBasicMaterial({color:"#0b0612",side:THREE.BackSide})};
+function runPwMesh(kind,mats){ const col=kind==="speed"?"#ffe234":"#4dff9a"; if (!_pwGeo){ _pwGeo={ball:new THREE.SphereGeometry(0.52,20,14),ink:new THREE.SphereGeometry(0.6,16,12),ring:new THREE.TorusGeometry(0.78,0.045,8,32),ringInk:new THREE.TorusGeometry(0.78,0.085,6,32),inkM:new THREE.MeshBasicMaterial({color:"#0b0612",side:THREE.BackSide})}; for (const k of ["ball","ink","ring","ringInk"]) _pwGeo[k].userData.shared=true; }
   const pg=new THREE.Group(), glass=new THREE.MeshBasicMaterial({color:glowColor(col,1.1),transparent:true,opacity:0.32,depthWrite:false}), rm=new THREE.MeshToonMaterial({gradientMap:grad,color:col,emissive:new THREE.Color(col),emissiveIntensity:0.7}); mats.push(glass,rm);
   pg.add(new THREE.Mesh(_pwGeo.ball,glass),new THREE.Mesh(_pwGeo.ink,_pwGeo.inkM));
   const rings=new THREE.Group(); pg.add(rings); for (const rx of [0,Math.PI/2.4]){ const a=new THREE.Mesh(_pwGeo.ring,rm), b=new THREE.Mesh(_pwGeo.ringInk,_pwGeo.inkM); a.rotation.x=b.rotation.x=rx; rings.add(a,b); }
   const icon=new THREE.Sprite(new THREE.SpriteMaterial({map:runPwIcon(kind),transparent:true,depthWrite:false})); icon.scale.setScalar(0.78); pg.add(icon); mats.push(icon.material);
   const halo=new THREE.Sprite(spriteMat(glowTex,glowColor(col,1.3),true)); mats.push(halo.material); halo.scale.setScalar(3.4); pg.add(halo);
   pg.userData={rings,halo,icon}; return pg; }
+/* gate parts are the same for every gate: built once and shared */
+let _gateGeo=null;
+function runGateGeo(){ if (_gateGeo) return _gateGeo; const R=RTB.R, strips=[], sg=new THREE.BoxGeometry(RTB.TW*0.88,0.07,1.4);
+  for (let k=0;k<8;k++){ const a=k*Math.PI/4; for (const dz of [-4.8,0,4.8]){ const q=sg.clone(); _e3.set(0,0,a,"XYZ"); _rq.setFromEuler(_e3); _rmat.compose(_rv.set(Math.sin(a)*(R+0.03),-Math.cos(a)*(R+0.03),dz),_rq,_rs); q.applyMatrix4(_rmat); strips.push(q); } }
+  _gateGeo={t1:new THREE.TorusGeometry(R+1.0,0.34,10,64),t2:new THREE.TorusGeometry(R+1.0,0.52,10,64),t3:new THREE.TorusGeometry(R-0.05,0.1,8,64),bolt:new THREE.BoxGeometry(1.1,1.1,2.6),veil:new THREE.PlaneGeometry((R+2)*2,(R+2)*2),strips:mergeGeometries(strips,false)};
+  strips.forEach(q=>q.dispose()); sg.dispose(); for (const k in _gateGeo) _gateGeo[k].userData.shared=true; return _gateGeo; }
 let _mineParts=null;
 function runMineParts(){ if (_mineParts) return _mineParts;
   const T=new THREE.Object3D(), put=(geo,x,y,z,rot)=>{ const g=geo.clone(); T.position.set(x,y,z); T.rotation.set(...(rot||[0,0,0])); T.scale.set(1,1,1); T.updateMatrix(); g.applyMatrix4(T.matrix); return g; };
@@ -13869,7 +13896,7 @@ function runMineParts(){ if (_mineParts) return _mineParts;
   for (const rx of [Math.PI/2,0.4]){ const q=new THREE.Euler(rx,0,0), m=new THREE.Matrix4().makeRotationFromEuler(q);
     const t1=strip(new THREE.TorusGeometry(0.66,0.055,8,28)); t1.applyMatrix4(m); band.push(t1); const t2=strip(new THREE.TorusGeometry(0.66,0.095,6,28)); t2.applyMatrix4(m); bandInk.push(t2);
     for (let k=0;k<6;k++){ const a=k/6*Math.PI*2, b=strip(new THREE.BoxGeometry(0.1,0.1,0.1)); b.applyMatrix4(new THREE.Matrix4().makeRotationZ(a).setPosition(Math.cos(a)*0.66,Math.sin(a)*0.66,0)); b.applyMatrix4(m); band.push(b); } }
-  const mg=a=>mergeGeometries(a,false);
+  const mg=a=>{ const g=mergeGeometries(a,false); g.userData.shared=true; return g; };
   _mineParts={shell:mg(shell),ink:mg(ink),glow:mg(glow),band:mg(band),bandInk:mg(bandInk),
     shellM:new THREE.MeshToonMaterial({gradientMap:grad,color:"#34203c",emissive:new THREE.Color("#2a0a30"),emissiveIntensity:0.35}),
     bandM:new THREE.MeshToonMaterial({gradientMap:grad,color:"#ffcf2e",emissive:new THREE.Color("#ff9a1a"),emissiveIntensity:0.3}),
@@ -13888,9 +13915,8 @@ function runChunkMesh(c){
     if (b.kind==="crys"){ const m=new THREE.Mesh(crGeo,new THREE.MeshToonMaterial({gradientMap:grad,color:"#59e8ff",emissive:new THREE.Color("#59e8ff"),emissiveIntensity:0.55,transparent:true,opacity:0.6,depthWrite:false}));
       m.scale.set(b.hx*2,b.hy*2,b.hz*2); m.position.set(b.x,b.y,b.z); m.rotation.z=b.rz; const lm=new THREE.LineBasicMaterial({color:glowColor("#ffffff",1.6)}); m.add(new THREE.LineSegments(crEdge,lm)); mats.push(m.material,lm); m.userData={b,flash:0}; b.mesh=m; m.visible=b.alive; g.add(m); crys.push(m); continue; }
     const kind=b.kind==="tile"?"plat":b.kind, key=kind+"|"+(b.sec%RUN_COL.length);
-    const geo=runHullGeo(b); _e3.set(0,0,b.rz,"XYZ"); _rq.setFromEuler(_e3); _rmat.compose(_rv.set(b.x,b.y,b.z),_rq,_rs); geo.applyMatrix4(_rmat);
-    (buckets[key]||(buckets[key]={kind,sec:b.sec%RUN_COL.length,geos:[]})).geos.push(geo); }
-  for (const k in buckets){ const B=buckets[k], m=new THREE.Mesh(mergeGeometries(B.geos,false),runHullMat(B.kind,B.sec)); B.geos.forEach(q=>q.dispose()); m.matrixAutoUpdate=false; m.updateMatrix(); g.add(m); }
+    (buckets[key]||(buckets[key]={kind,sec:b.sec%RUN_COL.length,list:[]})).list.push(b); }
+  for (const k in buckets){ const B=buckets[k], m=new THREE.Mesh(runHullBatch(B.list),runHullMat(B.kind,B.sec)); m.matrixAutoUpdate=false; m.updateMatrix(); g.add(m); }
   for (const n of o.MN){ const mg=new THREE.Group(); mg.position.set(n.x,n.y,n.z);
     /* a spiked naval mine: dark shell with an ink outline, hazard bands that spin the other way, blinking red lights, glowing spike tips and a sparking fuse (shared parts, so each mine is only a few draws) */
     const MG=runMineParts(), mat=new THREE.MeshToonMaterial({gradientMap:grad,color:"#ff3a2a",emissive:new THREE.Color("#ff2a2a"),emissiveIntensity:0.6}); mats.push(mat);
@@ -13899,7 +13925,7 @@ function runChunkMesh(c){
     const rings=new THREE.Group(); mg.add(rings); rings.add(new THREE.Mesh(MG.band,MG.bandM),new THREE.Mesh(MG.bandInk,MG.inkM));
     const band=MG.bandM;
     /* the fuse on top, with a spark */
-    const fuse=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.07,0.34,6),band); fuse.position.set(0,0.78,0); mg.add(fuse);
+    const fuse=new THREE.Mesh(MG.fuse||(MG.fuse=Object.assign(new THREE.CylinderGeometry(0.05,0.07,0.34,6),{userData:{shared:true}})),band); fuse.position.set(0,0.78,0); mg.add(fuse);
     const spark=new THREE.Sprite(spriteMat(glowTex,glowColor("#ffe27a",1.6),true)); mats.push(spark.material); spark.scale.setScalar(0.7); spark.position.set(0,1.02,0); mg.add(spark);
     const halo=new THREE.Sprite(spriteMat(glowTex,glowColor("#ff2a2a",1.4),true)); mats.push(halo.material); halo.scale.setScalar(3.1); mg.add(halo);
     mg.userData={n,mat,halo,body,rings,spark}; n.g=mg; mg.visible=n.alive; g.add(mg); mines.push(mg); }
@@ -13908,19 +13934,19 @@ function runChunkMesh(c){
   const gates=[];
   for (const gt of o.GT){ if (gt.z>-40) continue; const col=RUN_COL[gt.sec%RUN_COL.length][1], R=RTB.R, gg=new THREE.Group(); gg.position.set(0,RTB.Yc,gt.z);
     const cm=new THREE.MeshBasicMaterial({color:glowColor(col,2.4),fog:false}), wm=new THREE.MeshBasicMaterial({color:"#ffffff",fog:false}), im=new THREE.MeshBasicMaterial({color:"#0d0718",side:THREE.BackSide,fog:false}); mats.push(cm,wm,im);
-    gg.add(new THREE.Mesh(new THREE.TorusGeometry(R+1.0,0.34,10,64),cm)); gg.add(new THREE.Mesh(new THREE.TorusGeometry(R+1.0,0.52,10,64),im));
-    gg.add(new THREE.Mesh(new THREE.TorusGeometry(R-0.05,0.1,8,64),wm));
-    const bolt=new THREE.BoxGeometry(1.1,1.1,2.6);
+    const GG=runGateGeo(); gg.add(new THREE.Mesh(GG.t1,cm)); gg.add(new THREE.Mesh(GG.t2,im));
+    gg.add(new THREE.Mesh(GG.t3,wm));
+    const bolt=GG.bolt;
     for (let k=0;k<8;k++){ const a=(k+0.5)*Math.PI/4, bx=Math.sin(a)*(R+1.0), by=-Math.cos(a)*(R+1.0); for (const [mm,sc] of [[cm,1],[im,1.28]]){ const m=new THREE.Mesh(bolt,mm); m.position.set(bx,by,0); m.rotation.z=a; m.scale.setScalar(sc); gg.add(m); } }
-    const veil=new THREE.Mesh(new THREE.PlaneGeometry((R+2)*2,(R+2)*2),new THREE.MeshBasicMaterial({map:runVeilTex(col),transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false})); mats.push(veil.material); gg.add(veil);
-    { const strips=[], sg=new THREE.BoxGeometry(RTB.TW*0.88,0.07,1.4); for (let k=0;k<8;k++){ const a=k*Math.PI/4; for (const dz of [-4.8,0,4.8]){ const q=sg.clone(); _e3.set(0,0,a,"XYZ"); _rq.setFromEuler(_e3); _rmat.compose(_rv.set(Math.sin(a)*(R+0.03),-Math.cos(a)*(R+0.03),dz),_rq,_rs); q.applyMatrix4(_rmat); strips.push(q); } }
-      const sm=new THREE.Mesh(mergeGeometries(strips,false),cm); strips.forEach(q=>q.dispose()); sg.dispose(); gg.add(sm); }
+    const veil=new THREE.Mesh(GG.veil,new THREE.MeshBasicMaterial({map:runVeilTex(col),transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false})); mats.push(veil.material); gg.add(veil);
+    gg.add(new THREE.Mesh(GG.strips,cm));
     const sign=new THREE.Sprite(spriteMat(runSignTex(gt.sec,RUN_SECNAME(gt.sec),col),"#ffffff",false)); sign.position.set(0,1.8,0); sign.scale.set(14,4.4,1); sign.renderOrder=20; mats.push(sign.material); if (sign.material.map) mats.push(sign.material.map); gg.add(sign);
     g.add(gg); gates.push({g:gg,sign,veil}); }
   RV.g.add(g); RV.chunks.set(c,{g,crys,mines,mats,gates,pws});
 }
 function runChunkFree(c){ const o=RV.chunks.get(c); if (!o) return; RV.chunks.delete(c); RV.g.remove(o.g);
-  o.g.traverse(q=>{ if ((q.isMesh||q.isLineSegments)&&q.geometry!==crGeo&&q.geometry!==spikeGeo&&q.geometry!==crEdge) q.geometry.dispose(); });
+  o.g.traverse(q=>{ if ((q.isMesh||q.isLineSegments)&&q.geometry!==crGeo&&q.geometry!==spikeGeo&&q.geometry!==crEdge&&!q.geometry.userData.shared) q.geometry.dispose(); });
+  for (const gt of o.gates||[]) if (gt.sign.material.map) gt.sign.material.map.dispose();
   for (const m of o.mats) m.dispose(); }
 function runSyncChunks(){
   while (RL.removed.length) runChunkFree(RL.removed.shift());
@@ -14111,17 +14137,22 @@ function runInspect(){
   if (RV.fp){ inspT=INSP_D; vReload=0; audio.play("ui_click",{rate:0.62,gain:0.45,ui:true}); setTimeout(()=>{ if (inspT>0) audio.play("ui_click",{rate:0.8,gain:0.35,ui:true}); },INSP_D*480); }
   else { RV.insp=RV.inspD=1.7; audio.play("ui_click",{rate:0.62,gain:0.45,ui:true}); setTimeout(()=>{ if (RV.insp>0) audio.play("ui_click",{rate:0.95,gain:0.4,ui:true}); },900); }
 }
+/* HUD writes only touch the page when a value actually changes, so the browser isn't re-laying out the HUD every frame */
+const _hc=new Map();
+function hT(id,v){ v=String(v); if (_hc.get(id)!==v){ _hc.set(id,v); $(id).textContent=v; } }
+function hS(id,p,v,el){ const k=id+"|"+p; if (_hc.get(k)!==v){ _hc.set(k,v); const e=el||$(id); if (p[0]==="-") e.style.setProperty(p,v); else e.style[p]=v; } }
+function hC(id,c,on,el){ const k=id+"|."+c; on=!!on; if (_hc.get(k)!==on){ _hc.set(k,on); (el||$(id)).classList.toggle(c,on); } }
 function runHud(dt){
   runWrong(dt); runMedalTick(dt);
-  $("rhTime").textContent=Math.floor(RUN.dist).toLocaleString("en-US")+" M"; $("rhClock").textContent=runFmt(RUN.t);
-  { const P=RP, sp=Math.round(Math.abs(P.vz||0)); $("rhSpd").textContent=sp;
-    for (const [id,tid,v] of [["pwSp","pwSpT",P.sp||0],["pwLj","pwLjT",P.lj||0]]){ const el=$(id); el.classList.toggle("on",v>0); if (v>0){ el.style.setProperty("--f",(v/12).toFixed(3)); el.classList.toggle("low",v<3); $(tid).textContent=Math.ceil(v)+"s"; } }
-    const dc=clamp(1-(RUN.simT-P.dashAtS)/RK.dashCd,0,1), sc=P.slamming?1:clamp(1-(RUN.simT-P.slamAtS)/RK.slamCd,0,1);
-    $("mvDashCd").style.background=sweepCss(dc); $("mvSlamCd").style.background=sweepCss(sc); $("mvSlam").classList.toggle("ready",sc<=0&&!P.ground);
-    if (isTouch){ touchEls.dash.querySelector(".cd").style.background=sweepCss(dc); touchEls.drop.querySelector(".cd").style.background=sweepCss(sc); touchEls.drop.classList.toggle("ready",sc<=0&&!P.ground); } }
-  const f=RUN.fade>0?(RUN.fade<1?RUN.fade:Math.max(0,2-RUN.fade)):0; $("rhFade").style.opacity=f.toFixed(3);
-  RV.hintT=Math.max(0,RV.hintT-dt); $("rhHint").classList.toggle("on",RV.hintT>0&&!paused);
-  $("rhCross").classList.toggle("hide",RUN.done);
+  hT("rhTime",Math.floor(RUN.dist).toLocaleString("en-US")+" M"); hT("rhClock",runFmt(RUN.t));
+  { const P=RP, sp=Math.round(Math.abs(P.vz||0)); hT("rhSpd",sp);
+    for (const [id,tid,v] of [["pwSp","pwSpT",P.sp||0],["pwLj","pwLjT",P.lj||0]]){ hC(id,"on",v>0); if (v>0){ hS(id,"--f",(v/12).toFixed(2)); hC(id,"low",v<3); hT(tid,Math.ceil(v)+"s"); } }
+    const dc=clamp(1-(RUN.simT-P.dashAtS)/RK.dashCd,0,1), sc=P.slamming?1:clamp(1-(RUN.simT-P.slamAtS)/RK.slamCd,0,1), dq=Math.round(dc*60)/60, sq=Math.round(sc*60)/60;
+    hS("mvDashCd","background",sweepCss(dq)); hS("mvSlamCd","background",sweepCss(sq)); hC("mvSlam","ready",sc<=0&&!P.ground);
+    if (isTouch){ hS("tDashCd","background",sweepCss(dq),touchEls.dash.querySelector(".cd")); hS("tDropCd","background",sweepCss(sq),touchEls.drop.querySelector(".cd")); hC("tDrop","ready",sc<=0&&!P.ground,touchEls.drop); } }
+  const f=RUN.fade>0?(RUN.fade<1?RUN.fade:Math.max(0,2-RUN.fade)):0; hS("rhFade","opacity",f.toFixed(2));
+  RV.hintT=Math.max(0,RV.hintT-dt); hC("rhHint","on",RV.hintT>0&&!paused);
+  hC("rhCross","hide",RUN.done);
 }
 /* ---------------- the camera: third person behind your runner (or first person), turned with gravity ---------------- */
 function runCamera(dt,mx,mz){
@@ -14171,7 +14202,7 @@ function runCamera(dt,mx,mz){
   inspT=Math.max(0,inspT-dt);
 }
 /* crosshair kick: a damped spring, so the ring pops open when you fire, overshoots a little and settles (shared with the main game) */
-function xhSpring(el,S,target,dt){ if (!el) return; dt=Math.min(dt,0.033); S.v+=((target-S.x)*300-S.v*17)*dt; S.x+=S.v*dt; if (Math.abs(S.x-target)<0.002&&Math.abs(S.v)<0.02){ S.x=target; S.v=0; } el.style.setProperty("--sp",S.x.toFixed(3)); }
+function xhSpring(el,S,target,dt){ if (!el) return; dt=Math.min(dt,0.033); S.v+=((target-S.x)*300-S.v*17)*dt; S.x+=S.v*dt; if (Math.abs(S.x-target)<0.002&&Math.abs(S.v)<0.02){ S.x=target; S.v=0; } const v=S.x.toFixed(3); if (S.last!==v){ S.last=v; el.style.setProperty("--sp",v); } }
 const XHS={x:0,v:0}, XHM={x:0,v:0};
 /* ---------------- moving things, glows, your runner and the ghost ---------------- */
 function runVisuals(dt,t){
@@ -14208,7 +14239,7 @@ function runVisuals(dt,t){
       /* the avatar eases its spin by 1-flip^2, so feed it the root that makes the turn even; it ticks flip down by dt*2.3 before drawing */
       p.fdir=fl.on?(fl.d||1):0; p.flip=fl.on&&fl.u>0?Math.min(1,Math.sqrt(Math.max(0,1-fl.u))+dt*2.3):0; }
     a.root.visible=!RV.fp&&(!P.dead||!!RV.vf)&&!(RUN.fade>0&&RUN.fade<1&&!RV.vf);
-    if (a.root.visible||!RV.fp){ setDetail(a,{x:P.x,z:P.z}); wear(a,myFit); animate(a,p,dt,RV.beat); tickOutfit(a,dt,{spd:p.spd||0,walk:p.walk||0,air:p.air||0,run:p.ground?Math.min(1,(p.spd||0)/6):0,pulse:RV.beat}); } }
+    if (a.root.visible||!RV.fp){ setDetail(a,{x:camera.position.x,z:camera.position.z});   /* your own runner is always right in front of the camera: keep it at full detail (no LOD swaps) */ wear(a,myFit); animate(a,p,dt,RV.beat); tickOutfit(a,dt,{spd:p.spd||0,walk:p.walk||0,air:p.air||0,run:p.ground?Math.min(1,(p.spd||0)/6):0,pulse:RV.beat}); } }
   updateTracers(dt); updateFx(dt);
   /* the ghost of your record run */
   const G=RUN.ghost; if (G&&RUN.started&&!RUN.done&&RV.ghost){ const f=RUN.t*10, i=Math.floor(f)*3; if (i+5<G.length){ const k=f-Math.floor(f); RV.ghost.visible=true; const gx=G[i]+(G[i+3]-G[i])*k, gy=G[i+1]+(G[i+4]-G[i+1])*k, gz=G[i+2]+(G[i+5]-G[i+2])*k, ga=Math.atan2(gx,-(gy-RTB.Yc));
@@ -14312,7 +14343,7 @@ function act(k){
   else if (k==="drop"&&p.drop<100) return;
   inp[k]++; sendInput();
 }
-function fireDown(){ inspT=0; if (RUN.on){ if (!paused&&!RUN.done) RUN.fire=true; return; } if (paused||!net.mode) return; triggerHeld=true; inp.fire=true; inp.click++; updateAim(); sendInput(); }
+function fireDown(){ inspT=0; if (RUN.on){ triggerHeld=true; if (!paused&&!RUN.done) RUN.fire=true; return; } if (paused||!net.mode) return; triggerHeld=true; inp.fire=true; inp.click++; updateAim(); sendInput(); }
 function fireUp(){ RUN.fire=false; triggerHeld=false; inp.fire=false; sendInput(); }
 
 addEventListener("keydown",e=>{
