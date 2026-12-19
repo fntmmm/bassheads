@@ -1521,7 +1521,7 @@
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tRing"></div><div id="tFlash"></div>
 <button id="tPlay" type="button">PLAY</button>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.25 · DEC 19 2026 14:55</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.26 · DEC 19 2026 15:21</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1876,7 +1876,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v2.25 · DEC 19 2026 14:55</div>
+  <div id="ver">v2.26 · DEC 19 2026 15:21</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -13454,7 +13454,7 @@ function runStep(dt,I){
   P.vy-=RK.g*(P.slamming?1:gm)*dt; if (!P.slamming&&P.vy<-RK.fall) P.vy+=(-RK.fall-P.vy)*Math.min(1,dt*6);
   let vx=wx+P.kx+P.mx, vz=wz+P.kz+P.mz, vy=P.vy;
   const n=Math.max(1,Math.ceil(Math.hypot(vx,vy,vz)*dt/0.16));
-  let ground=false, gx=0, gy=0, touch=null;
+  let ground=false, gx=0, gy=0, touch=null, snapOut=false, sox=0, soy=0; const rr0=Math.hypot(P.x,P.y-Yc);
   for (let st=0;st<n;st++){
     px+=vx*dt/n; py+=vy*dt/n; pz+=vz*dt/n;
     for (let it=0;it<3;it++){ let any=false;
@@ -13462,6 +13462,7 @@ function runStep(dt,I){
           if (!sphereBox(px,py+hy,pz,RK.r,f)) continue; const {nx,ny,nz,d}=_cp; any=true;
           px+=nx*d; py+=ny*d; pz+=nz*d;
           if (ny>0.55){ ground=true; { const sg=(nx*f.ay[0]+ny*f.ay[1])>=0?1:-1; gx+=sg*f.ay[0]; gy+=sg*f.ay[1]; } if (vy<0) vy=0; if (f.kind==="boost"||f.kind==="pad") touch=f.b; }
+          else if (rr0>RTB.R+0.2&&f.b.tk!==undefined&&(nx*f.ay[0]+ny*f.ay[1])<-0.7){ snapOut=true; sox-=f.ay[0]; soy-=f.ay[1]; if (vy>0) vy=0; }   /* touching the outside of the hull with your head or your side: that face becomes the floor */
           else if (ny<-0.5){ if (vy>0){ if (vy>3&&P.bonkT<=0){ P.bonkT=0.25; RUN.ev.push(["bonk",P.x,P.y,P.z,vy]); } vy=-vy*0.5; } }
           else { const hl=Math.hypot(nx,nz)||1, hx=nx/hl, hz=nz/hl; { const vn=vx*hx+vz*hz; if (vn<-5&&P.bonkT<=0){ P.bonkT=0.25; P.kx+=hx*-vn*0.7; P.kz+=hz*-vn*0.7; RUN.ev.push(["bonk",P.x,P.y,P.z,-vn]); } } for (const k of [["kx","kz"],["mx","mz"]]){ const e=P[k[0]]*hx+P[k[1]]*hz; if (e<0){ P[k[0]]-=e*hx; P[k[1]]-=e*hz; } } vx=wx+P.kx+P.mx; vz=wz+P.kz+P.mz; } } }
       if (!any) break; } }
@@ -13481,7 +13482,8 @@ function runStep(dt,I){
   /* the outside: once you are out of the tube with "up" pointing away from it (you came out against gravity) and there is hull
      under you, gravity locks onto the hull like a little planet: it follows you round the tube so you can strafe wall to wall out there,
      and it lets go a moment after you leave the hull (so there is no floating about up there) */
-  if (ground){ if (gx||gy) dphi=clamp(Math.atan2(-gx,gy),-(P.grip>0?12:9)*dt,(P.grip>0?12:9)*dt); P.turn=0; P.grip=(rr>RTB.R+0.25&&upOut>0.3)?0.5:0; }
+  if (!ground&&snapOut){ P.grip=0.5; P.turn=0; dphi=clamp(Math.atan2(-sox,soy),-26*dt,26*dt); }
+  else if (ground){ if (gx||gy) dphi=clamp(Math.atan2(-gx,gy),-(P.grip>0?12:9)*dt,(P.grip>0?12:9)*dt); P.turn=0; P.grip=(rr>RTB.R+0.25&&upOut>0.3)?0.5:0; }
   else { const a=angNorm(Math.atan2(wxp,-wyp)-P.phi), outside=rr>RTB.R+0.3;
     if (rr>RTB.R+0.6&&rr<RTB.R+14&&upOut>0.2&&runHullUnder(wxp,wyp,pz)) P.grip=0.5; else P.grip=Math.max(0,(P.grip||0)-dt);
     if (P.grip>0&&outside){ dphi=clamp(angNorm(Math.atan2(-wxp,wyp)-P.phi),-12*dt,12*dt); P.turn=0; }
