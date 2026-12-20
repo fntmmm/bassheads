@@ -1521,7 +1521,7 @@
 <div id="tLoad"><div class="row"><span id="tLbl">WARMING UP THE AMPS</span><span id="tPct">0%</span></div><div class="trk"><i id="tFill"></i></div></div>
 <div id="tRing"></div><div id="tFlash"></div>
 <button id="tPlay" type="button">PLAY</button>
-<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.28 · DEC 19 2026 17:19</div><div id="tHint">BEST WITH HEADPHONES</div></div>
+<div class="tBar_" id="tTop"></div><div class="tBar_" id="tBot"></div><div id="tVer">v2.29 · DEC 19 2026 18:08</div><div id="tHint">BEST WITH HEADPHONES</div></div>
 <script>
 (function(){ const t=document.getElementById("title"); if (!t) return; if (navigator.webdriver){ t.remove(); return; }
   document.body.classList.add("titling");
@@ -1876,7 +1876,7 @@
     <button id="boothBack" type="button">&#8249; BACK</button>
   </div>
   <a id="discordBtn" href="https://discord.gg/xeszNVrjWB" target="_blank" rel="noopener noreferrer" aria-label="Join the Bass Heads Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18.2 18.2 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg><span>DISCORD</span></a>
-  <div id="ver">v2.28 · DEC 19 2026 17:19</div>
+  <div id="ver">v2.29 · DEC 19 2026 18:08</div>
   <button id="muteBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="waves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></g></svg><span id="muteLabel">SOUND ON</span></button>
   <button id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fsIn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fsOut" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FULL SCREEN</button>
   <button id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.03 4.66L10.16 1.56L13.84 1.56L13.97 4.66A7.6 7.6 0 0 1 15.80 5.42L18.08 3.32L20.68 5.92L18.58 8.20A7.6 7.6 0 0 1 19.34 10.03L22.44 10.16L22.44 13.84L19.34 13.97A7.6 7.6 0 0 1 18.58 15.80L20.68 18.08L18.08 20.68L15.80 18.58A7.6 7.6 0 0 1 13.97 19.34L13.84 22.44L10.16 22.44L10.03 19.34A7.6 7.6 0 0 1 8.20 18.58L5.92 20.68L3.32 18.08L5.42 15.80A7.6 7.6 0 0 1 4.66 13.97L1.56 13.84L1.56 10.16L4.66 10.03A7.6 7.6 0 0 1 5.42 8.20L3.32 5.92L5.92 3.32L8.20 5.42A7.6 7.6 0 0 1 10.03 4.66ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg>SETTINGS</button></div>
@@ -3020,6 +3020,11 @@ try{ Object.assign(opts,JSON.parse(localStorage.getItem("bh_opts")||"{}")); }cat
 const BH_RESTARTED=(()=>{ let r=false; try{ r=sessionStorage.getItem("bh_alive")==="1"; sessionStorage.setItem("bh_alive","1");
   addEventListener("pagehide",e=>{ if (!e.persisted) try{ sessionStorage.removeItem("bh_alive"); }catch(_){} }); }catch(e){} return r; })();
 let BH_LAST=null; try{ BH_LAST=JSON.parse(sessionStorage.getItem("bh_last")||"null"); }catch(e){}
+/* a phone that keeps throwing the page away gets lighter every time: 1 = light graphics, 2 = also a smaller picture with no smoothing, 3 = also no music (decoding a song is the biggest single use of memory).
+   Staying alive for two minutes forgives the count. */
+const BH_RS=(()=>{ if (!isTouch) return 0; let n=0; try{ n=+sessionStorage.getItem("bh_rs")||0; if (BH_RESTARTED) n++; sessionStorage.setItem("bh_rs",String(n)); setTimeout(()=>{ try{ sessionStorage.setItem("bh_rs","0"); }catch(_){} },120000); }catch(e){ n=BH_RESTARTED?1:0; } return n; })();
+const BH_SAFE=Math.min(3,BH_RS);
+if (BH_SAFE>=2){ opts.grain=0; opts.shadows=false; opts.high=false; }
 if (BH_RESTARTED&&isTouch){ opts.high=false; opts.shadows=false; try{ const o=JSON.parse(localStorage.getItem("bh_opts")||"{}"); o.high=false; o.shadows=false; localStorage.setItem("bh_opts",JSON.stringify(o)); }catch(e){} }
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:"high-performance"});
 canvas.addEventListener("webglcontextlost",e=>{ e.preventDefault(); },false);          // let the browser give the graphics back instead of killing the page
@@ -3029,7 +3034,7 @@ const scene=new THREE.Scene(); scene.fog=new THREE.Fog("#93365f",70,235);
 const camera=new THREE.PerspectiveCamera(74,1,0.1,500); scene.add(camera);
 
 const hdr={type:THREE.HalfFloatType};
-const rtMain=new THREE.WebGLRenderTarget(4,4,{...hdr,samples:isTouch?2:4});
+const rtMain=new THREE.WebGLRenderTarget(4,4,{...hdr,samples:isTouch?(BH_SAFE>=2?0:2):4});
 rtMain.depthTexture=new THREE.DepthTexture(4,4,THREE.UnsignedIntType);
 const rtA=new THREE.WebGLRenderTarget(4,4,{...hdr,depthBuffer:false}), rtB=rtA.clone();
 const quadCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1), quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2)), quadScene=new THREE.Scene(); quadScene.add(quad);
@@ -3132,7 +3137,7 @@ void main(){
 const pass=(mat,target)=>{ quad.material=mat; renderer.setRenderTarget(target); renderer.render(quadScene,quadCam); };
 const AQ={s:1};       // automatic resolution scale: the game lowers it when the frame rate drops and gives it back when things calm down
 function resize(){
-  const pr=Math.min(devicePixelRatio||1, opts.high?(isTouch?1.5:1.6):0.8)*AQ.s;
+  const pr=Math.min(devicePixelRatio||1, BH_SAFE>=2?1:opts.high?(isTouch?1.5:1.6):0.8)*AQ.s;
   renderer.setPixelRatio(pr); renderer.setSize(innerWidth,innerHeight,false);
   const w=Math.max(2,Math.round(innerWidth*pr)), h=Math.max(2,Math.round(innerHeight*pr));
   rtMain.setSize(w,h); rtA.setSize(w>>2,h>>2); rtB.setSize(w>>2,h>>2);
@@ -8889,7 +8894,7 @@ const audio={
   start(){
     if (!this.ctx){
       const AC=window.AudioContext||window.webkitAudioContext; if (!AC) return;
-      const c=this.ctx=new AC({latencyHint:"interactive"});
+      let c; try{ c=this.ctx=BH_SAFE>=1?new AC({latencyHint:"interactive",sampleRate:32000}):new AC({latencyHint:"interactive"}); }catch(e){ c=this.ctx=new AC({latencyHint:"interactive"}); }     // after a crash: songs decode at a lower rate, a third less memory
       /* master bus: a rumble cut, a gentle glue compressor, then a fast limiter so loud moments get bigger without crackling */
       const lim=c.createDynamicsCompressor(); lim.threshold.value=-1.5; lim.knee.value=0; lim.ratio.value=20; lim.attack.value=0.001; lim.release.value=0.09; lim.connect(c.destination);
       const glue=c.createDynamicsCompressor(); glue.threshold.value=-16; glue.knee.value=12; glue.ratio.value=2.6; glue.attack.value=0.012; glue.release.value=0.24; glue.connect(lim);
@@ -8912,7 +8917,7 @@ const audio={
       /* the soundtrack: boosted (the file is very quiet) -> extra bass in a fight -> level -> the shared muffle and duck */
       const boost=c.createGain(); boost.gain.value=SONG_BOOST;
       this.bass=c.createBiquadFilter(); this.bass.type="lowshelf"; this.bass.frequency.value=140; this.bass.gain.value=0;
-      this.level=node(0,this.filter); boost.connect(this.bass); this.bass.connect(this.level); this.loadSong(boost);
+      this.level=node(0,this.filter); boost.connect(this.bass); this.bass.connect(this.level); if (BH_SAFE<3) this.loadSong(boost);
     }
     if (this.ctx.state!=="running") this.ctx.resume();
   },
@@ -15446,7 +15451,7 @@ status(""); bbRender();
 if (BH_RESTARTED){
   const L=BH_LAST&&/^[A-HJ-NP-Z2-9]{5}$/.test(String(BH_LAST.c||""))&&Date.now()-(+BH_LAST.t||0)<10*60e3?BH_LAST.c:"";
   if (L&&!$("code").value){ $("code").value=L; try{ $("joinOpen").click(); }catch(e){} }
-  status("Your phone restarted the game to free up memory."+(isTouch?" Graphics are on LIGHT now (you can change that in Settings).":"")+(L?" Tap JOIN to get back into room "+L+".":""));
+  status("Your phone restarted the game to free up memory."+(isTouch?(BH_SAFE>=3?" Graphics are on LIGHT and the music is off to keep it running.":BH_SAFE>=2?" Graphics are on LIGHT and the picture is smaller.":" Graphics are on LIGHT now (you can change that in Settings)."):"")+(L?" Tap JOIN to get back into room "+L+".":""));
 }
 window.__bh={run:{get info(){ const i=renderer.info; return {geo:i.memory.geometries,tex:i.memory.textures,prog:i.programs?i.programs.length:0,calls:i.render.calls,tri:i.render.triangles}; },RUN,RP,get RL(){return RL},runTest,runGo,runQuit,runReset,runOpenMenu,runFrame,runGameOver,RV,runAct},faces,hostGame,joinGame,netLost,portrait,personFaces,crSong,crSongStop,get hero(){return hero},STAGE,stageOn,stageOff,stageSync,GP,gpRequest,gpTick,gpUpdate,gpCan,gpAsk,metaRoll,crateRoll,DUPE_TK,get xpT(){return xpTotal},set xpT(v){xpTotal=v},canPrestige,prestigeK,eggCache,eggPlaces,eggHave,showMap,showMenu,applySnapshot,twistSet,TWISTS,get curTwist(){return curTwist},CFG,WEAPONS,sim,booth,META,COS,COSMETICS,crateOpen,crateRoll,collGroups,ACH,achCheck,metaEv,crPlay,CRATES,msAdd,doPrestige,chClaim,metaPump,get tickets(){return tickets},set tickets(v){tickets=v},backupNow,saveCode,parseSave,frameGuard,CR,sunShadow:()=>sun.castShadow,showTab,cutFrame,opts,cutBeat,unpackModel,MODELS,ZS,WORLDS,showMap,BOXES,THREE,blocked,updateShow,CUT,cutStart,cutEnd,CUTS,hx:()=>[HX,HZ],PADS,BOOSTS,VINYLS,LOOTS,LOOT,onEvent,levelUpShow,get camObj(){ return camera; },unbox,recapShow,recapHide,MR,AQ,adaptQuality,Ann,VCLIPS,applySnapshot,predict,net,viewTime,netBuf,look,cam,avatars,view,ZSel,zEvent,booth,viewToke,get tokeJoint(){ return tokeJoint; },startShow,get show(){ return show; },personPrint,moveBody,doJump,makeGun,setCamo,CAMOS,CAMO_T,get TN(){ return TN; },get TNV(){ return TNV; },get tnCur(){ return tnCur(); },get bbRank(){ return bbRank; },get ST(){ return ST; },rankUpShow,bbGive,bbBuild,tnStart,get temps(){ return temps; },get highEnd(){ return highEnd; },get padLab(){ return padLab; },get lastT(){ return [lastPadT,lastKbT]; },get move(){ return move; },fingers,padAssistK,BOOSTS,PERKS,XRAY,buildBoosts,scene,WORLDS,setSkin,SKINS,heroSim:(skin,t0,n,dt)=>{ heroT=t0; for (let i=0;i<n;i++) updateHero(dt,0.4+0.3*Math.sin((t0+i*dt)*6),skin,true,"",null); hero.root.updateMatrixWorld(true); return hero; },showMap,pickMap,MAPS,get WORLD(){ return WORLD; },booth,get hero(){ return hero; },get tickets(){ return tickets; },set tickets(v){ tickets=v; saveTokens(); },get myFit(){ return myFit; },COSMETICS,wear,audio,VOICES,vinnyPop,onEvent,askClass,lockClass,bhSVG,openShop,closeShop,buyPerk,earn,PERKS,get tokens(){ return tokens; },setBoard:v=>{ boardOpen=v; hudKey=""; },setMode,MODES,startShow,endShow,get show(){ return show; },sim,net,view,look,inp,keys,opts,cam,CFG,renderer,scene,camera,floorAt,blocked,BOXES,SPAWNS,PADS,SKINS,avatars,act,fireDown,fireUp,setSkin,
   setFirst:v=>firstPerson=v, setPaused,
